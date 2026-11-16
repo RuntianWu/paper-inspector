@@ -132,7 +132,7 @@ and the tests already do this; one-off scripts must too.
 
 ## Publishing
 
-The public repository is https://github.com/Micropeptide/paper-inspector (branch `main`, tag `v0.1.0`). To publish
+The public repository is https://github.com/RuntianWu/paper-inspector (branch `main`, tag `v0.1.0`). To publish
 a change:
 
 1. Re-run the checks above and fill in any numbers in `README.md` and `docs/SUBMISSION.md` that changed.
