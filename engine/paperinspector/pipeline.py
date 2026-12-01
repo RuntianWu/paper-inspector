@@ -9,7 +9,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import os
+import re
 import shutil
 import time
 import uuid
@@ -19,11 +21,12 @@ from typing import Callable, Optional
 import cv2
 import numpy as np
 
-from . import (__version__, clone, datacheck, evidence, fetch, forensics, imgchecks, imgdup, panels, pdfdoc, refcheck,
-               refs, history, reporting, sources, stats, textcheck)
+from . import (__version__, clone, datacheck, evidence, fetch, forensics, imgchecks, imgdup, imgutil, lookalike, panels,
+               pdfdoc, refcheck, refs, history, reporting, screening, sources, stats, textcheck)
 from .models import CATEGORIES, Cancelled, Finding, Location, Paper, SEVERITIES, risk_score, verdict
 
-HOME = Path(os.environ.get("PAPERINSPECTOR_HOME", Path.home() / ".paperinspector"))
+log = logging.getLogger(__name__)
+HOME =Path(os.environ.get("PAPERINSPECTOR_HOME", Path.home() / ".paperinspector"))
 RUNS = HOME / "runs"
 
 Progress = Callable[[str, float], None]
@@ -57,7 +60,9 @@ def write_report(run: Path, report: dict) -> None:
         tmp.unlink(missing_ok=True)
 
 
-def _match_finding(m: imgdup.Match, cross_paper: bool, names: list[str]) -> Finding:
+def _match_finding(m: imgdup.Match, cross_paper: bool, names: list[str], why: str = "") -> Finding:
+    """`why`: the reason the match may be innocent (lookalike.py: "printed", "plot" or "channel"): reported at medium
+    at most, with that reason."""
     pa, pb = m.a.panel, m.b.panel
     geo = m.geo
     rot = (geo["rotation"] + 180) % 360 - 180
@@ -92,13 +97,16 @@ def _match_finding(m: imgdup.Match, cross_paper: bool, names: list[str]) -> Find
                        "way to present channels; it only matters if the legend says they are different fields.", 0.5, locs,
                        data={"ncc_texture": round(m.ncc_dog, 3), "relation": "channel-merge"})
     contained = min(m.frac_a, m.frac_b) < 0.6 and max(m.frac_a, m.frac_b) >= 0.8
-    if zoom > 1.25 and not m.flip and abs(rot) <= 3 and (full or contained) and not cross_paper:
+    magnified = zoom > 1.25 and not m.flip and abs(rot) <= 3 and (full or contained) and not cross_paper
+    if magnified:
         title = f"{b_name} may be a magnified view of {a_name}" if geo["scale"] > 1 else \
             f"{a_name} may be a magnified view of {b_name}"
         sev, conf = "medium", 0.35
         detail = (f"One panel shows part of the other enlarged ×{zoom:.2f} (texture match {m.ncc_dog:.2f}). That is "
                   "normal for an inset or zoom panel the legend describes; it is a problem if the two are "
                   "presented as different samples or conditions. Check the legend.")
+        if why:
+            detail += " " + lookalike.PAIR_NOTE[why]
     else:
         if full:
             what = "the same image"
@@ -121,6 +129,8 @@ def _match_finding(m: imgdup.Match, cross_paper: bool, names: list[str]) -> Find
         if crop_of and not cross_paper:
             small, big = (a_name, b_name) if m.frac_a > m.frac_b else (b_name, a_name)
             title = f"{small} is a crop of {big}"
+        if why and sev in ("critical", "high"):
+            sev = "medium"
         conf = float(np.clip(0.45 + 0.6 * (m.ncc_dog - 0.4), 0.3, 0.98) * min(1.0, 0.6 + m.inliers / 60))
         parts = [f"{m.inliers} matching keypoints agree on one geometric transform, and after alignment the fine "
                  f"texture (camera noise, speckle) correlates at {m.ncc_dog:.2f}; unrelated images of the same "
@@ -133,6 +143,8 @@ def _match_finding(m: imgdup.Match, cross_paper: bool, names: list[str]) -> Find
         if pa.kind == "blot" and pb.kind == "blot" and full and not transformed:
             parts.append("Re-using one loading-control blot is acceptable only if both panels come from the same "
                          "membrane and the legend says so.")
+        if why:
+            parts.append(lookalike.PAIR_NOTE[why])
         detail = " ".join(parts)
     locs = [Location(figure=pa.figure_id, panel=pa.id, box=m.box_a), Location(figure=pb.figure_id, panel=pb.id,
                                                                               box=m.box_b)]
@@ -141,7 +153,9 @@ def _match_finding(m: imgdup.Match, cross_paper: bool, names: list[str]) -> Find
                          "overlap_a": round(m.frac_a, 3), "overlap_b": round(m.frac_b, 3), "mirrored": m.flip,
                          "rotation": round(rot, 1), "scale": round(geo["scale"], 3), "sx": round(geo["sx"], 3),
                          "sy": round(geo["sy"], 3), "cross_paper": cross_paper,
-                         "papers": [m.a.paper, m.b.paper] if cross_paper else None})
+                         "papers": [m.a.paper, m.b.paper] if cross_paper else None,
+                         **({"lookalike": why} if why else {}),
+                         **({"magnified_view": True} if magnified else {})})   # the inset or zoom reading
 
 
 def _channel_agreement(m: imgdup.Match) -> float:
@@ -210,18 +224,140 @@ def _channel_subset(img: np.ndarray, a: list, b: list) -> bool:
     return any(sb[i] > 10 and sa[i] < 0.25 * sb[i] or sa[i] > 10 and sb[i] < 0.25 * sa[i] for i in range(3))
 
 
+def _duplicate_finding(m: imgdup.Match, ev: Path, cross_paper: bool, names: list[str], stem: str,
+                       why: str = "") -> Finding:
+    """The finding for one panel match: usually `_match_finding`, but two blots that match only through one shared
+    strip of bands (a loading control under two different blots) get the band-row finding for that strip instead
+    of "the same image"."""
+    f = _match_finding(m, cross_paper, names, why)
+    labels = (f"{names[m.a.paper]}: {m.a.panel.id}", f"{names[m.b.paper]}: {m.b.panel.id}") if cross_paper else None
+    try:
+        strip = imgchecks.strip_finding(m, ev, f, labels, cross_paper)
+    except Exception as e:      # noqa: BLE001 - the whole-panel finding still reports the pair
+        log.warning("shared-strip check stopped: %s", type(e).__name__)
+        strip = None
+    if strip is not None:
+        if cross_paper:
+            strip.data.update(cross_paper=True, papers=[m.a.paper, m.b.paper])
+        return strip
+    f.evidence = evidence.pair_evidence(ev, stem, m.a.panel.image, m.b.panel.image, m.a.panel.id, m.b.panel.id,
+                                        m.box_a, m.box_b, m.M, m.flip)
+    return f
+
+
+def _cap_rescued(findings: list[Finding], panels_: list) -> None:
+    """Findings that rest on a panel the scan first read as a chart (and kept as a picture because it carries a
+    camera's noise) are reported at medium severity at most: such panels hold more printed and drawn look-alikes."""
+    rescued = {p.id for p in panels_ if getattr(p, "rescued", False)}
+    if not rescued:
+        return
+    for f in findings:
+        hit = sorted({l.panel for l in f.locations if l.panel in rescued})
+        if not hit or not f.check.startswith("image."):
+            continue
+        f.data = {**(f.data or {}), "rescued_panel": True}
+        if f.severity not in ("critical", "high"):
+            continue
+        f.severity = "medium"
+        names = " and ".join(hit)
+        f.detail += (f" The scan first read {names} as a chart or diagram and compared "
+                     f"{'them' if len(hit) > 1 else 'it'} as a picture because of the camera-like noise, so this "
+                     "finding is kept at medium severity: check that the panel is a photograph, micrograph or blot.")
+
+
+RAW_SUPPLEMENT = "raw-image supplement"     # data["lookalike"] of a match with the paper's own raw-image supplement
+_RAW_LABEL = re.compile(r"\b(raw|un-?cropped|original|full[- ]?length|unprocessed)\b", re.I)
+_SUPPLEMENT_ID = re.compile(r"S\d+[a-z]*(?:-|$)")      # S2, S3a, S37-img1: a figure from a supplementary file
+
+
+def _mark_raw_supplement(findings: list[Finding], figures: list) -> None:
+    """A match between a panel of a supplement the paper labels as its raw images (raw, uncropped, original,
+    full-length or unprocessed images) and a panel of another figure is what journals ask for: the original of each
+    published blot or picture.  Such a finding is kept at medium severity at most, with the reason "raw-image
+    supplement" in data["lookalike"]; it is never removed, since a raw file can also show that one original was used
+    for two experiments.  Matches inside the raw supplement, and between two other figures, are left as they are."""
+    labels = {f.id: f.label or "" for f in figures}
+    raw = {i for i, lab in labels.items() if _SUPPLEMENT_ID.match(i or "") and _RAW_LABEL.search(lab)}
+    if not raw:
+        return
+    for f in findings:
+        if not f.check.startswith("image.") or f.severity not in ("critical", "high", "medium"):
+            continue
+        data = f.data or {}
+        if screening.innocent(data):
+            continue                    # it already carries a reason
+        figs = {loc.figure for loc in f.locations if loc.figure}
+        hit = sorted(figs & raw)
+        if not hit or not figs - raw:
+            continue
+        f.data = {**data, "lookalike": RAW_SUPPLEMENT}
+        f.severity = "medium"
+        f.detail += (f" {labels[hit[0]]} is a supplement the paper labels as its raw images, where journals ask for "
+                     "the original of each published blot or picture, so a match with it is expected; it is kept at "
+                     "medium severity: check that this raw image is the original of this panel and of no panel "
+                     "presented as a different experiment.")
+
+
+def _repeat_findings(figures: list, ev: Path) -> list[Finding]:
+    """One image.duplicate finding for each figure whose image file has the same pixels as another figure's under
+    another number (sources.repeated_files marks it, `sources.repeat_of`), between the two numbers.  Only the other
+    figure is examined: the copy's panels are dropped here (whoever segmented it), so two identical copies never blind
+    the panel comparison and nothing between them is reported twice.  High when the article PDF prints the picture
+    under both numbers; otherwise medium, with data["lookalike"] = "repeated-file" and the reason: an archive serving
+    one figure's file twice looks exactly like a paper printing one picture twice."""
+    out = []
+    for c in figures:
+        r = sources.repeat_of(c)
+        if r is None:
+            continue
+        c.panels = []
+        e = r.of
+        locs = [Location(figure=f.id, box=[0.0, 0.0, float(f.image.shape[1]), float(f.image.shape[0])])
+                for f in (e, c)]
+        data = {"relation": "repeated-file", "figures": [e.id, c.id], "printed_twice": r.printed,
+                "overlap_a": 1.0, "overlap_b": 1.0, "rotation": 0.0, "scale": 1.0, "mirrored": False}
+        same = (f"The image files of {e.label} and {c.label} have identical pixels, so the picture was examined "
+                f"once, as {e.label}.")
+        if r.printed:
+            sev, conf = "high", 0.9
+            title = f"{e.label} and {c.label} are the same picture"
+            detail = (f"{same} The article PDF prints that picture under both numbers. One picture printed as two "
+                      "figures cannot show two different experiments: check whether the legends say they are the "
+                      "same.")
+        else:
+            sev, conf = "medium", 0.5
+            data["lookalike"] = sources.REPEATED_FILE
+            title = f"{e.label} and {c.label} were read from identical image files"
+            detail = (f"{same} The two figure files are identical, which is often an archive serving one figure's "
+                      f"file twice rather than the paper printing one picture twice, and "
+                      f"{sources.UNSETTLED.get(r.why, sources.UNSETTLED['unclear'])} whether the article prints "
+                      "that picture twice, so this is reported at medium severity: compare the two figures in the "
+                      "published article.")
+        files = [evidence.write(ev / f"repeat-{e.id}-{c.id}.png",
+                                evidence.side_by_side(e.image, c.image, None, None, e.label, c.label))]
+        out.append(Finding("image.duplicate", sev, title, detail, conf, locs, evidence=files, data=data))
+    return out
+
+
+def _save_masks(run: Path, panels_: list) -> None:
+    """The printed letters and labels each panel's comparison ignored, kept for the blink comparator."""
+    try:
+        panels.save_masks(run / "masks", panels_)
+    except Exception as e:      # noqa: BLE001 - the comparator then works as it did before masks were kept
+        log.warning("panel masks not saved: %s", type(e).__name__)
+
+
 def _image_findings(paper: Paper, ev: Path, progress: Progress) -> list[Finding]:
-    out: list[Finding] = []
+    out: list[Finding] = _repeat_findings(paper.figures, ev)       # first: it drops the panels of repeated files
     all_panels = [p for f in paper.figures for p in f.panels]
-    progress("Reading text printed inside images", 0.2)
-    _add_ocr_masks([p for p in all_panels if p.image is not None and p.kind not in ("chart", "text")])
+    texts: dict = {}            # text read inside each panel, on demand (_text_masked)
     for p in all_panels:
         if p.text_mask is not None and p.kind not in ("chart", "text"):
             share = p.text_mask.mean()
             if share > 0.35:
-                p.kind = "text"           # a label, a legend, a word: not a picture
+                p.kind, p.rescued = "text", False       # a label, a legend, a word: not a picture
             elif share > 0.08 and panels.stats(p.image)["white"] > 0.3:
-                p.kind = "chart"          # axis numbers and labels on a white page: a plot
+                p.kind, p.rescued = "chart", False      # axis numbers and labels on a white page: a plot
     feats = []
     for i, p in enumerate(all_panels):
         x = imgdup.features(p)
@@ -231,15 +367,21 @@ def _image_findings(paper: Paper, ev: Path, progress: Progress) -> list[Finding]
             progress("Reading image features", 0.2 + 0.25 * i / max(1, len(all_panels)))
     progress("Comparing every panel with every other", 0.45)
     for m in imgdup.find(feats):
-        f = _match_finding(m, False, [paper.source])
-        stem = f"dup-{m.a.panel.id}-{m.b.panel.id}"
-        f.evidence = evidence.pair_evidence(ev, stem, m.a.panel.image, m.b.panel.image, m.a.panel.id, m.b.panel.id,
-                                            m.box_a, m.box_b, m.M, m.flip)
-        out.append(f)
+        why = lookalike.dup_reason(m) or ("channel" if lookalike.channel_merge(m) else "")
+        if not why and _text_only_pair(m, texts):
+            why = "text"
+        out.append(_duplicate_finding(m, ev, False, [paper.source], f"dup-{m.a.panel.id}-{m.b.panel.id}", why))
+    reported = {frozenset(l.panel for l in f.locations) for f in out}
     for (_, pa), (_, pb), d in imgdup.exact_charts([(0, p) for p in all_panels]):
-        out.append(Finding("image.duplicate_chart", "medium", f"{pa.id} and {pb.id} are the same chart",
-                           "Two plots are pixel-for-pixel identical. Fine if they show the same data on purpose; a "
-                           "problem if they are labelled as different experiments.", 0.7,
+        if frozenset((pa.id, pb.id)) in reported:
+            continue                    # the picture comparison already reported this pair
+        picture = pa.kind != "chart" or pb.kind != "chart"
+        out.append(Finding("image.duplicate_chart", "medium",
+                           f"{pa.id} and {pb.id} are the same {'picture' if picture else 'chart'}",
+                           ("Two panels are pixel-for-pixel identical. Fine if they show the same thing on purpose; a "
+                            "problem if they are labelled as different experiments." if picture else
+                            "Two plots are pixel-for-pixel identical. Fine if they show the same data on purpose; a "
+                            "problem if they are labelled as different experiments."), 0.7,
                            [Location(figure=pa.figure_id, panel=pa.id), Location(figure=pb.figure_id, panel=pb.id)],
                            evidence=[evidence.write(ev / f"chart-{pa.id}-{pb.id}.png",
                                                     evidence.side_by_side(pa.image, pb.image, None, None, pa.id,
@@ -265,10 +407,21 @@ def _image_findings(paper: Paper, ev: Path, progress: Progress) -> list[Finding]
                   if not any(_overlaps(c.src, fl.box) or _overlaps(c.dst, fl.box) for fl in flats)
                   and not _channel_subset(p.image, c.src, c.dst)]
         if clones:
-            best = max(clones, key=lambda c: (c.ncc, c.blocks))
+            plain = [c for c in clones if not c.lookalike]
+            text = []
+            if plain and _text_only_clones(p, flats, texts):
+                for c in plain:
+                    c.lookalike = "text"
+                plain, text = [], plain
+            clones = plain + text + [c for c in clones if c.lookalike and not any(c is t for t in text)]
+            best = max(plain or text or clones, key=lambda c: (c.ncc, c.blocks))
             sev = "critical" if best.ncc >= 0.93 and best.blocks >= 12 else "high"
             if p.figure_id.startswith("S"):
                 sev = {"critical": "high", "high": "medium"}[sev]   # supplementary pages are often montages
+            caveat = ""
+            if not plain:           # every repeat rests on text, looks printed, is a regular layout or a channel
+                                    # beside its merge
+                sev, caveat = "medium", " " + lookalike.NOTE[best.lookalike]
             more = f" {len(clones) - 1} more repeated region(s) in the same panel." if len(clones) > 1 else ""
             files = []
             for k, c in enumerate(clones[:3]):
@@ -277,13 +430,14 @@ def _image_findings(paper: Paper, ev: Path, progress: Progress) -> list[Finding]
                                f"A {best.src[2]:.0f}×{best.src[3]:.0f}-pixel region repeats {np.hypot(*best.shift):.0f} "
                                f"pixels away with the same orientation; its fine texture matches at {best.ncc:.2f}. "
                                "Tissue repeats its shapes but a camera never repeats its noise; a clone tool copies "
-                               f"both.{more}",
+                               f"both.{more}{caveat}",
                                float(np.clip(0.5 + (best.ncc - 0.8) * 2.5, 0.4, 0.97)),
                                [loc for c in clones[:3] for loc in (Location(figure=p.figure_id, panel=p.id, box=c.src),
                                                                     Location(figure=p.figure_id, panel=p.id, box=c.dst))],
                                evidence=files,
                                data={"regions": len(clones), "shift": [round(v, 1) for v in best.shift],
-                                     "blocks": best.blocks, "ncc": round(best.ncc, 3)}))
+                                     "blocks": best.blocks, "ncc": round(best.ncc, 3),
+                                     **({"lookalike": best.lookalike} if not plain else {})}))
         if p.kind == "blot":
             sms = forensics.seams(p.image, p.text_mask)
             marked = {round(s.pos) for s in sms for t in sms if s is not t and abs(s.pos - t.pos) <= 5
@@ -296,7 +450,8 @@ def _image_findings(paper: Paper, ev: Path, progress: Progress) -> list[Finding]
                 out.append(Finding("image.splice", "medium" if s.z >= 8 and s.consistency >= 0.75 else "low",
                                    f"{p.id}: possible splice (a straight seam in the background)",
                                    f"The background jumps by {abs(s.step):.0f} grey levels along a straight line that "
-                                   f"runs through {s.consistency:.0%} of the blot. Lanes from different gels or "
+                                   f"runs through {s.consistency:.0%} of the blot's rows (those not covered by "
+                                   "printed labels). Lanes from different gels or "
                                    "exposures joined together must be separated by a visible line and explained.",
                                    float(np.clip(0.4 + s.consistency / 3, 0.3, 0.8)),
                                    [Location(figure=p.figure_id, panel=p.id, box=box)],
@@ -304,21 +459,65 @@ def _image_findings(paper: Paper, ev: Path, progress: Progress) -> list[Finding]
                                                                      p.id, forensics.view(p.image, "reveal"),
                                                                      [(s.axis, s.pos)]),
                                    data={"axis": s.axis, "position": round(s.pos, 1), "step": round(s.step, 1)}))
+    _mark_raw_supplement(out, paper.figures)
     return out
 
 
-def _add_ocr_masks(panels_: list) -> None:
-    """Mask text printed inside the pixels (OCR), on top of the PDF's own text layer."""
-    from concurrent.futures import ThreadPoolExecutor
+def _text_masked(p, cache: dict) -> Optional[np.ndarray]:
+    """Panel `p`'s mask with the text read inside its pixels added (imgutil.ocr_mask: macOS Vision or Tesseract),
+    or None when reading adds nothing: no reader, no text, or only text the mask already covers.  Read once per
+    panel and scan, and only for panels a copy finding rests on."""
+    k = id(p)
+    if k not in cache:
+        m = None
+        try:
+            if p.image is not None:
+                m = imgutil.ocr_mask(p.image)
+        except Exception as e:      # noqa: BLE001 - without the text the finding stands as found
+            log.warning("reading text in %s failed: %s", p.id, type(e).__name__)
+        if m is not None and p.text_mask is not None:
+            if p.text_mask.shape != m.shape or not (m & ~p.text_mask).any():
+                m = None
+            else:
+                m = m | p.text_mask
+        cache[k] = m
+    return cache[k]
 
-    from .imgutil import ocr_mask
 
-    def one(p):
-        m = ocr_mask(p.image)
-        if m is not None:
-            p.text_mask = m if p.text_mask is None else (p.text_mask | m)
-    with ThreadPoolExecutor(4) as ex:
-        list(ex.map(one, panels_))
+def _text_only_clones(p, flats: list, cache: dict) -> bool:
+    """Do the repeats inside panel `p` rest on printed text?  With the text read inside the panel left out, the clone
+    check finds no repeat without a look-alike reason anywhere in the panel: two prints of a label, a scale-bar
+    caption or a data bar over different pictures - or a copy of a picture too featureless to be matched without its
+    labels.  Such a finding is reported at medium with the reason, never removed."""
+    tm = _text_masked(p, cache)
+    if tm is None:
+        return False
+    again = [c for c in clone.find(p.image, tm) if not c.lookalike
+             and not any(_overlaps(c.src, fl.box) or _overlaps(c.dst, fl.box) for fl in flats)
+             and not _channel_subset(p.image, c.src, c.dst)]
+    return not again
+
+
+def _text_only_pair(m: imgdup.Match, cache: dict) -> bool:
+    """Does the match of two panels rest on printed text?  With the text read inside them left out, the two panels
+    no longer match, plain or mirrored (see `_text_only_clones`)."""
+    import copy
+
+    qs = []
+    for f in (m.a, m.b):
+        tm = _text_masked(f.panel, cache)
+        q = f.panel
+        if tm is not None:
+            q = copy.copy(f.panel)          # keeps an inset's overlay mask
+            q.text_mask = tm
+        qs.append((q, tm is not None, f.paper))
+    if not (qs[0][1] or qs[1][1]):
+        return False
+    fa, fb = imgdup.features(qs[0][0], qs[0][2]), imgdup.features(qs[1][0], qs[1][2])
+    if fa is None or fb is None:
+        return True                         # every feature of a panel was on its text
+    cv2.setRNGSeed(0x5EED)
+    return all(imgdup.verify(fa, fb, flip) is None for flip in (False, True))
 
 
 def _overlaps(a, b) -> bool:
@@ -379,15 +578,20 @@ def _as_doi(text: str) -> str:
 
 
 def scan_doi(doi: str, progress: Optional[Progress] = None, online: bool = True,
-             should_cancel: Optional[Callable[[], bool]] = None) -> dict:
+             should_cancel: Optional[Callable[[], bool]] = None, offline_error: bool = False) -> dict:
     """Paste a DOI: fetch the paper, its figures, data and supplementary files, then screen everything.
     online=False skips the reference and publication-record lookups (the fetch itself still needs the network).
-    should_cancel() is polled inside the fetch, so a cancel stops a download in progress (raises Cancelled)."""
+    should_cancel() is polled inside the fetch, so a cancel stops a download in progress (raises Cancelled).
+    offline_error=True (a batch): when nothing was fetched and neither Crossref nor OpenAlex answered, raise
+    fetch.Offline before any run folder is made, instead of reporting an empty paper (fetch.looks_offline)."""
     progress = progress or _noop
     t0 = time.time()
     doi = _as_doi(doi)
     b = fetch.fetch(doi, HOME / "cache", progress=lambda s, f: progress(s, 0.02 + 0.2 * f),
                     should_cancel=should_cancel)
+    if offline_error and fetch.looks_offline(b):
+        shutil.rmtree(b.dir, ignore_errors=True)
+        raise fetch.Offline(doi=b.doi)
     rid = _rid(hashlib.sha1(b.doi.encode()).hexdigest()[:8])
     run = _new_run(RUNS / rid)
     with _RunGuard(run):
@@ -408,17 +612,21 @@ def _analyse(run: Path, rid: str, src: "sources.Sources", main_pdf: Optional[Pat
     ev = run / "evidence"
     progress("Finding figures and panels", 0.28)
     for f in paper.figures:
-        panels.segment(f)
+        if sources.repeat_of(f) is None:        # a repeated figure file is examined once, as the figure it repeats
+            panels.segment(f)
         cv2.imwrite(str(run / "figures" / f"{f.id}.png"), f.image)
     timings = {"read": time.time() - t0}
 
     findings = _image_findings(paper, ev, progress)
+    _save_masks(run, [p for f in paper.figures for p in f.panels])
     try:
         findings += imgchecks.check(paper, ev, findings, progress)
     except Exception as e:          # noqa: BLE001 - the core image checks above must not be lost
         findings.append(_skipped("image.unchecked", "The extra image checks (flipped copies, negatives, band rows) "
                                  "could not run", e))
+    _mark_raw_supplement(findings, paper.figures)       # again, for the pairs the extra checks found
     imgchecks.label_bik(findings)
+    _cap_rescued(findings, [p for f in paper.figures for p in f.panels])
     timings["images"] = time.time() - t0 - timings["read"]
     progress("Checking text and statistics", 0.72)
     findings += textcheck.check(paper, main_pdf)
@@ -504,7 +712,10 @@ def _paper_dates(meta: dict, tl_info: dict) -> Optional[dict]:
 
 
 def _skipped(check: str, title: str, e: Exception) -> Finding:
-    return Finding(check, "info", title, f"It stopped with {type(e).__name__}: {str(e)[:200]}. Nothing here is "
+    """An info finding for a check that failed.  The message goes into the report and evidence packs, so the user's
+    home folder in it (a file path) is shown as ~."""
+    msg = str(e).replace(str(Path.home()), "~")[:200]
+    return Finding(check, "info", title, f"It stopped with {type(e).__name__}: {msg}. Nothing here is "
                    "evidence about the paper; re-run the scan to try again.", 0.9)
 
 
@@ -537,6 +748,9 @@ def _finish(run: Path, rid: str, paper: Paper, findings: list[Finding], timings:
         "figures": [f.public() for f in paper.figures],
         "findings": [f.public() for f in findings],
         "score": score, "verdict": _verdict(score, findings, (extra or {}).get("coverage", "full")),
+        # one score for ranking many papers (screening.py); 'unchecked' when the figures were not examined
+        "screening": screening.paper(findings, coverage=(extra or {}).get("coverage"),
+                                     panels=sum(len(f.panels) for f in paper.figures)),
         "counts": {s: sum(f.severity == s for f in findings) for s in SEVERITIES},
         "kinds": {k: sum(f.kind == k and f.severity != "info" for f in findings) for k in ("integrity", "quality")},
         "categories": {c: sum(f.category == c for f in findings) for c in CATEGORIES},
@@ -597,19 +811,19 @@ def _scan_case(run: Path, rid: str, paths: list[Path], progress: Progress, name:
                 if x is not None:
                     feats.append(x)
             cv2.imwrite(str(run / "figures" / f"{f.id}.png"), f.image)
+        _save_masks(run, [pn for f in paper.figures for pn in f.panels])
         papers.append(paper)
     progress("Comparing images across papers", 0.6)
     names = [p.source for p in papers]
     findings = []
+    texts: dict = {}
     for m in imgdup.find(feats):
         if m.a.paper == m.b.paper:
             continue
-        f = _match_finding(m, True, names)
-        f.evidence = evidence.pair_evidence(ev, f"xdup-{m.a.panel.id}-{m.b.panel.id}",
-                                            m.a.panel.image, m.b.panel.image, m.a.panel.id, m.b.panel.id, m.box_a,
-                                            m.box_b, m.M, m.flip)
-        findings.append(f)
+        why = "text" if _text_only_pair(m, texts) else ""
+        findings.append(_duplicate_finding(m, ev, True, names, f"xdup-{m.a.panel.id}-{m.b.panel.id}", why))
     imgchecks.label_bik(findings)
+    _cap_rescued(findings, [pn for p in papers for f in p.figures for pn in f.panels])
     merged = Paper(source=name, title=f"{len(papers)} papers", page_count=sum(p.page_count for p in papers),
                    figures=[f for p in papers for f in p.figures])
     report = _finish(run, rid, merged, findings, {}, t0, progress)

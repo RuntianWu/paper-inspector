@@ -111,6 +111,11 @@ final class EngineController {
         // Apps launched from Finder get launchd's minimal PATH; the engine may need Homebrew tools.
         penv["PATH"] = "/opt/homebrew/bin:/usr/local/bin:" + (env["PATH"] ?? "/usr/bin:/bin:/usr/sbin:/sbin")
         penv["PYTHONUNBUFFERED"] = "1"
+        // The engine reads text printed inside images with the bundled Vision helper (see Sources/TextFind).
+        let textfind = Bundle.main.bundleURL.appendingPathComponent("Contents/MacOS/pi-textfind").path
+        if (penv["PAPERINSPECTOR_TEXTFIND"] ?? "").isEmpty, FileManager.default.isExecutableFile(atPath: textfind) {
+            penv["PAPERINSPECTOR_TEXTFIND"] = textfind
+        }
         p.environment = penv
         let pipe = Pipe()
         p.standardOutput = pipe

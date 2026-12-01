@@ -12,3 +12,4 @@ bench_results.json
 .DS_Store
 *.log
 web/tsconfig.tsbuildinfo
+release/

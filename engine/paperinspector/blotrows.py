@@ -313,3 +313,191 @@ def find(panels: list[Panel], skip: Optional[set] = None) -> list[RowMatch]:
             if key not in best or (m.ncc_fine, m.ncc_int) > (best[key].ncc_fine, best[key].ncc_int):
                 best[key] = m
     return list(best.values())
+
+
+# ------------------------------------------------------------------ a whole-panel match that is one shared strip
+
+STRIP_SAME = 0.7           # a row of bands whose texture agrees this well once aligned is part of the copy...
+STRIP_SAME_INT = 0.97      # ...and whose band intensities agree this well (a copy, even re-compressed: 0.99-1.0)
+STRIP_DIFF = 0.62          # a row whose texture agrees only this well is a different image (same lanes: 0.3-0.57)...
+STRIP_DIFF_INT = 0.90      # ...when its band intensities disagree too (different blots: 0.55-0.88; a row of a copy
+                           # keeps its intensities even where saturation or re-compression takes its texture: 0.93+)
+STRIP_BACK = 0.3           # the background noise around the rows that differ must disagree too (different blots:
+                           # -0.02 to 0.02; one image copied whole with a row pasted over: 0.52-0.57)
+STRIP_GAP = 0.2            # the weakest copied row must clear the best differing row by this much
+STRIP_EDGE = 9             # px: the band-pass rings this far into the zero border of a warped panel
+# Measured on synthetic stacked blots rendered through a PDF (plain, mirrored, rescaled, JPEG q70, gamma, control
+# strip on top, in the middle or at the bottom; whole copies saturated, over-exposed, JPEG'd, with a row pasted
+# over or painted out).  A pair that falls between the thresholds is left as a whole-image duplicate, which
+# over-states the share but never loses the pair.
+
+
+@dataclass
+class Strip:
+    """The part of a whole-panel match (imgdup.Match) that is really copied: one horizontal strip."""
+    box_a: list[float]         # panel pixels, as imgdup boxes (A unmirrored)
+    box_b: list[float]
+    frac_a: float              # share of each panel inside the strip
+    frac_b: float
+    ncc: float                 # texture agreement of the weakest copied row of bands
+    other: float               # texture agreement of the best row that differs
+    rows: list = field(default_factory=list)       # (y0, y1, texture ncc, intensity ncc) per row, aligned frame
+    n_rows: int = 1            # rows of bands inside the strip
+    noise: Optional[float] = None    # agreement of the background noise between the strip's bands; None: too
+                                     # little clean background to measure (re-compressed, or tightly cropped)
+    back: Optional[float] = None     # the same around the rows that differ
+
+
+def _band_runs(g: np.ndarray, valid: np.ndarray) -> list[tuple[int, int]]:
+    """Lines of `g` that hold dark bands, over its valid pixels: (first, last + 1) per run of lines."""
+    if float(np.median(g[valid])) < 110:
+        g = 255 - g                     # a negative: light bands on dark
+    bg = float(np.percentile(g[valid], 80))
+    dark = np.where(valid, np.clip(bg - g, 0, None), 0)
+    cols = valid.sum(axis=1)
+    prof = np.zeros(g.shape[0], np.float32)
+    for y in np.where(cols >= 0.5 * cols.max())[0]:
+        prof[y] = np.percentile(dark[y][valid[y]], 90)
+    if prof.max() < 25:
+        return []
+    on = prof > max(12.0, 0.3 * float(prof.max()))
+    runs: list[list[int]] = []
+    for y in np.where(on)[0]:
+        if runs and y - runs[-1][1] <= 3:
+            runs[-1][1] = int(y)
+        else:
+            runs.append([int(y), int(y)])
+    return [(a, b + 1) for a, b in runs if b - a + 1 >= 3]
+
+
+def shared_strip(m) -> Optional[Strip]:
+    """A whole-panel match (imgdup.Match) between two blots that holds for one horizontal strip only: after
+    alignment one row of bands (a loading control, typically) agrees in texture and band intensities, while another
+    row of bands, at the same place in the aligned panels, clearly agrees in neither.  That is two different images
+    sharing one strip, not one image shown twice.  None for an ordinary copy (every row agrees), a single row of
+    bands, or anything unclear."""
+    from .evidence import aligned
+    from .imgutil import decompose, dog, ncc
+
+    pa, pb = m.a.panel, m.b.panel
+    if pa.kind != "blot" or pb.kind != "blot" or not (is_grey(pa.image) and is_grey(pb.image)):
+        return None
+    geo = m.geo or decompose(m.M)
+    rot = abs((geo["rotation"] + 180) % 360 - 180)
+    if min(rot, 180 - rot) > 3 or geo.get("aniso", 1.0) > 1.35:
+        return None                     # turned sideways: the rows of one are the columns of the other
+    ref, mov, valid0 = aligned(m.a.g, m.b.g, m.M, m.flip)
+    a_is_ref = geo["scale"] >= 1.0
+    W = cv2.invertAffineTransform(m.M) if a_is_ref else m.M          # moving panel -> reference frame
+    h, w = ref.shape
+    ta = m.a.tmask[:, ::-1] if (m.flip and m.a.tmask is not None) else m.a.tmask
+    t_ref, t_mov = (ta, m.b.tmask) if a_is_ref else (m.b.tmask, ta)
+    valid = valid0.copy()
+    if t_mov is not None:               # printed text over either panel is not compared
+        valid &= cv2.warpAffine(t_mov.astype(np.uint8), W, (w, h), flags=cv2.INTER_NEAREST) == 0
+    if t_ref is not None and t_ref.shape == valid.shape:
+        valid &= ~t_ref
+    k = 2 * STRIP_EDGE + 1
+    valid = cv2.erode(valid.astype(np.uint8), np.ones((k, k), np.uint8)) > 0
+    if valid.sum() < 400:
+        return None
+    rf, mv = ref.astype(np.float32), mov.astype(np.float32)
+    runs_r, runs_m = _band_runs(rf, valid), _band_runs(mv, valid)
+    if len(runs_r) < 2 and len(runs_m) < 2:
+        return None                     # one row of bands: nothing to tell a strip from a whole copy
+    cols = valid.sum(axis=1)
+    inside = np.where(cols >= 0.5 * cols.max())[0]
+    top, bottom = int(inside.min()), int(inside.max()) + 1
+    # rows of bands in either panel; a row with bands in only one of them is compared too (a copy has them in both)
+    merged: list[list[int]] = []
+    for a, b in sorted(runs_r + runs_m):
+        if merged and a <= merged[-1][1] + 2:
+            merged[-1][1] = max(merged[-1][1], b)
+        else:
+            merged.append([a, b])
+    da, db = dog(rf), dog(mv)
+    sa, sb = cv2.GaussianBlur(rf, (0, 0), 1.5), cv2.GaussianBlur(mv, (0, 0), 1.5)
+    calm = _calm(rf) & _calm(mv)
+    rows_: list[tuple[int, int, float, float]] = []
+    cores: list[tuple[int, int]] = []       # the bands of each row, without padding
+    still_noise: set[int] = set()
+    for a, b in merged:
+        pad = max(2, int(0.3 * (b - a)))
+        y0, y1 = a - pad, b + pad
+        if y0 <= top or y1 >= bottom:
+            continue                    # a row cut by the edge of the overlap: half a row says little
+        mk = np.zeros_like(valid)
+        mk[y0:y1] = valid[y0:y1]
+        if mk.sum() < 300:
+            continue
+        # a row of a copy shown much darker or brighter loses its band texture to saturation but keeps the noise of
+        # the background between its bands; two different blots never share that noise
+        quiet = mk & calm
+        if quiet.sum() >= MIN_CALM and ncc(da, db, quiet) > STRIP_DIFF:
+            still_noise.add(len(rows_))
+        rows_.append((y0, y1, ncc(da, db, mk), ncc(sa, sb, mk)))
+        cores.append((a, b))
+    same = [i for i, (_, _, t, v) in enumerate(rows_) if t >= STRIP_SAME and v >= STRIP_SAME_INT]
+    diff = [i for i, (_, _, t, v) in enumerate(rows_)
+            if t <= STRIP_DIFF and v <= STRIP_DIFF_INT and i not in still_noise]
+    if not same or not diff or len(same) + len(diff) < len(rows_):
+        return None                     # no row differs, none agrees, or a row in between: leave it whole
+    if same != list(range(same[0], same[-1] + 1)) or any(same[0] < i < same[-1] for i in diff):
+        return None                     # two separate strips: not one strip
+    lo, hi = min(rows_[i][2] for i in same), max(rows_[i][2] for i in diff)
+    if lo - hi < STRIP_GAP:
+        return None
+    # the strip: the copied rows with a little background, never reaching into a row that differs (its bands and
+    # their blurred edges), but always holding every copied band
+    y0, y1 = rows_[same[0]][0], rows_[same[-1]][1]
+    grow = max(3, int(0.3 * (y1 - y0)))
+    y0 = min(max(max((rows_[i][1] for i in range(same[0])), default=0), y0 - grow, 0), cores[same[0]][0])
+    y1 = max(min(min((rows_[i][0] for i in range(same[-1] + 1, len(rows_))), default=h), y1 + grow, h),
+             cores[same[-1]][1])
+    # one image copied whole, with a row of bands pasted over, painted out or redrawn, also has a row that differs;
+    # but the background around that row is still the copy's.  Two different blots never share it.
+    lines = np.arange(h)
+    near = np.argmin(np.stack([np.maximum(np.maximum(a - lines, lines - (b - 1)), 0) for a, b in cores]), axis=0)
+    around = np.isin(near, diff) & ((lines < y0) | (lines >= y1))
+    for r0, r1, _, _ in rows_:
+        around[max(0, r0):r1] = False
+    back_mask = valid & calm & around[:, None]
+    around_ncc = ncc(da, db, back_mask) if back_mask.sum() >= MIN_CALM else None
+    if around_ncc is not None and around_ncc > STRIP_BACK:
+        return None
+    inner = np.zeros_like(valid)
+    inner[y0:y1] = valid[y0:y1] & calm[y0:y1]
+    noise = ncc(da, db, inner) if inner.sum() >= MIN_CALM else None
+    band = np.zeros_like(valid0)
+    band[y0:y1] = valid0[y0:y1]
+    ys, xs = np.where(band)
+    if len(ys) < 100:
+        return None
+    box_ref = [float(xs.min()), float(ys.min()), float(xs.max() - xs.min() + 1), float(ys.max() - ys.min() + 1)]
+    inv = cv2.invertAffineTransform(W)
+    x0, yy0, bw, bh = box_ref
+    corners = np.float32([[x0, yy0], [x0 + bw, yy0], [x0, yy0 + bh], [x0 + bw, yy0 + bh]])
+    back = cv2.transform(corners[None], inv)[0]
+    mh, mw = (m.b.g if a_is_ref else m.a.g).shape[:2]          # the moving panel itself, not its warped view
+    bx0, by0 = np.clip(back.min(axis=0), 0, [mw, mh])
+    bx1, by1 = np.clip(back.max(axis=0), 0, [mw, mh])
+    box_mov = [float(bx0), float(by0), float(bx1 - bx0), float(by1 - by0)]
+    box_a, box_b = (list(box_ref), box_mov) if a_is_ref else (box_mov, list(box_ref))
+    if m.flip:
+        box_a[0] = m.a.g.shape[1] - box_a[0] - box_a[2]
+    frac_a = min(1.0, box_a[2] * box_a[3] / (m.a.g.shape[0] * m.a.g.shape[1]))
+    frac_b = min(1.0, box_b[2] * box_b[3] / (m.b.g.shape[0] * m.b.g.shape[1]))
+    return Strip([round(v, 1) for v in box_a], [round(v, 1) for v in box_b], frac_a, frac_b, float(lo), float(hi),
+                 rows_, len(same), None if noise is None else float(noise),
+                 None if around_ncc is None else float(around_ncc))
+
+
+def pair_rows(pa: Panel, pb: Panel) -> list[RowMatch]:
+    """Every row of bands of `pa` confirmed as a copy of a row of `pb` (not inside one panel), strongest first."""
+    out = []
+    for a in rows(pa):
+        for b in rows(pb):
+            m = compare(a, b)
+            if m is not None and not _same_place(m):
+                out.append(m)
+    return sorted(out, key=lambda m: (m.ncc_fine, m.ncc_int), reverse=True)

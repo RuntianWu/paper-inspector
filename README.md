@@ -87,7 +87,10 @@ Command line:
 
 Mac app: `./mac/build_app.sh`, then open `mac/build/Paper Inspector.app`. It starts the same engine.
 
-Optional: `brew install tesseract`, which masks text printed inside images and removes a class of false alarms.
+Text printed inside images (labels, scale-bar captions, microscope data bars) is read with macOS's own text
+recognition through `pi-textfind`, a small helper the Mac package builds (`cd mac && swift build -c release`; the
+app bundles it). Elsewhere, an installed Tesseract (`brew install tesseract`) is used. A copy finding that matches
+only through such text is reported at medium with the reason instead of as a strong flag.
 
 Data stays in `~/.paperinspector` (set `PAPERINSPECTOR_HOME` to move it). The engine answers only local requests.
 To use the AI investigator, choose a model and paste its key in Settings; the key is saved only in a local file
@@ -111,16 +114,23 @@ that only you can read.
 
 - **Synthetic benchmark** (`tools/bench.py --n 4 --seed 99`, held-out draw of 252 papers): realistic
   fluorescence, histology, phase-contrast, photo and blot figures laid out as real PDFs, each with one planted
-  manipulation. **92.0%** of planted manipulations found (195/212). **0 of 40** clean papers and 0 of 212
+  manipulation. **92.5%** of planted manipulations found (196/212). **0 of 40** clean papers and 0 of 212
   manipulated papers had a false alarm. Weakest areas: subtle blot splices and cloned patches.
-- **Real papers** (`tools/real_cases.py` and `tools/real_eval.py`): retracted and non-retracted PLOS ONE papers,
-  scored against what each retraction notice says. 12 retracted and 12 non-retracted PLOS ONE papers. Of the 7 retracted for image problems, the
-  figure the notice names was flagged in 4; the misses are band-level problems inside one blot (flipped bands, lane
-  splices). Median risk score **44** for retracted papers against **0** for non-retracted ones; 7 of 12 retracted and
-  3 of 12 non-retracted papers scored 40 or more. The three flagged controls carry strong image flags that a person
-  should look at: controls are not guaranteed clean. Real figures are much harder than synthetic ones, so treat the
-  score as triage, not judgement.
-- **Tests**: about 500 Python tests (detectors, data, statistics, text, references, inputs, HTTP API and
+- **Real papers** (`tools/real_cases.py`, `tools/real_eval.py`, `tools/real_rescan.py`): retracted papers scored
+  against what each retraction notice says, next to non-retracted controls from the same journal and year; tuned on
+  a dev half, reported on a held-out half. PLOS ONE (244 papers): the figure the notice names is flagged in **38 of
+  46** held-out image retractions (chance level 15/46), and with a strong flag (high or critical, or medium with no
+  innocent reason) in 23 of 46 (chance 6/46); 8 of 46 controls carry a high/critical image flag. Eight other journals
+  (459 papers): a strong flag on a named figure in **41 of 108** (chance 26/108), 35 of 56 where the notice names a
+  problem the paper itself shows (chance 18/56); 51 of 108 controls are flagged, mostly charts read as pictures,
+  printed marks that are not text and regular layouts. For screening many papers, each report also carries a
+  screening score: at its `strong` level, 2.6% of 664 held-out controls (1.8% are false alarms: AI reviewers
+  who looked at the images judged some of those flagged to hold real copies) and 11% of 154 held-out image retractions are flagged (the batch command lists
+  papers by it). On a fresh set drawn after all tuning (224 controls, 112 image retractions from 12 journals), it
+  flags 3.1% of controls, 6 of the 7 judged by AI reviewers to hold a real undisclosed copy (0.4% false alarms), and 12% of image
+  retractions, each judged by them to rest on a real copy. A person has not yet confirmed these verdicts. Controls are not guaranteed clean, and real figures are much harder
+  than synthetic ones, so treat the score as triage, not judgement.
+- **Tests**: about 1,200 Python tests (detectors, data, statistics, text, references, inputs, HTTP API and
   security) and 36 Swift tests. No test uses the network.
 
 A screen finds candidates, not verdicts. Every flag needs a person to look at it, and many have innocent
@@ -137,7 +147,9 @@ explanations.
 | `tools/` | Benchmarks and asset scripts |
 | `docs/` | Handover guide, roadmap, submission write-up, demo script |
 
-New to the code? Start with [docs/HANDOVER.md](docs/HANDOVER.md).
+New to the code? Start with [docs/HANDOVER.md](docs/HANDOVER.md); what changed in this release is in
+[docs/CHANGES.md](docs/CHANGES.md), and the latest evaluation on positive and negative controls in
+[docs/REPORT.md](docs/REPORT.md).
 
 ## Credits
 

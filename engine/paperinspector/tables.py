@@ -278,8 +278,7 @@ def read_xlsx(path: Path, label: str) -> list[Table]:
         return out
     try:
         props = wb_v.properties
-        meta = {"creator": props.creator or "", "last_modified_by": props.lastModifiedBy or "",
-                "created": str(props.created or ""), "modified": str(props.modified or "")}
+        meta = {"created": str(props.created or ""), "modified": str(props.modified or "")}   # no person names
         with zipfile.ZipFile(path) as z:
             try:
                 meta.update({k: v for k, v in _ooxml_meta(z, path.suffix.lower()[1:]).items()
@@ -435,14 +434,40 @@ def read_docx(path: Path, label: str) -> tuple[list[Table], str, list[bytes]]:
             fm = {}
         for t in tables:
             t.meta.update(fm)
+        hidden = _docx_fallback_only(z)
         for i in z.infolist():
             # the caller keeps 40; a crafted file must not make us inflate every entry first
             if len(images) >= MAX_DOCX_IMAGES:
                 break
-            if i.filename.startswith("word/media/") and i.file_size <= MAX_DOCX_IMAGE and \
-                    Path(i.filename).suffix.lower() in (".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp"):
+            if i.filename.startswith("word/media/") and i.file_size <= MAX_DOCX_IMAGE and i.filename not in hidden \
+                    and Path(i.filename).suffix.lower() in (".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp"):
                 images.append(z.read(i))
     return tables, text, images
+
+
+_FALLBACK = re.compile(r"<mc:Fallback\b.*?</mc:Fallback>", re.S)
+_REL_REF = re.compile(r'\br:(?:embed|id|link)="([^"]+)"')
+
+
+def _docx_fallback_only(z: zipfile.ZipFile) -> set[str]:
+    """Media files the document shows only inside `mc:Fallback`: the copy older Word versions display instead of a
+    drawing.  Word stores such a picture twice, and the two copies would be compared as one picture shown twice."""
+    import xml.etree.ElementTree as ET
+
+    try:
+        doc = z.read("word/document.xml").decode("utf-8", "replace")
+        rels = ET.fromstring(z.read("word/_rels/document.xml.rels"))
+    except (KeyError, ET.ParseError, OSError, zipfile.BadZipFile, RuntimeError, ValueError):
+        return set()
+    target = {r.get("Id"): r.get("Target", "") for r in rels if r.get("Id")}
+    fallback = {m for block in _FALLBACK.findall(doc) for m in _REL_REF.findall(block)}
+    shown = set(_REL_REF.findall(_FALLBACK.sub("", doc)))
+    out = set()
+    for rid in fallback - shown:
+        t = target.get(rid, "")
+        if t and not t.startswith(("http:", "https:", "/")):
+            out.add(str(Path("word") / t).replace("\\", "/"))
+    return out
 
 
 def read_jats_tables(xml: str, label: str = "") -> list[Table]:

@@ -25,13 +25,14 @@ const GAP = 16;
 /** The blink comparator on the full dark stage.  Two aligned copies are shown in the same place: identical pictures
  *  stand still, different ones shimmer.  Swipe, onion, difference and side by side answer the same question other
  *  ways.  Zoom and pan are shared by every mode. */
-export function CompareStage({ a, b, diff, labelA, labelB, aligned, measures, active, toolbarStart, toolbarEnd, onBack }: {
+export function CompareStage({ a, b, diff, labelA, labelB, aligned, forFinding, measures, active, toolbarStart, toolbarEnd, onBack }: {
   a: string;
   b: string;
   diff?: string;
   labelA: string;
   labelB: string;
   aligned: boolean | null;
+  forFinding?: boolean;     // the pair a finding names (the scan matched it), not two panels picked by hand
   measures?: ReactNode;
   active: boolean;
   toolbarStart?: ReactNode;
@@ -57,7 +58,8 @@ export function CompareStage({ a, b, diff, labelA, labelB, aligned, measures, ac
   }, [a, b]);
   useEffect(() => {
     if (aligned === false) setMode("side");
-  }, [aligned]);
+    else if (aligned === true) setMode((m) => (m === "side" ? prefs.mode : m));
+  }, [aligned]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (reduce) setPlaying(false);
   }, [reduce]);
@@ -149,7 +151,9 @@ export function CompareStage({ a, b, diff, labelA, labelB, aligned, measures, ac
 
       {aligned === false && (
         <div className="stage-banner" role="status">
-          No shared content was found under any shift, rotation, mirror or rescale. The panels are shown unaligned.
+          {forFinding
+            ? "The comparator could not line these two panels up again, so they are shown side by side. It lines up shifted, turned, mirrored and rescaled copies; a copy shown as a negative, one shared row of bands, or a run scanned before printed letters were kept needs the finding's own evidence pictures."
+            : "These panels could not be lined up automatically under any shift, rotation, mirror or rescale, so they are shown side by side, unaligned."}
         </div>
       )}
 

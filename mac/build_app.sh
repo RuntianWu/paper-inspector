@@ -10,6 +10,8 @@ APP="build/Paper Inspector.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$(swift build -c release --show-bin-path)/PaperInspector" "$APP/Contents/MacOS/PaperInspector"
+# the reader for text printed inside images (macOS Vision); the app tells the engine where it is
+cp "$(swift build -c release --show-bin-path)/pi-textfind" "$APP/Contents/MacOS/pi-textfind"
 
 ICONSET=build/PaperInspector.iconset
 rm -rf "$ICONSET"

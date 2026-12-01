@@ -1,0 +1,3391 @@
+{
+ "note": "What each PLOS ONE retraction notice says was wrong, read from the notice by two independent readers (a third settled the rare disagreements) and checked against the figure numbers in the notice text. image: figure numbers named for an image problem; types: duplicate-panels, within-image, splice, altered, flow-cytometry, unspecified; split: 'dev' may be used to tune thresholds, 'held-out' only to report. Controls are non-retracted PLOS ONE articles from the same year and field as an image case, in that case's split; they are not guaranteed clean. Made with tools/collect_cases.py (draw seed 11). 'visible' says what a scan of the article alone could see, read from the notice by two readers blind to each other and to every scan result (they agreed on all 102 notices in this file; an adjudicator decided the ones both called unclear): within (a repeat or an edit inside this article), cross (reuse from other publications only), none (nothing a copy or edit check can see, such as missing raw data), unclear (too vague to tell).",
+ "10.1371/journal.pone.0156022": {
+  "image": [
+   "4",
+   "7"
+  ],
+  "kind": "Figure panels overlapped with images in earlier publications representing different conditions, without attribution.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0294011",
+  "year": 2016,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0011299": {
+  "image": [
+   "5"
+  ],
+  "kind": "Figure 5 was copied from figures previously published in another journal article.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/annotation/34c1603f-14a5-4b47-871c-324de18f158a",
+  "year": 2010,
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.1371/journal.pone.0094855": {
+  "image": [
+   "2",
+   "5"
+  ],
+  "kind": "FACS plots appeared derived from the same file with different gating, controls were inappropriate, and the original data were unavailable.",
+  "types": [
+   "flow-cytometry",
+   "duplicate-panels"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0205767",
+  "year": 2014,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0078061": {
+  "image": [
+   "4",
+   "5",
+   "6",
+   "7"
+  ],
+  "kind": "Overlapping blot and migration/invasion panels, apparent splice lines, a mislabelled graph axis, and inadequate statistical analysis.",
+  "types": [
+   "duplicate-panels",
+   "splice"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0355253",
+  "year": 2013,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0060369": {
+  "image": [
+   "2",
+   "3"
+  ],
+  "kind": "Part of a series with peer review and authorship concerns; figure images resembled those in another article.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "paper-mill-or-peer-review",
+   "authorship-or-consent",
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0282980",
+  "year": 2013,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0008590": {
+  "image": [
+   "2",
+   "3",
+   "4",
+   "6",
+   "9",
+   "S6"
+  ],
+  "kind": "Duplicated blot panels across figures, repeated background elements, lane discontinuities, and edited backgrounds in fluorescence images.",
+  "types": [
+   "duplicate-panels",
+   "within-image",
+   "splice",
+   "altered"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0264672",
+  "year": 2010,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0183803": {
+  "image": [
+   "2"
+  ],
+  "kind": "Authors listed without consent, poor methods reporting, questionable Fig 2 western blots, and missing raw data.",
+  "types": [
+   "unspecified"
+  ],
+  "other": [
+   "authorship-or-consent",
+   "data-or-results"
+  ],
+  "visible": "unclear",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0203635",
+  "year": 2017,
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.1371/journal.pone.0069485": {
+  "image": [
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "S2"
+  ],
+  "kind": "Cell images and blot lanes duplicated across figures, plus splicing; an institutional investigation found duplication, adjustment and mislabeling.",
+  "types": [
+   "duplicate-panels",
+   "splice",
+   "altered"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0205288",
+  "year": 2013,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0010532": {
+  "image": [
+   "S1",
+   "S2",
+   "S3"
+  ],
+  "kind": "Class-average images were derived from different classification sets than described, and panels in two supplementary figures appeared similar after flipping or rotation.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0335095",
+  "year": 2010,
+  "agreement": "adjudicated",
+  "confidence": "medium"
+ },
+ "10.1371/journal.pone.0061167": {
+  "image": [
+   "5",
+   "6"
+  ],
+  "kind": "An actin blot panel was duplicated, and FACS plots for different samples looked too similar; the raw data were unavailable.",
+  "types": [
+   "duplicate-panels",
+   "flow-cytometry"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0268357",
+  "year": 2013,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0108971": {
+  "image": [
+   "6",
+   "8",
+   "9"
+  ],
+  "kind": "Blots were spliced, had background irregularities, and included an edited band; some original blots were unavailable and two data plots looked alike.",
+  "types": [
+   "splice",
+   "altered"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0281394",
+  "year": 2014,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0099594": {
+  "image": [
+   "4",
+   "6",
+   "7"
+  ],
+  "kind": "Invasion assay images and western blot bands were duplicated, some rotated or flipped, and a cell line was misidentified.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "other"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0295163",
+  "year": 2014,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0092416": {
+  "image": [
+   "2",
+   "3",
+   "5",
+   "6"
+  ],
+  "kind": "Identical western blot bands were reused across figures, and vertical discontinuities suggest spliced lanes.",
+  "types": [
+   "duplicate-panels",
+   "splice"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0255763",
+  "year": 2014,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0089841": {
+  "image": [
+   "2",
+   "5",
+   "6"
+  ],
+  "kind": "Culture images and blot panels (ERK, Akt, p-ERK, beta-actin) were duplicated across experiments; the original data were unavailable.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0231890",
+  "year": 2014,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0011772": {
+  "image": [
+   "1",
+   "2",
+   "3",
+   "6"
+  ],
+  "kind": "Western blot loading controls and bands looked duplicated, and blots showed possible splicing; original data were no longer available.",
+  "types": [
+   "duplicate-panels",
+   "within-image",
+   "splice"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0268235",
+  "year": 2010,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0032368": {
+  "image": [
+   "1",
+   "3",
+   "4",
+   "5"
+  ],
+  "kind": "Blots and micrographs matched images in other articles or other panels for different conditions; the underlying data were no longer available.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0240574",
+  "year": 2012,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0040148": {
+  "image": [
+   "4"
+  ],
+  "kind": "Western blot lanes in Fig 4B and 4C appeared repeated, with vertical and background discontinuities; uncropped scans were no longer available.",
+  "types": [
+   "within-image",
+   "duplicate-panels",
+   "splice",
+   "altered"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0215889",
+  "year": 2012,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0090660": {
+  "image": [
+   "3",
+   "4"
+  ],
+  "kind": "A beta-actin panel was reused, Transwell images had repeated clusters and mismatched backgrounds, and the underlying data did not match.",
+  "types": [
+   "duplicate-panels",
+   "within-image",
+   "altered"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0244942",
+  "year": 2014,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0082375": {
+  "image": [
+   "3"
+  ],
+  "kind": "Western blot lanes reused from other articles representing different experiments; undeclared related submission and raw blots unavailable.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication",
+   "authorship-or-consent"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0228462",
+  "year": 2013,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0090062": {
+  "image": [
+   "1",
+   "2",
+   "4"
+  ],
+  "kind": "Blot lanes were duplicated between Fig 1C and 4F, Fig 2 blots looked spliced, and undeclared outsourced experiments lacked raw data.",
+  "types": [
+   "duplicate-panels",
+   "splice"
+  ],
+  "other": [
+   "other"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0210896",
+  "year": 2014,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0031884": {
+  "image": [
+   "1",
+   "3",
+   "4",
+   "7"
+  ],
+  "kind": "Many western blot panels are duplicated, some flipped, within the article and across other retracted articles.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0327905",
+  "year": 2012,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0180514": {
+  "image": [
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "kind": "Histology images were mislabelled or misinterpreted, and western blots showed duplicated lanes, background discontinuities and admitted inappropriate modification.",
+  "types": [
+   "duplicate-panels",
+   "splice",
+   "altered"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0241463",
+  "year": 2017,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0063966": {
+  "image": [
+   "1",
+   "2",
+   "4"
+  ],
+  "kind": "Flow plots from the same file shown as different conditions, similar stained-cell regions, an inserted white rectangle, and duplicated blot lanes.",
+  "types": [
+   "flow-cytometry",
+   "duplicate-panels",
+   "within-image",
+   "altered"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0231103",
+  "year": 2013,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0061363": {
+  "image": [
+   "1",
+   "5",
+   "7"
+  ],
+  "kind": "Blot and cell image backgrounds show straight-edged cut-offs and mismatched rectangular areas, which suggests editing.",
+  "types": [
+   "altered"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0252974",
+  "year": 2013,
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.1371/journal.pone.0067342": {
+  "image": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "kind": "Immunohistochemistry images and western blot panels were reused, rotated or flipped, to represent different conditions across figures.",
+  "types": [
+   "duplicate-panels",
+   "within-image"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0276208",
+  "year": 2013,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0289024": {
+  "image": [
+   "1",
+   "2",
+   "5",
+   "7",
+   "8"
+  ],
+  "kind": "Image and blot panels duplicated within the article, some flipped, and matching panels in other groups' articles.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0300802",
+  "year": 2023,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0309795": {
+  "image": [
+   "3",
+   "4",
+   "5"
+  ],
+  "kind": "Repeated regions within image panels, a questionable flow cytometry plot, and a misclassified HepG2 cell line.",
+  "types": [
+   "within-image",
+   "flow-cytometry"
+  ],
+  "other": [
+   "other"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0326075",
+  "year": 2024,
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.1371/journal.pone.0053072": {
+  "image": [
+   "2",
+   "4"
+  ],
+  "kind": "Blot lanes and loading controls looked duplicated, with discontinuities and repeated background patterns; a control cell line was possibly contaminated.",
+  "types": [
+   "within-image",
+   "duplicate-panels",
+   "splice",
+   "altered"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0295656",
+  "year": 2013,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0015420": {
+  "image": [
+   "3",
+   "4"
+  ],
+  "kind": "Retracted for relying on retracted work; blot lanes in one figure also resembled a panel for different conditions in another.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "other"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0355536",
+  "year": 2010,
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.1371/journal.pone.0100340": {
+  "image": [
+   "4"
+  ],
+  "kind": "RIP image panels were duplicated across cell lines, and non-specific primer sets undermined the key mechanistic conclusion.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0318789",
+  "year": 2014,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0083080": {
+  "image": [
+   "2"
+  ],
+  "kind": "Part of a series with peer review and authorship concerns; a Fig 2C image resembled figures in another article; a table broke human-subjects policy.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "paper-mill-or-peer-review",
+   "authorship-or-consent",
+   "plagiarism-or-duplicate-publication",
+   "ethics-approval"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0283113",
+  "year": 2013,
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.1371/journal.pone.0065218": {
+  "image": [
+   "2",
+   "4",
+   "5",
+   "6"
+  ],
+  "kind": "Blot and cell-staining images were duplicated or flipped within and across figures and overlapped with images in other articles.",
+  "types": [
+   "duplicate-panels",
+   "within-image"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0222417",
+  "year": 2013,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0272776": {
+  "image": [
+   "7"
+  ],
+  "kind": "Repeated cell clusters, similar total and phospho blots, background discontinuities, and a contaminated, unauthenticated cell line.",
+  "types": [
+   "within-image",
+   "duplicate-panels",
+   "splice",
+   "altered"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0287805",
+  "year": 2022,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0161468": {
+  "image": [
+   "6"
+  ],
+  "kind": "Blot lanes were reused, relabeled, from other uncredited works; an institutional investigation found the figure falsified.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication",
+   "data-or-results"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0309551",
+  "year": 2016,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0227634": {
+  "image": [
+   "S2"
+  ],
+  "kind": "Western blot backgrounds in supplementary figure panels showed repeated similar areas, and some blots were too low-resolution to assess.",
+  "types": [
+   "within-image"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0296552",
+  "year": 2020,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0073672": {
+  "image": [
+   "2",
+   "4",
+   "6",
+   "7"
+  ],
+  "kind": "FACS plots and histograms looked more similar than independent results would, and blot lanes and panels appeared duplicated.",
+  "types": [
+   "flow-cytometry",
+   "duplicate-panels",
+   "within-image"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0319529",
+  "year": 2013,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0151922": {
+  "image": [
+   "2"
+  ],
+  "kind": "A flow cytometry dot plot was reused to represent a different tissue and another study, and temperature data were falsified.",
+  "types": [
+   "flow-cytometry",
+   "duplicate-panels"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0307483",
+  "year": 2016,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0013006": {
+  "image": [
+   "2",
+   "4",
+   "6",
+   "7",
+   "8",
+   "S3"
+  ],
+  "kind": "Blot and image panels appeared similar or overlapping within the article and with another article; the authors did not respond.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0328091",
+  "year": 2010,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0069001": {
+  "image": [
+   "2",
+   "6",
+   "7"
+  ],
+  "kind": "Repeated lanes within blots, undisclosed splicing in Fig 2, and the same image shown as two figures; original data unavailable.",
+  "types": [
+   "within-image",
+   "splice",
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0260686",
+  "year": 2013,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0031388": {
+  "image": [
+   "4",
+   "7"
+  ],
+  "kind": "Blot lanes looked repeated or similar, with vertical and horizontal discontinuities, and a lane matched another panel when flipped; raw data unavailable.",
+  "types": [
+   "within-image",
+   "splice",
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0215587",
+  "year": 2012,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0132377": {
+  "image": [
+   "1",
+   "3",
+   "4",
+   "5"
+  ],
+  "kind": "Repeated areas within micrographs, similar panels within and across articles, similar FACS plots, and discontinuous regions in images.",
+  "types": [
+   "within-image",
+   "duplicate-panels",
+   "flow-cytometry",
+   "altered"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0350314",
+  "year": 2015,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0116170": {
+  "image": [
+   "2",
+   "4",
+   "5"
+  ],
+  "kind": "Migration and invasion assay panels duplicated or overlapping within the article and with a previously published article.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0244268",
+  "year": 2015,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0091656": {
+  "image": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "kind": "Western blot lanes and panels across Figs 1-5 appeared duplicated or overlapping; underlying data no longer available.",
+  "types": [
+   "duplicate-panels",
+   "within-image"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0333839",
+  "year": 2014,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0116061": {
+  "image": [
+   "6"
+  ],
+  "kind": "A blot panel showed repeated bands and background areas, horizontal and vertical discontinuities, and inconsistent background regions.",
+  "types": [
+   "within-image",
+   "splice",
+   "altered"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0347913",
+  "year": 2014,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0078108": {
+  "image": [
+   "2",
+   "4",
+   "5",
+   "S2"
+  ],
+  "kind": "Blot panels duplicated across conditions, some flipped, repeated lanes, and multiple vertical or horizontal splice discontinuities.",
+  "types": [
+   "duplicate-panels",
+   "within-image",
+   "splice"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0320874",
+  "year": 2013,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0202110": {
+  "image": [
+   "1",
+   "2"
+  ],
+  "kind": "Beta-actin blot panels overlap with those in other articles, and two Figure 2 panels overlap despite showing different conditions.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0347088",
+  "year": 2018,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0073214": {
+  "image": [
+   "S4",
+   "S14"
+  ],
+  "kind": "Western blot panels appeared reused across proteins, including flipped, with a lane discontinuity, and tissue images overlapped; originals unavailable.",
+  "types": [
+   "duplicate-panels",
+   "splice"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0321802",
+  "year": 2013,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0188844": {
+  "image": [
+   "1",
+   "3",
+   "4",
+   "5"
+  ],
+  "kind": "Undeclared reuse of data and microscopy images from an earlier study, plus an inapplicable ethics approval and an incorrect funding statement.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication",
+   "ethics-approval",
+   "other"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0304210",
+  "year": 2017,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0095908": {
+  "image": [
+   "6",
+   "7",
+   "8"
+  ],
+  "kind": "Panels in Figs 6-8 overlap with images in several other publications representing different experimental conditions; underlying data not provided.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "cross",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0294007",
+  "year": 2014,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0104546": {
+  "image": [
+   "2",
+   "3"
+  ],
+  "kind": "Blot discontinuities from rearranged bands, a duplicated electron micrograph, and missing control data.",
+  "types": [
+   "splice",
+   "duplicate-panels"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0230396",
+  "year": 2014,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0035324": {
+  "image": [
+   "2",
+   "3",
+   "5",
+   "7",
+   "8",
+   "12"
+  ],
+  "kind": "Text overlap with prior work, reused GAPDH loading controls across figures, and Figure 8 images reappearing in a later article.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0275548",
+  "year": 2012,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0261127": {
+  "image": [
+   "3",
+   "7"
+  ],
+  "kind": "Cell and tissue image panels appeared reused from other publications, and the animal ethics approval did not match the study.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "ethics-approval"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0340042",
+  "year": 2021,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0106262": {
+  "image": [
+   "1"
+  ],
+  "kind": "All HSP70 blot lanes looked alike and matched a band in another blot; the institution found data manipulation.",
+  "types": [
+   "within-image",
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0202136",
+  "year": 2014,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0125634": {
+  "image": [
+   "2",
+   "4",
+   "6",
+   "S2"
+  ],
+  "kind": "Western blot panels were reused within the article and matched panels in other retracted articles, some flipped.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0284594",
+  "year": 2015,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0310458": {
+  "image": [
+   "4",
+   "6"
+  ],
+  "kind": "Microscopy and histology panels overlapped across different conditions, blots in a supplementary file overlapped, and individual-level data seemed unreliable.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0361831",
+  "year": 2025,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0067591": {
+  "image": [
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "kind": "FACS panels for different conditions looked too similar, a GAPDH blot appeared spliced, and underlying data were unavailable.",
+  "types": [
+   "flow-cytometry",
+   "duplicate-panels",
+   "splice"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0250313",
+  "year": 2013,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0102621": {
+  "image": [
+   "1",
+   "3",
+   "5"
+  ],
+  "kind": "Part of a series with peer review and authorship concerns; images were similar between figures and to figures in other articles.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "paper-mill-or-peer-review",
+   "authorship-or-consent"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0282982",
+  "year": 2014,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0019605": {
+  "image": [
+   "1",
+   "2",
+   "3",
+   "6"
+  ],
+  "kind": "Western blot panels were duplicated, sometimes flipped, across figures, with repeated lanes and a vertical discontinuity; raw data unavailable.",
+  "types": [
+   "duplicate-panels",
+   "within-image",
+   "splice"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0212884",
+  "year": 2011,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0040576": {
+  "image": [
+   "4"
+  ],
+  "kind": "Western blot panels in Fig 4 resembled another article's panel and contained repeated lanes; original images unavailable or mismatched.",
+  "types": [
+   "duplicate-panels",
+   "within-image"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0352619",
+  "year": 2012,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0101602": {
+  "image": [
+   "2",
+   "6",
+   "7",
+   "8",
+   "9"
+  ],
+  "kind": "Retinal images showed repeated regions within images and overlapping or mislabeled panels across figures; original data were not provided.",
+  "types": [
+   "duplicate-panels",
+   "within-image"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0227327",
+  "year": 2014,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0075025": {
+  "image": [
+   "1",
+   "2",
+   "3"
+  ],
+  "kind": "Multiple western blot panels showed vertical and horizontal irregularities; authors gave no response or underlying data.",
+  "types": [
+   "splice"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0325958",
+  "year": 2013,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0131995": {
+  "image": [
+   "1"
+  ],
+  "kind": "Overlapping image panels for different conditions, questionable replacement images and error bars, and incomplete reporting of animal procedures.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "data-or-results",
+   "ethics-approval"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0349181",
+  "year": 2015,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0024849": {
+  "image": [
+   "2",
+   "3"
+  ],
+  "kind": "Western blot lanes looked duplicated across and within panels and showed vertical splicing discontinuities; raw data were unavailable.",
+  "types": [
+   "duplicate-panels",
+   "within-image",
+   "splice"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0239102",
+  "year": 2011,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0128648": {
+  "image": [
+   "1",
+   "2",
+   "4",
+   "6",
+   "7",
+   "8"
+  ],
+  "kind": "Blot images duplicated across figures and reused from other publications representing different experiments; some original data unavailable.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0259219",
+  "year": 2015,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0334217": {
+  "image": [
+   "5",
+   "6",
+   "7",
+   "8",
+   "9"
+  ],
+  "kind": "Publication process manipulation, unsupported citations, text overlap, Figs 5-9 resembling another article, and an author listed without consent.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "paper-mill-or-peer-review",
+   "plagiarism-or-duplicate-publication",
+   "authorship-or-consent",
+   "other"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0351485",
+  "year": 2025,
+  "agreement": "both",
+  "confidence": "low"
+ },
+ "10.1371/journal.pone.0089811": {
+  "image": [
+   "1",
+   "2",
+   "3",
+   "8"
+  ],
+  "kind": "Overlapping micrograph panels, repeated blot lanes and background regions, and an edited blot background; original blots for some figures unavailable.",
+  "types": [
+   "duplicate-panels",
+   "within-image",
+   "altered"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0345512",
+  "year": 2014,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0099254": {
+  "image": [
+   "3",
+   "5"
+  ],
+  "kind": "Cell clusters repeated across Fig 5D panels and black boxes appeared below Fig 3A blot bands; uncropped blot scans were unavailable.",
+  "types": [
+   "duplicate-panels",
+   "altered"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0215712",
+  "year": 2014,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0170860": {
+  "image": [
+   "2",
+   "4"
+  ],
+  "kind": "Cell images in two figures matched panels for different experiments in articles by other author groups.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0300804",
+  "year": 2017,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0191325": {
+  "image": [
+   "1",
+   "3"
+  ],
+  "kind": "Background smears and a splice line in blots; EdU micrograph panels duplicated internally and matching other groups' publications when rotated.",
+  "types": [
+   "altered",
+   "splice",
+   "duplicate-panels"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0300808",
+  "year": 2018,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0292179": {
+  "image": [
+   "1"
+  ],
+  "kind": "Moth photographs looked too similar for separate specimens, dataset values were repetitive and erroneous, and 40-generation claims lacked data.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0360873",
+  "year": 2024,
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.1371/journal.pone.0028563": {
+  "image": [
+   "1",
+   "2",
+   "3"
+  ],
+  "kind": "Institutional investigation found duplicated images in Figs 1B and 3C and manipulated western blots in Figs 2B and 3D.",
+  "types": [
+   "duplicate-panels",
+   "altered"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0192239",
+  "year": 2011,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0241509": {
+  "image": [
+   "1"
+  ],
+  "kind": "Beta-actin blot panels overlapped with those in other articles, and the ethics approval document raised integrity concerns.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "ethics-approval"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0347086",
+  "year": 2020,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0046720": {
+  "image": [
+   "3",
+   "6",
+   "7",
+   "8"
+  ],
+  "kind": "Investigation found falsification: mislabelled blot and micrograph images, and blot lanes duplicated between panels for different conditions.",
+  "types": [
+   "duplicate-panels",
+   "unspecified"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0343105",
+  "year": 2012,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0093041": {
+  "image": [
+   "2",
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "kind": "ERK blot lanes repeated across figures, some flipped, plus vertical discontinuities in blots; the underlying data did not resolve these.",
+  "types": [
+   "duplicate-panels",
+   "splice"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0320172",
+  "year": 2014,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0098544": {
+  "image": [
+   "2",
+   "3"
+  ],
+  "kind": "One cell image contained repeated elements, and several panels overlapped across figures despite showing different conditions; raw images were unavailable.",
+  "types": [
+   "within-image",
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0270174",
+  "year": 2014,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0078700": {
+  "image": [
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8"
+  ],
+  "kind": "Invasion, migration and blot panels overlapped within the article, and with other articles, some flipped; underlying data raised more concerns.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0328012",
+  "year": 2013,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0093905": {
+  "image": [
+   "2",
+   "3",
+   "4",
+   "6",
+   "8"
+  ],
+  "kind": "Western blot lanes duplicated across and within figures, contrast adjusted blots, missing loading controls and unnormalized quantification.",
+  "types": [
+   "duplicate-panels",
+   "within-image",
+   "altered"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0205914",
+  "year": 2014,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0089686": {
+  "image": [
+   "1",
+   "2",
+   "3",
+   "7"
+  ],
+  "kind": "Overlapping tumor, IHC and blot panels, some reused and modified from other articles; mismatched IgG controls; humane endpoints not described.",
+  "types": [
+   "duplicate-panels",
+   "altered"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication",
+   "ethics-approval",
+   "data-or-results"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0331410",
+  "year": 2014,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0313446": {
+  "image": [
+   "1",
+   "2",
+   "4",
+   "5"
+  ],
+  "kind": "Retina image panels overlapped, were flipped or mismatched across figures; underlying data were reused and bilateral animal treatment raised ethics concerns.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "ethics-approval",
+   "data-or-results"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0327995",
+  "year": 2024,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0162873": {
+  "image": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "kind": "Immunohistochemistry panels were duplicated between figures and western blots were reused from another article; original data unavailable.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0297842",
+  "year": 2016,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0111925": {
+  "image": [
+   "7",
+   "8"
+  ],
+  "kind": "Panels in Figures 7 and 8 overlap with images in other publications showing different conditions, reused without attribution.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0294008",
+  "year": 2014,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0316359": {
+  "image": [
+   "2",
+   "3",
+   "4"
+  ],
+  "kind": "Fluorescence panels overlapped, signal intensities did not match raw images, and quantification and specificity claims were unreliable.",
+  "types": [
+   "duplicate-panels",
+   "altered"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0356046",
+  "year": 2024,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0027684": {
+  "image": [
+   "1",
+   "4",
+   "6",
+   "7"
+  ],
+  "kind": "Overlapping tissue panels, apparent splice lines in blots, and a uniform box covering gel lanes; original data could not be provided.",
+  "types": [
+   "duplicate-panels",
+   "splice",
+   "altered"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0294385",
+  "year": 2011,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0043204": {
+  "image": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "6",
+   "S2",
+   "S3"
+  ],
+  "kind": "Figures, including blots and FACS data, were reused from the authors' uncited earlier article; blots also showed selectively omitted lanes.",
+  "types": [
+   "duplicate-panels",
+   "flow-cytometry"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/annotation/21379809-1376-4250-b4c2-bf51eac58a98",
+  "year": 2012,
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.1371/journal.pone.0175553": {
+  "image": [
+   "3"
+  ],
+  "kind": "Part of a series with peer review and authorship concerns; a Fig 3 panel resembles one in another article.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "paper-mill-or-peer-review",
+   "authorship-or-consent"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0282985",
+  "year": 2017,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0012458": {
+  "image": [
+   "4"
+  ],
+  "kind": "GAPDH blot panels overlapped within the figure and with another paper, plus a misidentified cell line, ethics, and primer concerns.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "data-or-results",
+   "ethics-approval"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0330088",
+  "year": 2010,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0027630": {
+  "image": [
+   "1",
+   "3",
+   "4",
+   "7",
+   "8"
+  ],
+  "kind": "Blot lanes and bands were duplicated across figures and with an earlier article; underlying data could not be recovered.",
+  "types": [
+   "duplicate-panels",
+   "within-image"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0306507",
+  "year": 2011,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0079655": {
+  "image": [
+   "4"
+  ],
+  "kind": "An internal review found image duplications in Figure 4A, and some experiments could not be verified.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0184778",
+  "year": 2013,
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.1371/journal.pone.0158347": {
+  "image": [
+   "2",
+   "3",
+   "5"
+  ],
+  "kind": "Peer review and authorship concerns, plus figure panels resembling material from earlier publications by other publishers.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "paper-mill-or-peer-review",
+   "authorship-or-consent",
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0283112",
+  "year": 2016,
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.1371/journal.pone.0009616": {
+  "image": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "kind": "Institutional investigation found fabricated or falsified blot panels in four figures; two Fig 1 panels also overlap when flipped.",
+  "types": [
+   "unspecified",
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0289329",
+  "year": 2010,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0101525": {
+  "image": [
+   "5"
+  ],
+  "kind": "Western blot panels showed splicing discontinuities and resembled panels in the authors' other papers; the cell line was possibly contaminated.",
+  "types": [
+   "splice",
+   "duplicate-panels"
+  ],
+  "other": [
+   "other"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0295637",
+  "year": 2014,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0036177": {
+  "image": [
+   "2",
+   "3",
+   "5",
+   "6",
+   "7"
+  ],
+  "kind": "Many western blot panels were duplicated, flipped, spliced, or had background irregularities, and most original blots were unavailable.",
+  "types": [
+   "duplicate-panels",
+   "within-image",
+   "splice",
+   "altered"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0359046",
+  "year": 2012,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0069669": {
+  "image": [
+   "3",
+   "5",
+   "6"
+  ],
+  "kind": "Oil red stain image duplicated across conditions, with possible duplicated panels in two other figures; raw data unavailable.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0108684",
+  "year": 2013,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0023395": {
+  "image": [
+   "2",
+   "3",
+   "5",
+   "6"
+  ],
+  "kind": "Histology images repeated or reused from a prior article, flow plots duplicated, and blots showed similar lanes, discontinuities and background irregularities.",
+  "types": [
+   "duplicate-panels",
+   "within-image",
+   "flow-cytometry",
+   "splice",
+   "altered"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0215980",
+  "year": 2011,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0241561": {
+  "image": [
+   "3",
+   "5",
+   "7",
+   "8",
+   "10"
+  ],
+  "kind": "Overlapping images within and across articles, a contrast-altered loading control, text overlap, repeated blot values, and animal welfare concerns.",
+  "types": [
+   "duplicate-panels",
+   "altered"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication",
+   "ethics-approval",
+   "data-or-results"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0281852",
+  "year": 2020,
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.1371/journal.pone.0049219": {
+  "image": [
+   "2",
+   "3",
+   "S3"
+  ],
+  "kind": "Image duplication and splicing concerns were resolved; the paper was retracted for inappropriate statistical analysis with the raw data unavailable.",
+  "types": [
+   "duplicate-panels",
+   "splice"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0324472",
+  "year": 2012,
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.1371/journal.pone.0012602": {
+  "image": [
+   "2",
+   "4",
+   "6",
+   "8",
+   "10"
+  ],
+  "kind": "Splice discontinuities, repeated regions within panels, and panels reused from other articles across several figures; originals unavailable.",
+  "types": [
+   "splice",
+   "within-image",
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0324225",
+  "year": 2010,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0043383": {
+  "image": [
+   "1",
+   "2",
+   "4",
+   "5",
+   "6"
+  ],
+  "kind": "Figures and text were redundantly published from an uncited earlier article, with inconsistent labels, conditions and statistics.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication",
+   "data-or-results"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0207157",
+  "year": 2012,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0171093": {
+  "image": [
+   "1",
+   "2",
+   "4",
+   "6",
+   "8",
+   "9",
+   "12",
+   "13",
+   "S2",
+   "S4",
+   "S5",
+   "S6",
+   "S7",
+   "S9"
+  ],
+  "kind": "Histology and western blot panels overlap within the article and with an earlier paper, and table values were duplicated.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication",
+   "data-or-results"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0339816",
+  "year": 2017,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0004567": {
+  "image": [
+   "2",
+   "3",
+   "4"
+  ],
+  "kind": "Western blots with similar repeated bands and undisclosed splices, an incorrect tissue legend, and missing or mismatched primary data.",
+  "types": [
+   "within-image",
+   "splice"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0301671",
+  "year": 2009,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0020614": {
+  "image": [
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "kind": "Overlapping micrograph panels across conditions, repeated GAPDH bands, and blots with uniformly white backgrounds.",
+  "types": [
+   "duplicate-panels",
+   "within-image",
+   "altered"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0228689",
+  "year": 2011,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0044174": {
+  "image": [
+   "3"
+  ],
+  "kind": "Fig 3B blot panels showed vertical discontinuities suggesting splicing, and some of the underlying data were no longer available.",
+  "types": [
+   "splice"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0234862",
+  "year": 2012,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0059474": {
+  "image": [],
+  "kind": "Ethics approval reused across hundreds of studies and mismatched to this study; competing interests; conclusions rest on one stool sample.",
+  "types": [],
+  "other": [
+   "ethics-approval",
+   "data-or-results",
+   "other"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0346941",
+  "year": 2013,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0043406": {
+  "image": [],
+  "kind": "One patient did not receive the reported intervention, and the study lacked the ethical approval it claimed.",
+  "types": [],
+  "other": [
+   "data-or-results",
+   "ethics-approval"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/annotation/81e8574c-71c3-4a76-b1aa-e3c7b058af69",
+  "year": 2012,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0138973": {
+  "image": [],
+  "kind": "Part of a series with concerns about peer review, authorship, and similarities across articles.",
+  "types": [],
+  "other": [
+   "paper-mill-or-peer-review",
+   "authorship-or-consent",
+   "plagiarism-or-duplicate-publication"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0282981",
+  "year": 2015,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0241262": {
+  "image": [],
+  "kind": "The COVID-19 patient work was not covered by the approved ethics protocol and consent procedures.",
+  "types": [],
+  "other": [
+   "ethics-approval"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0326523",
+  "year": 2020,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0285173": {
+  "image": [],
+  "kind": "Part of a series with suspected manipulation of the publication process, compromised peer review and authorship concerns.",
+  "types": [],
+  "other": [
+   "paper-mill-or-peer-review",
+   "authorship-or-consent"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0334776",
+  "year": 2023,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0260883": {
+  "image": [],
+  "kind": "Part of a series of submissions with peer review integrity concerns and suspected manipulation of the publication process.",
+  "types": [],
+  "other": [
+   "paper-mill-or-peer-review"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0319662",
+  "year": 2021,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0262230": {
+  "image": [],
+  "kind": "Part of a series of submissions with peer review integrity concerns and potential manipulation of the publication process.",
+  "types": [],
+  "other": [
+   "paper-mill-or-peer-review"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0320447",
+  "year": 2022,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0253428": {
+  "image": [],
+  "kind": "Part of a series of submissions with peer review integrity concerns and similarities across articles.",
+  "types": [],
+  "other": [
+   "paper-mill-or-peer-review",
+   "plagiarism-or-duplicate-publication"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0303618",
+  "year": 2021,
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.1371/journal.pone.0231805": {
+  "image": [],
+  "kind": "Part of a series of submissions with concerns about authorship, competing interests, and peer review.",
+  "types": [],
+  "other": [
+   "paper-mill-or-peer-review",
+   "authorship-or-consent",
+   "other"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0277639",
+  "year": 2020,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0282385": {
+  "image": [],
+  "kind": "Peer review process was compromised and the publication process may have been manipulated.",
+  "types": [],
+  "other": [
+   "paper-mill-or-peer-review"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0360878",
+  "year": 2023,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0255847": {
+  "image": [],
+  "kind": "Part of a series of submissions with concerns about authorship, competing interests, and peer review integrity.",
+  "types": [],
+  "other": [
+   "paper-mill-or-peer-review",
+   "authorship-or-consent",
+   "other"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0286774",
+  "year": 2021,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0264269": {
+  "image": [],
+  "kind": "Part of a series of submissions with concerns about authorship, competing interests and peer review.",
+  "types": [],
+  "other": [
+   "paper-mill-or-peer-review",
+   "authorship-or-consent",
+   "other"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0274409",
+  "year": 2022,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0253714": {
+  "image": [],
+  "kind": "Linked to a series of problem submissions; concerns about authorship, data availability, study design, results and references.",
+  "types": [],
+  "other": [
+   "authorship-or-consent",
+   "data-or-results",
+   "other"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0312844",
+  "year": 2021,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0299707": {
+  "image": [],
+  "kind": "Part of a series with concerns about publication process manipulation, peer review integrity, and authorship.",
+  "types": [],
+  "other": [
+   "paper-mill-or-peer-review",
+   "authorship-or-consent"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0331616",
+  "year": 2024,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0240656": {
+  "image": [],
+  "kind": "Part of a series with concerns about peer review integrity and manipulation of the publication process.",
+  "types": [],
+  "other": [
+   "paper-mill-or-peer-review"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0321330",
+  "year": 2020,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0265125": {
+  "image": [],
+  "kind": "Part of a series of submissions with concerns about authorship, undeclared competing interests and peer review.",
+  "types": [],
+  "other": [
+   "authorship-or-consent",
+   "paper-mill-or-peer-review",
+   "other"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0284067",
+  "year": 2022,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0045667": {
+  "image": [],
+  "kind": "Authors retracted because pulmonary function data did not match the machine-generated raw data and the methods may be unreliable.",
+  "types": [],
+  "other": [
+   "data-or-results"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0155387",
+  "year": 2012,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0068574": {
+  "image": [],
+  "kind": "Mouse tumor sizes far exceeded humane endpoint limits, raising animal welfare and ethical concerns.",
+  "types": [],
+  "other": [
+   "ethics-approval"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0231287",
+  "year": 2013,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0335048": {
+  "image": [],
+  "kind": "Part of a series of submissions with concerns about manipulation of the publication process.",
+  "types": [],
+  "other": [
+   "paper-mill-or-peer-review"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0357524",
+  "year": 2025,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0282109": {
+  "image": [],
+  "kind": "Part of a series of submissions with suspected manipulation of the publication process, peer review and authorship.",
+  "types": [],
+  "other": [
+   "paper-mill-or-peer-review",
+   "authorship-or-consent"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0330670",
+  "year": 2023,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0290694": {
+  "image": [],
+  "kind": "Part of a series of submissions with suspected manipulation of the publication process.",
+  "types": [],
+  "other": [
+   "paper-mill-or-peer-review"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0312326",
+  "year": 2023,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0281403": {
+  "image": [],
+  "kind": "Part of a series with suspected manipulation of the publication process, compromised peer review, and authorship concerns.",
+  "types": [],
+  "other": [
+   "paper-mill-or-peer-review",
+   "authorship-or-consent"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0330661",
+  "year": 2023,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0280389": {
+  "image": [],
+  "kind": "Part of a series with suspected manipulation of the publication process, compromised peer review, and authorship concerns.",
+  "types": [],
+  "other": [
+   "paper-mill-or-peer-review",
+   "authorship-or-consent"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0330654",
+  "year": 2023,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0164378": {
+  "image": [],
+  "kind": "A researcher admitted falsifying or fabricating data and text in many figures; key inhibitor conclusion found invalid on re-testing.",
+  "types": [],
+  "other": [
+   "data-or-results"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0180272",
+  "year": 2016,
+  "agreement": "both",
+  "confidence": "low"
+ },
+ "10.1371/journal.pone.0300317": {
+  "image": [],
+  "kind": "Retracted for compromised peer review; several cited references had also been retracted.",
+  "types": [],
+  "other": [
+   "paper-mill-or-peer-review",
+   "other"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0352806",
+  "year": 2024,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0254647": {
+  "image": [],
+  "kind": "Part of a series of submissions with concerns about authorship, competing interests and peer review.",
+  "types": [],
+  "other": [
+   "authorship-or-consent",
+   "paper-mill-or-peer-review",
+   "other"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0286772",
+  "year": 2021,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0297926": {
+  "image": [],
+  "kind": "Part of a series of submissions with suspected manipulation of the publication process and peer review.",
+  "types": [],
+  "other": [
+   "paper-mill-or-peer-review"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0349824",
+  "year": 2024,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0263194": {
+  "image": [],
+  "kind": "Part of a series of submissions with concerns about authorship, competing interests and peer review.",
+  "types": [],
+  "other": [
+   "authorship-or-consent",
+   "paper-mill-or-peer-review",
+   "other"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0272431",
+  "year": 2022,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0276495": {
+  "image": [],
+  "kind": "The article was published in error after the authors had requested withdrawal.",
+  "types": [],
+  "other": [
+   "other"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0283785",
+  "year": 2023,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0296712": {
+  "image": [],
+  "kind": "Part of a series of submissions with concerns about manipulation of the publication process, peer review integrity and authorship.",
+  "types": [],
+  "other": [
+   "paper-mill-or-peer-review",
+   "authorship-or-consent"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0330747",
+  "year": 2024,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0292601": {
+  "image": [],
+  "kind": "Retracted over concerns of potential manipulation of the publication process.",
+  "types": [],
+  "other": [
+   "paper-mill-or-peer-review"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0346404",
+  "year": 2023,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0250959": {
+  "image": [],
+  "kind": "Similarity to a previous publication, breach of related-studies policy, nonstandard terminology and unreliable results.",
+  "types": [],
+  "other": [
+   "plagiarism-or-duplicate-publication",
+   "data-or-results"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0323914",
+  "year": 2021,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0288683": {
+  "image": [],
+  "kind": "Part of a series of submissions with concerns about authorship, ethics approval, data integrity and peer review.",
+  "types": [],
+  "other": [
+   "authorship-or-consent",
+   "ethics-approval",
+   "data-or-results",
+   "paper-mill-or-peer-review"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/journal.pone.0311381",
+  "year": 2023,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0025933": {
+  "image": [],
+  "kind": "Transplant organ sources and donor consent were undocumented, possibly involving prisoners, with insufficient reporting of recruitment.",
+  "types": [],
+  "other": [
+   "ethics-approval",
+   "authorship-or-consent",
+   "data-or-results"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0220759",
+  "year": 2011,
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.1371/journal.pone.0084033": {
+  "image": [],
+  "kind": "Fecal samples came from a study retracted for lacking ethics approval, with conflicts of interest in the approving committee.",
+  "types": [],
+  "other": [
+   "ethics-approval"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0312333",
+  "year": 2013,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0245097": {
+  "image": [],
+  "kind": "Part of a series of submissions with peer review integrity concerns and possible manipulation of the publication process.",
+  "types": [],
+  "other": [
+   "paper-mill-or-peer-review"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0321606",
+  "year": 2021,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0230720": {
+  "image": [],
+  "kind": "Part of a series of submissions with concerns about authorship, competing interests and peer review.",
+  "types": [],
+  "other": [
+   "authorship-or-consent",
+   "paper-mill-or-peer-review",
+   "other"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0277622",
+  "year": 2020,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0058738": {
+  "image": [],
+  "kind": "Transplant study lacked ethics approval documentation, donor consent details, and clarity on whether organs came from prisoners.",
+  "types": [],
+  "other": [
+   "ethics-approval",
+   "authorship-or-consent",
+   "other"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0221917",
+  "year": 2013,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0263634": {
+  "image": [],
+  "kind": "Part of a series of submissions with concerns about peer review integrity and similarities across articles.",
+  "types": [],
+  "other": [
+   "paper-mill-or-peer-review",
+   "plagiarism-or-duplicate-publication"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1371/journal.pone.0291708",
+  "year": 2022,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0001444": {
+  "image": [],
+  "kind": "A misconduct investigation questioned the laboratory analyses and whether a listed co-author existed.",
+  "types": [],
+  "other": [
+   "data-or-results",
+   "authorship-or-consent"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1371/annotation/6f4d2406-f4f8-4771-a5f7-a781e5312f3f",
+  "year": 2008,
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1371/journal.pone.0164650": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0156022",
+  "split": "held-out",
+  "year": 2016
+ },
+ "10.1371/journal.pone.0012614": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0011299",
+  "split": "held-out",
+  "year": 2010
+ },
+ "10.1371/journal.pone.0094325": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0094855",
+  "split": "dev",
+  "year": 2014
+ },
+ "10.1371/journal.pone.0076763": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0078061",
+  "split": "held-out",
+  "year": 2013
+ },
+ "10.1371/journal.pone.0078840": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0060369",
+  "split": "dev",
+  "year": 2013
+ },
+ "10.1371/journal.pone.0011290": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0008590",
+  "split": "held-out",
+  "year": 2010
+ },
+ "10.1371/journal.pone.0171460": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0183803",
+  "split": "dev",
+  "year": 2017
+ },
+ "10.1371/journal.pone.0078918": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0069485",
+  "split": "dev",
+  "year": 2013
+ },
+ "10.1371/journal.pone.0011723": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0010532",
+  "split": "held-out",
+  "year": 2010
+ },
+ "10.1371/journal.pone.0073304": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0061167",
+  "split": "dev",
+  "year": 2013
+ },
+ "10.1371/journal.pone.0104892": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0108971",
+  "split": "dev",
+  "year": 2014
+ },
+ "10.1371/journal.pone.0112406": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0099594",
+  "split": "dev",
+  "year": 2014
+ },
+ "10.1371/journal.pone.0092835": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0092416",
+  "split": "dev",
+  "year": 2014
+ },
+ "10.1371/journal.pone.0112818": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0089841",
+  "split": "held-out",
+  "year": 2014
+ },
+ "10.1371/journal.pone.0009370": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0011772",
+  "split": "held-out",
+  "year": 2010
+ },
+ "10.1371/journal.pone.0052436": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0032368",
+  "split": "dev",
+  "year": 2012
+ },
+ "10.1371/journal.pone.0052870": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0040148",
+  "split": "dev",
+  "year": 2012
+ },
+ "10.1371/journal.pone.0113345": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0090660",
+  "split": "held-out",
+  "year": 2014
+ },
+ "10.1371/journal.pone.0074026": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0082375",
+  "split": "dev",
+  "year": 2013
+ },
+ "10.1371/journal.pone.0110189": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0090062",
+  "split": "held-out",
+  "year": 2014
+ },
+ "10.1371/journal.pone.0047351": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0031884",
+  "split": "dev",
+  "year": 2012
+ },
+ "10.1371/journal.pone.0184192": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0180514",
+  "split": "held-out",
+  "year": 2017
+ },
+ "10.1371/journal.pone.0074380": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0063966",
+  "split": "held-out",
+  "year": 2013
+ },
+ "10.1371/journal.pone.0073401": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0061363",
+  "split": "dev",
+  "year": 2013
+ },
+ "10.1371/journal.pone.0070833": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0067342",
+  "split": "dev",
+  "year": 2013
+ },
+ "10.1371/journal.pone.0294067": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0289024",
+  "split": "held-out",
+  "year": 2023
+ },
+ "10.1371/journal.pone.0311136": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0309795",
+  "split": "dev",
+  "year": 2024
+ },
+ "10.1371/journal.pone.0075426": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0053072",
+  "split": "dev",
+  "year": 2013
+ },
+ "10.1371/journal.pone.0011644": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0015420",
+  "split": "dev",
+  "year": 2010
+ },
+ "10.1371/journal.pone.0098988": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0100340",
+  "split": "dev",
+  "year": 2014
+ },
+ "10.1371/journal.pone.0073031": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0083080",
+  "split": "held-out",
+  "year": 2013
+ },
+ "10.1371/journal.pone.0070391": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0065218",
+  "split": "held-out",
+  "year": 2013
+ },
+ "10.1371/journal.pone.0276054": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0272776",
+  "split": "held-out",
+  "year": 2022
+ },
+ "10.1371/journal.pone.0165451": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0161468",
+  "split": "dev",
+  "year": 2016
+ },
+ "10.1371/journal.pone.0233865": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0227634",
+  "split": "dev",
+  "year": 2020
+ },
+ "10.1371/journal.pone.0058733": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0073672",
+  "split": "held-out",
+  "year": 2013
+ },
+ "10.1371/journal.pone.0157270": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0151922",
+  "split": "held-out",
+  "year": 2016
+ },
+ "10.1371/journal.pone.0009174": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0013006",
+  "split": "dev",
+  "year": 2010
+ },
+ "10.1371/journal.pone.0081753": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0069001",
+  "split": "held-out",
+  "year": 2013
+ },
+ "10.1371/journal.pone.0052634": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0031388",
+  "split": "held-out",
+  "year": 2012
+ },
+ "10.1371/journal.pone.0136957": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0132377",
+  "split": "held-out",
+  "year": 2015
+ },
+ "10.1371/journal.pone.0143878": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0116170",
+  "split": "dev",
+  "year": 2015
+ },
+ "10.1371/journal.pone.0104985": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0091656",
+  "split": "dev",
+  "year": 2014
+ },
+ "10.1371/journal.pone.0099021": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0116061",
+  "split": "dev",
+  "year": 2014
+ },
+ "10.1371/journal.pone.0071138": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0078108",
+  "split": "held-out",
+  "year": 2013
+ },
+ "10.1371/journal.pone.0203361": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0202110",
+  "split": "dev",
+  "year": 2018
+ },
+ "10.1371/journal.pone.0076993": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0073214",
+  "split": "held-out",
+  "year": 2013
+ },
+ "10.1371/journal.pone.0173242": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0188844",
+  "split": "dev",
+  "year": 2017
+ },
+ "10.1371/journal.pone.0106307": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0095908",
+  "split": "held-out",
+  "year": 2014
+ },
+ "10.1371/journal.pone.0106983": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0104546",
+  "split": "dev",
+  "year": 2014
+ },
+ "10.1371/journal.pone.0033903": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0035324",
+  "split": "dev",
+  "year": 2012
+ },
+ "10.1371/journal.pone.0247633": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0261127",
+  "split": "held-out",
+  "year": 2021
+ },
+ "10.1371/journal.pone.0101550": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0106262",
+  "split": "dev",
+  "year": 2014
+ },
+ "10.1371/journal.pone.0125672": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0125634",
+  "split": "dev",
+  "year": 2015
+ },
+ "10.1371/journal.pone.0336861": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0310458",
+  "split": "dev",
+  "year": 2025
+ },
+ "10.1371/journal.pone.0064047": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0067591",
+  "split": "dev",
+  "year": 2013
+ },
+ "10.1371/journal.pone.0100413": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0102621",
+  "split": "dev",
+  "year": 2014
+ },
+ "10.1371/journal.pone.0021587": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0019605",
+  "split": "held-out",
+  "year": 2011
+ },
+ "10.1371/journal.pone.0038638": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0040576",
+  "split": "dev",
+  "year": 2012
+ },
+ "10.1371/journal.pone.0094217": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0101602",
+  "split": "dev",
+  "year": 2014
+ },
+ "10.1371/journal.pone.0054624": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0075025",
+  "split": "held-out",
+  "year": 2013
+ },
+ "10.1371/journal.pone.0118135": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0131995",
+  "split": "dev",
+  "year": 2015
+ },
+ "10.1371/journal.pone.0019201": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0024849",
+  "split": "dev",
+  "year": 2011
+ },
+ "10.1371/journal.pone.0137430": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0128648",
+  "split": "held-out",
+  "year": 2015
+ },
+ "10.1371/journal.pone.0325780": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0334217",
+  "split": "held-out",
+  "year": 2025
+ },
+ "10.1371/journal.pone.0097480": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0089811",
+  "split": "held-out",
+  "year": 2014
+ },
+ "10.1371/journal.pone.0107776": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0099254",
+  "split": "held-out",
+  "year": 2014
+ },
+ "10.1371/journal.pone.0179758": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0170860",
+  "split": "held-out",
+  "year": 2017
+ },
+ "10.1371/journal.pone.0203200": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0191325",
+  "split": "held-out",
+  "year": 2018
+ },
+ "10.1371/journal.pone.0315006": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0292179",
+  "split": "dev",
+  "year": 2024
+ },
+ "10.1371/journal.pone.0027305": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0028563",
+  "split": "dev",
+  "year": 2011
+ },
+ "10.1371/journal.pone.0240898": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0241509",
+  "split": "dev",
+  "year": 2020
+ },
+ "10.1371/journal.pone.0043401": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0046720",
+  "split": "held-out",
+  "year": 2012
+ },
+ "10.1371/journal.pone.0100977": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0093041",
+  "split": "held-out",
+  "year": 2014
+ },
+ "10.1371/journal.pone.0106913": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0098544",
+  "split": "dev",
+  "year": 2014
+ },
+ "10.1371/journal.pone.0080653": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0078700",
+  "split": "dev",
+  "year": 2013
+ },
+ "10.1371/journal.pone.0091916": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0093905",
+  "split": "held-out",
+  "year": 2014
+ },
+ "10.1371/journal.pone.0113576": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0089686",
+  "split": "dev",
+  "year": 2014
+ },
+ "10.1371/journal.pone.0299010": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0313446",
+  "split": "dev",
+  "year": 2024
+ },
+ "10.1371/journal.pone.0164607": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0162873",
+  "split": "dev",
+  "year": 2016
+ },
+ "10.1371/journal.pone.0100520": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0111925",
+  "split": "dev",
+  "year": 2014
+ },
+ "10.1371/journal.pone.0315023": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0316359",
+  "split": "held-out",
+  "year": 2024
+ },
+ "10.1371/journal.pone.0017712": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0027684",
+  "split": "held-out",
+  "year": 2011
+ },
+ "10.1371/journal.pone.0035710": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0043204",
+  "split": "held-out",
+  "year": 2012
+ },
+ "10.1371/journal.pone.0173311": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0175553",
+  "split": "dev",
+  "year": 2017
+ },
+ "10.1371/journal.pone.0009902": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0012458",
+  "split": "dev",
+  "year": 2010
+ },
+ "10.1371/journal.pone.0028062": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0027630",
+  "split": "dev",
+  "year": 2011
+ },
+ "10.1371/journal.pone.0054370": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0079655",
+  "split": "held-out",
+  "year": 2013
+ },
+ "10.1371/journal.pone.0165139": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0158347",
+  "split": "held-out",
+  "year": 2016
+ },
+ "10.1371/journal.pone.0011396": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0009616",
+  "split": "held-out",
+  "year": 2010
+ },
+ "10.1371/journal.pone.0101405": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0101525",
+  "split": "held-out",
+  "year": 2014
+ },
+ "10.1371/journal.pone.0048707": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0036177",
+  "split": "dev",
+  "year": 2012
+ },
+ "10.1371/journal.pone.0070857": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0069669",
+  "split": "dev",
+  "year": 2013
+ },
+ "10.1371/journal.pone.0026193": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0023395",
+  "split": "dev",
+  "year": 2011
+ },
+ "10.1371/journal.pone.0233012": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0241561",
+  "split": "dev",
+  "year": 2020
+ },
+ "10.1371/journal.pone.0031363": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0049219",
+  "split": "held-out",
+  "year": 2012
+ },
+ "10.1371/journal.pone.0015654": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0012602",
+  "split": "held-out",
+  "year": 2010
+ },
+ "10.1371/journal.pone.0048785": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0043383",
+  "split": "held-out",
+  "year": 2012
+ },
+ "10.1371/journal.pone.0184837": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0171093",
+  "split": "dev",
+  "year": 2017
+ },
+ "10.1371/journal.pone.0005399": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0004567",
+  "split": "held-out",
+  "year": 2009
+ },
+ "10.1371/journal.pone.0027369": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0020614",
+  "split": "dev",
+  "year": 2011
+ },
+ "10.1371/journal.pone.0048733": {
+  "image": [],
+  "control_for": "10.1371/journal.pone.0044174",
+  "split": "dev",
+  "year": 2012
+ }
+}

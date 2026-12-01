@@ -30,10 +30,10 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from starlette.datastructures import Headers, MutableHeaders
 
-from . import (__version__, batchqueue, catalog, exports, forensics, imgdup, letters, library, pdfdoc, pipeline,
-               report as reportmod, rulings, settings)
+from . import (__version__, batchqueue, catalog, exports, forensics, imgchecks, letters, library, panels,
+               pdfdoc, pipeline, report as reportmod, rulings, settings)
 from .evidence import aligned, crop_valid, difference
-from .models import RULINGS, Cancelled, Panel
+from .models import RULINGS, Box, Cancelled, Panel
 
 HOSTS = {"127.0.0.1", "localhost", "[::1]"}
 HEADER = "X-Paper-Inspector"
@@ -473,8 +473,9 @@ def cancel_job_post(jid: str):
 def _queue_runner(item: dict, progress) -> dict:
     progress("Finding the DOI", 0.0)
     doi = batchqueue.resolve(item, should_cancel=lambda: QUEUE.cancelling(item["id"]))
+    # offline_error: an outage makes the queue wait and try the paper again, never an empty "done" (batchqueue)
     return pipeline.scan_doi(doi, progress=progress, online=bool(item.get("online", True)),
-                             should_cancel=lambda: QUEUE.cancelling(item["id"]))
+                             should_cancel=lambda: QUEUE.cancelling(item["id"]), offline_error=True)
 
 
 def _queue_cancelled(began: float) -> None:
@@ -574,9 +575,10 @@ def runs():
 @app.get("/api/runs/search")
 def search_runs(q: str = "", tag: list[str] = Query(default=[]), min_score: Optional[int] = None,
                 max_score: Optional[int] = None, sort: str = "created", limit: int = 200):
-    """Search past scans: every word of q must appear in the title, DOI, authors, journal, file name or tags."""
-    found = library.search(q, tag, min_score, max_score, sort, limit)
-    return {"runs": found, "total": len(found), "tags": library.all_tags()}
+    """Search past scans: every word of q must appear in the title, DOI, authors, journal, file name or tags.
+    `total` counts every matching scan, also those the limit leaves out of `runs`."""
+    found, total = library.search_counted(q, tag, min_score, max_score, sort, limit)
+    return {"runs": found, "total": total, "tags": library.all_tags()}
 
 
 @app.get("/api/tags")
@@ -762,6 +764,14 @@ def _panel(rid: str, pid: str):
     raise HTTPException(404, "no such panel")
 
 
+def _saved_panel(rid: str, pid: str) -> Panel:
+    """A panel of a finished run as the scan saw it: its pixels, kind and place, and the printed letters and labels
+    the scan ignored (kept with the run; older runs have none)."""
+    meta, img = _panel(rid, pid)
+    mask = panels.load_mask(_run_dir(rid) / "masks", pid, img.shape)
+    return Panel(pid, meta["figure"], Box(*meta["box"]), meta.get("kind", "other"), img, mask)
+
+
 def _png(img) -> Response:
     ok, buf = cv2.imencode(".png", img)
     return Response(buf.tobytes(), media_type="image/png")
@@ -797,16 +807,10 @@ def _compared(rid: str, a: str, b: str) -> dict:
         if key in _COMPARE:
             _COMPARE.move_to_end(key)
             return _COMPARE[key]
-    pa_meta, ia = _panel(rid, a)
-    pb_meta, ib = _panel(rid, b)
-    fa = imgdup.features(Panel(a, pa_meta["figure"], None, "other", ia))  # type: ignore[arg-type]
-    fb = imgdup.features(Panel(b, pb_meta["figure"], None, "other", ib))  # type: ignore[arg-type]
-    best = None
-    if fa and fb:
-        for flip in (False, True):
-            m = imgdup.verify(fa, fb, flip)
-            if m and (best is None or m.ncc_dog > best.ncc_dog):
-                best = m
+    pa, pb = _saved_panel(rid, a), _saved_panel(rid, b)
+    ia, ib = pa.image, pb.image
+    c = imgchecks.compare_panels(pa, pb)
+    best = c.match
     if best is None:
         h = 320
         ra = cv2.resize(ia, (int(ia.shape[1] * h / ia.shape[0]), h))
@@ -818,6 +822,9 @@ def _compared(rid: str, a: str, b: str) -> dict:
         out = {"aligned": True, "inliers": best.inliers, "ncc_texture": round(best.ncc_dog, 3),
                "mirrored": best.flip, "rotation": round(best.geo["rotation"], 1), "scale": round(best.geo["scale"], 3),
                "overlap_a": round(best.frac_a, 3), "overlap_b": round(best.frac_b, 3), "_a": r, "_b": w}
+        if c.strip is not None:         # only one strip of bands lines up: the share is that strip, not the overlap
+            out.update(shared_strip=True, rows=c.strip.n_rows, overlap_a=round(c.strip.frac_a, 3),
+                       overlap_b=round(c.strip.frac_b, 3), strip_a=c.strip.box_a, strip_b=c.strip.box_b)
     with _COMPARE_LOCK:
         _COMPARE[key] = out
         while len(_COMPARE) > COMPARE_CACHE:

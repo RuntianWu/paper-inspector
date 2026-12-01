@@ -2,13 +2,15 @@
 survives a restart of the app (a scan that was running when the app closed starts again from the beginning).
 
 The queue is saved to <data dir>/queue.json after every change of status.  Progress within a scan is kept in memory
-only.
+only.  When a scan finds the network down (fetch.Offline), the paper goes back to waiting and the queue probes the
+network before trying it again, so an outage or a sleeping computer never turns papers into empty results.
 """
 from __future__ import annotations
 
 import json
 import os
 import re
+import sys
 import tempfile
 import threading
 import time
@@ -24,9 +26,19 @@ try:                                    # the fetcher's own stop signal (raised 
     CANCELLED: tuple = (Cancelled, _FetchCancelled)
 except Exception:                       # noqa: BLE001
     CANCELLED = (Cancelled,)
+try:                                    # nothing could be fetched and Crossref and OpenAlex did not answer
+    from .fetch import Offline
+    OFFLINE: tuple = (Offline,)
+except Exception:                       # noqa: BLE001
+    OFFLINE = ()
 
 MAX_ITEMS = 1000          # everything the queue remembers, finished items included
 MAX_BATCH = 300           # one request
+# When a scan finds the network down, the queue waits and probes (fetch.probe) before trying that paper again: first
+# after two minutes, the wait growing to fifteen.  A paper that still finds the network down after the probe said it
+# was back OFFLINE_TRIES times is marked as an error (it can be retried by hand).
+OFFLINE_WAITS = (120.0, 240.0, 480.0, 900.0)
+OFFLINE_TRIES = 3
 FINISHED = ("done", "error", "cancelled")
 DOI_RE = re.compile(r"10\.\d{4,9}/[^\s\"'<>{},;]+", re.I)
 # identifiers the input module may turn into a DOI (PubMed, PMC, arXiv ids, article links)
@@ -60,11 +72,23 @@ def _normalize(doi: str) -> str:
     return normalize(doi)
 
 
-def parse_entries(items: Optional[list[str]] = None, text: str = "") -> tuple[list[dict], list[dict]]:
+def parse_entries(items: Optional[list[str]] = None, text: str = "",
+                  limit: Optional[int] = MAX_BATCH) -> tuple[list[dict], list[dict]]:
     """Read a pasted list (one per line, or a reference-manager export) into entries.  Returns (entries, skipped):
     entries are {"input", "doi"} with doi None when it must be looked up first (a PubMed id, say); skipped are
     {"input", "reason"}.  Lines without a DOI are taken only if they look like another identifier, so the other
-    lines of a BibTeX or RIS file are ignored rather than searched for."""
+    lines of a BibTeX or RIS file are ignored rather than searched for.  At most `limit` entries are returned (None:
+    no cap, as for the command-line batch); what the cap leaves out is named in skipped, never dropped silently."""
+    entries, skipped = _parse_entries(items, text)
+    if limit is not None and len(entries) > limit:
+        cut = entries[limit:]
+        entries = entries[:limit]
+        skipped.append({"input": f"{len(cut)} more papers, from {cut[0]['input'][:80]}",
+                        "reason": f"at most {limit} papers at once; these were left out"})
+    return entries, skipped
+
+
+def _parse_entries(items: Optional[list[str]], text: str) -> tuple[list[dict], list[dict]]:
     lines = [str(s) for s in items or []] + (text or "").splitlines()
     mod = _inputs()
     if mod is not None and hasattr(mod, "parse_batch"):
@@ -114,9 +138,10 @@ def parse_entries(items: Optional[list[str]] = None, text: str = "") -> tuple[li
 
 
 def _from_parse_batch(mod, lines: list[str]) -> tuple[list[dict], list[dict]]:
-    """Use the input module's batch reader: it knows PubMed, PMC and arXiv ids, links, titles, and BibTeX/RIS."""
+    """Use the input module's batch reader: it knows PubMed, PMC and arXiv ids, links, titles, and BibTeX/RIS.  It
+    reads the whole list (no cap here: parse_entries applies the caller's cap and says what it cut)."""
     entries, skipped, seen = [], [], set()
-    for it in mod.parse_batch("\n".join(lines), MAX_BATCH):
+    for it in mod.parse_batch("\n".join(lines), sys.maxsize):
         raw = str(it.get("input") or it.get("value") or "").strip()
         kind = it.get("kind")
         if kind in ("empty", "unknown"):
@@ -141,7 +166,9 @@ def _from_parse_batch(mod, lines: list[str]) -> tuple[list[dict], list[dict]]:
 
 def resolve(entry: dict, should_cancel: Optional[Callable[[], bool]] = None) -> str:
     """The DOI to scan.  Looking up a non-DOI identifier may use the network, so it happens in the worker; the
-    input module explains in plain words when it cannot find one."""
+    input module explains in plain words when it cannot find one.  When the lookup services did not answer at all
+    (the input module marks that error "network") fetch.Offline is raised, so a batch can wait and try again
+    rather than count the paper as one with no DOI."""
     if entry.get("doi"):
         return entry["doi"]
     mod = _inputs()
@@ -159,6 +186,9 @@ def resolve(entry: dict, should_cancel: Optional[Callable[[], bool]] = None) -> 
         doi = _doi_of(res)
     if not doi:
         why = res.get("message") if isinstance(res, dict) else ""
+        if isinstance(res, dict) and res.get("error") == "network":
+            from .fetch import Offline
+            raise Offline(why or f"could not look up '{raw}': the lookup services did not answer")
         raise ValueError(why or f"no DOI found for '{raw}'")
     return _normalize(doi)
 
@@ -166,13 +196,42 @@ def resolve(entry: dict, should_cancel: Optional[Callable[[], bool]] = None) -> 
 Runner = Callable[[dict, Callable[[str, float], None]], dict]
 
 
+def _probe() -> bool:
+    from .fetch import probe
+    return probe()
+
+
+def _waiting_words(seconds: float) -> str:
+    return (f"Waiting for the network (Crossref and OpenAlex did not answer); checking again in "
+            f"{max(1, round(seconds / 60))} min")
+
+
+def _fsync_dir(folder: Path) -> None:
+    """Make a rename inside `folder` survive a power cut.  Not every system can open a folder for this: then skip."""
+    try:
+        fd = os.open(str(folder), os.O_RDONLY)
+    except OSError:
+        return
+    try:
+        os.fsync(fd)
+    except OSError:
+        pass
+    finally:
+        os.close(fd)
+
+
 class BatchQueue:
     """runner(item, progress) scans one item and returns its report (with "id").  may_start() says whether the
     machine is free enough to begin the next one (the server holds back while interactive scans run)."""
 
     def __init__(self, path: Path, runner: Runner, may_start: Callable[[], bool] = lambda: True, poll: float = 1.0,
-                 on_cancelled: Optional[Callable[[float], None]] = None):
+                 on_cancelled: Optional[Callable[[float], None]] = None,
+                 probe: Optional[Callable[[], bool]] = None):
         self.path = Path(path)
+        self.probe = probe                    # is the network back? (default fetch.probe)
+        self.offline_waits = OFFLINE_WAITS
+        self._offline_until = 0.0             # while the network is down: when to probe again (0: not waiting)
+        self._offline_n = 0                   # probes in a row that found it still down
         self.on_cancelled = on_cancelled      # called with the time the cancelled scan began (to tidy its folder)
         self.runner = runner
         self.may_start = may_start
@@ -208,7 +267,10 @@ class BatchQueue:
         try:
             with os.fdopen(fd, "w") as fh:
                 json.dump({"items": self.items, "batches": self.batches}, fh, indent=1, ensure_ascii=False)
+                fh.flush()
+                os.fsync(fh.fileno())       # on disk before the rename: a power cut must not leave an empty queue
             os.replace(tmp, self.path)
+            _fsync_dir(self.path.parent)
         finally:
             if os.path.exists(tmp):
                 os.unlink(tmp)
@@ -295,7 +357,8 @@ class BatchQueue:
             it = next((i for i in self.items if i["id"] == qid), None)
             if it is None or it["status"] not in ("error", "cancelled"):
                 return dict(it) if it else None
-            it.update(status="queued", stage="Waiting", progress=0.0, error=None, started=None, finished=None)
+            it.update(status="queued", stage="Waiting", progress=0.0, error=None, started=None, finished=None,
+                      offline_tries=0)
             self._save()
             self._wake.notify_all()
             return dict(it)
@@ -345,11 +408,39 @@ class BatchQueue:
     def _next(self) -> Optional[dict]:
         return next((i for i in self.items if i["status"] == "queued"), None)
 
+    def _offline_wait(self) -> float:
+        return self.offline_waits[min(self._offline_n, len(self.offline_waits) - 1)]
+
+    def _network_back(self) -> bool:
+        """After an offline wait: probe once (outside the lock); still down means wait longer."""
+        try:
+            up = bool((self.probe or _probe)())
+        except Exception:      # noqa: BLE001 - a broken probe must not stop the queue: try the paper again
+            up = True
+        with self._lock:
+            if up:
+                self._offline_until, self._offline_n = 0.0, 0
+                return True
+            self._offline_n += 1
+            wait = self._offline_wait()
+            self._offline_until = time.time() + wait
+            it = self._next()
+            if it is not None:
+                it["stage"] = _waiting_words(wait)
+            return False
+
     def _loop(self) -> None:
         while True:
             with self._lock:
-                while not self._stop and (self._next() is None or not self._safe_may_start()):
+                while not self._stop and (self._next() is None or not self._safe_may_start()
+                                          or time.time() < self._offline_until):
                     self._wake.wait(self.poll)
+                if self._stop:
+                    return
+                waited = self._offline_until > 0
+            if waited and not self._network_back():
+                continue
+            with self._lock:
                 if self._stop:
                     return
                 it = self._next()
@@ -381,9 +472,10 @@ class BatchQueue:
                 raise Cancelled()
             rep = self.runner(dict(it), progress)
             p = rep.get("paper") or {}
+            sc = rep.get("screening") or {}
             end = {"status": "done", "run": rep.get("id"), "title": p.get("title") or p.get("source"),
-                   "score": rep.get("score"), "doi": it.get("doi") or p.get("doi") or None, "stage": "Done",
-                   "progress": 1.0}
+                   "score": rep.get("score"), "screening": sc.get("score"), "screening_level": sc.get("level"),
+                   "doi": it.get("doi") or p.get("doi") or None, "stage": "Done", "progress": 1.0}
         except CANCELLED:
             end = {"status": "cancelled", "stage": "Cancelled"}
             if self.on_cancelled is not None:
@@ -391,11 +483,24 @@ class BatchQueue:
                     self.on_cancelled(began)
                 except Exception:      # noqa: BLE001
                     pass
+        except OFFLINE as e:
+            # the network is down (or the computer was asleep): nothing was scanned, so the paper waits for the
+            # network instead of being reported as done or failed
+            tries = int(it.get("offline_tries") or 0) + 1
+            if tries >= OFFLINE_TRIES:
+                end = {"status": "error", "error": (str(e) or type(e).__name__)[:500], "stage": "Failed",
+                       "offline_tries": tries}
+            else:
+                with self._lock:
+                    wait = self._offline_wait()
+                    self._offline_until = time.time() + wait
+                end = {"status": "queued", "stage": _waiting_words(wait), "progress": 0.0, "started": None,
+                       "offline_tries": tries}
         except Exception as e:      # noqa: BLE001 - one bad paper must not stop the queue
             end = {"status": "error", "error": (str(e) or type(e).__name__)[:500], "stage": "Failed"}
             traceback.print_exc()
         with self._lock:
-            it.update(finished=time.strftime("%Y-%m-%dT%H:%M:%S"), **end)
+            it.update(finished=None if end["status"] == "queued" else time.strftime("%Y-%m-%dT%H:%M:%S"), **end)
             if it.pop("remove", False) and it in self.items:
                 self.items.remove(it)
             self._cancel, self._current = None, None

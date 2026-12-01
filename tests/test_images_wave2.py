@@ -386,4 +386,6 @@ def test_a_failing_step_does_not_lose_the_others(monkeypatch):
         raise RuntimeError("no")
     monkeypatch.setattr(imgchecks.blotrows, "find", boom)
     out = imgchecks.check(paper, None, [])
-    assert [f.data["relation"] for f in out] == ["mirrored-clone"]
+    # the other steps' findings stay, and the failed step is reported instead of vanishing
+    assert [f.data.get("relation") or f.check for f in out] == ["mirrored-clone", "image.unchecked"]
+    assert out[-1].data["step"] == "band rows" and out[-1].severity == "info"

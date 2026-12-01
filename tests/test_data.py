@@ -17,7 +17,7 @@ def test_demo_supplement_planted_problems(tmp_path):
     synth.demo_supplement(p)
     found = _checks(p)
     assert {"data.duplicate_block", "data.random_formula", "data.too_similar", "data.mixed_fonts",
-            "data.gene_dates", "data.hidden"} <= found
+            "data.gene_dates", "data.hidden", "data.offset_copy"} <= found
 
 
 def test_honest_spreadsheet_is_quiet(tmp_path):

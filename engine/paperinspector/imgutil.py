@@ -193,45 +193,201 @@ def periodicity(g: np.ndarray) -> float:
     return float(win.max())
 
 
-def ocr_mask(img: np.ndarray) -> np.ndarray | None:
-    """Where printed text (panel letters, axis numbers, percentages, scale-bar labels) is burned into a raster.
-    Text repeats identical glyph shapes, which a copy detector would otherwise read as cloned regions.  Uses the
-    `tesseract` command when installed; returns None when it is not."""
+# ------------------------------------------------------------------ text printed inside images
+# Two readers: macOS's own text recognition (Vision) through the small `pi-textfind` helper built with the Mac app
+# (mac/Sources/TextFind), and the `tesseract` command.  The helper is preferred when found; with neither, nothing is
+# read.  Text read here does not hide anything from the copy checks: a repeat that disappears once the text is left
+# out is reported at medium with the reason (pipeline._text_only), never removed.
+
+TEXTFIND_ENV = "PAPERINSPECTOR_TEXTFIND"   # path of pi-textfind (the app sets it); "off" switches the helper off
+TEXT_TIMEOUT = 30.0                        # seconds for one image
+VISION_CONF = 0.5   # Vision's word confidence comes in steps (0.3, 0.5, 1.0); at 0.3 it reads arrows and textures
+TESSERACT_CONF = 70
+
+
+def textfind_path() -> Optional[str]:
+    """The Vision text reader: $PAPERINSPECTOR_TEXTFIND, else a build in this checkout (mac/.build/release), else
+    `pi-textfind` on PATH; None when there is none (another system, or the Mac package not built)."""
+    import os
     import shutil
+
+    env = os.environ.get(TEXTFIND_ENV, "").strip()
+    if env.lower() == "off":
+        return None
+    root = Path(__file__).resolve().parents[2]
+    for c in (env, str(root / "mac" / ".build" / "release" / "pi-textfind"), shutil.which("pi-textfind") or ""):
+        if c and os.path.isfile(c) and os.access(c, os.X_OK):
+            return c
+    return None
+
+
+class _TextFind:
+    """One running pi-textfind per process and executable: image path in, one JSON line of word boxes out."""
+
+    def __init__(self, exe: str):
+        import threading
+
+        self.exe, self.lock = exe, threading.Lock()
+        self.proc = self.lines = self.pid = None
+
+    def _start(self) -> None:
+        import os
+        import queue
+        import subprocess
+        import threading
+
+        self.proc = subprocess.Popen([self.exe], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                     stderr=subprocess.DEVNULL)
+        self.pid, self.lines = os.getpid(), queue.Queue()
+
+        def pump(out, q):
+            for line in iter(out.readline, b""):
+                q.put(line)
+            q.put(None)
+        threading.Thread(target=pump, args=(self.proc.stdout, self.lines), daemon=True).start()
+
+    def stop(self) -> None:
+        if self.proc is not None:
+            try:
+                self.proc.kill()
+                self.proc.wait(timeout=5)
+            except Exception:       # noqa: BLE001 - it is gone either way
+                pass
+        self.proc = None
+
+    def words(self, path: str) -> Optional[list]:
+        """[[x, y, w, h, confidence, text], ...] of the image at `path`, or None when the helper failed."""
+        import json
+        import os
+        import queue
+
+        with self.lock:
+            if self.proc is None or self.proc.poll() is not None or self.pid != os.getpid():
+                self._start()
+            try:
+                self.proc.stdin.write((path + "\n").encode("utf-8"))
+                self.proc.stdin.flush()
+                line = self.lines.get(timeout=TEXT_TIMEOUT)
+            except (OSError, ValueError, queue.Empty):
+                self.stop()             # a hung or broken helper: start a fresh one next time
+                return None
+            if line is None:
+                self.stop()
+                return None
+            try:
+                d = json.loads(line)
+            except ValueError:
+                return None
+            if d.get("path") != path or "error" in d:
+                return None
+            return list(d.get("boxes") or [])
+
+
+_HELPERS: dict = {}
+
+
+def _helper(exe: str) -> _TextFind:
+    import atexit
+
+    h = _HELPERS.get(exe)
+    if h is None:
+        h = _HELPERS[exe] = _TextFind(exe)
+        atexit.register(h.stop)
+    return h
+
+
+def _vision_words(im: np.ndarray, exe: str) -> Optional[list]:
+    import os
+    import tempfile
+
+    fd, path = tempfile.mkstemp(suffix=".png", prefix="pi-text-")
+    os.close(fd)
+    try:
+        if not cv2.imwrite(path, im):
+            return None
+        out = _helper(exe).words(path)
+    finally:
+        try:
+            os.remove(path)
+        except OSError:
+            pass
+    return None if out is None else [(x, y, w, h, c >= VISION_CONF, str(t)) for x, y, w, h, c, t in out]
+
+
+def _tesseract_words(im: np.ndarray, exe: str) -> Optional[list]:
     import subprocess
 
-    exe = shutil.which("tesseract") or ("/opt/homebrew/bin/tesseract" if
-                                        __import__("os").path.exists("/opt/homebrew/bin/tesseract") else None)
-    if exe is None or img is None:
+    ok, buf = cv2.imencode(".png", im)
+    try:
+        out = subprocess.run([exe, "stdin", "stdout", "--psm", "11", "tsv"], input=buf.tobytes(),
+                             capture_output=True, timeout=TEXT_TIMEOUT).stdout.decode("utf-8", errors="replace")
+    except (subprocess.SubprocessError, OSError):
         return None
+    words = []
+    for line in out.splitlines()[1:]:
+        parts = line.split("\t")
+        if len(parts) < 12:
+            continue
+        try:
+            conf = float(parts[10])
+            x, y, bw, bh = (int(v) for v in parts[6:10])
+        except ValueError:
+            continue
+        words.append((x, y, bw, bh, conf >= TESSERACT_CONF, parts[11]))
+    return words
+
+
+def text_reader() -> Optional[tuple[str, str]]:
+    """("vision" or "tesseract", executable) of the reader `ocr_mask` uses, or None."""
+    import os
+    import shutil
+
+    exe = textfind_path()
+    if exe:
+        return "vision", exe
+    exe = shutil.which("tesseract") or ("/opt/homebrew/bin/tesseract" if
+                                        os.path.exists("/opt/homebrew/bin/tesseract") else None)
+    return ("tesseract", exe) if exe else None
+
+
+TURNS = (0, 1, 3)   # quarter turns read: upright, and turned either way (axis titles and colour-bar labels)
+
+
+def ocr_mask(img: np.ndarray) -> np.ndarray | None:
+    """Where printed text (panel letters, axis numbers, percentages, scale-bar labels) is burned into a raster, read
+    with `text_reader()`; None when there is no reader or no text.  Text repeats identical glyph shapes, which a
+    copy detector would otherwise read as a copied region.  The panel is read upright and turned a quarter either
+    way, dark text on light and light text on dark."""
+    reader = text_reader()
+    if reader is None or img is None:
+        return None
+    kind, exe = reader
     g = gray(img)
     h, w = g.shape
     up = 2.0 if max(h, w) < 900 else 1.0
     src = cv2.resize(g, None, fx=up, fy=up, interpolation=cv2.INTER_CUBIC) if up != 1 else g
+    H, W = src.shape
     mask = np.zeros((h, w), bool)
-    for im in (src, 255 - src):                         # dark text on light, and light text on dark
-        ok, buf = cv2.imencode(".png", im)
-        try:
-            out = subprocess.run([exe, "stdin", "stdout", "--psm", "11", "tsv"], input=buf.tobytes(),
-                                 capture_output=True, timeout=30).stdout.decode("utf-8", errors="replace")
-        except (subprocess.SubprocessError, OSError):
-            return None
-        for line in out.splitlines()[1:]:
-            parts = line.split("\t")
-            if len(parts) < 12:
-                continue
-            txt = parts[11].strip()
-            try:
-                conf = float(parts[10])
-                x, y, bw, bh = (int(int(v) / up) for v in parts[6:10])
-            except ValueError:
-                continue
-            if conf < 70 or not txt or not any(ch.isalnum() or ch in "%μ*#†‡" for ch in txt):
-                continue
-            if len(txt) < 2 and txt not in "%*#":
-                continue                                    # single letters are often texture read as text
-            if bh > 0.6 * h and h > 80 or bw > 0.95 * w and w > 200:
-                continue                                    # a "word" that big is image content misread
-            pad = max(2, bh // 4)
-            mask[max(0, y - pad):y + bh + pad, max(0, x - pad):x + bw + pad] = True
+    for k in TURNS:
+        turned = np.ascontiguousarray(np.rot90(src, k)) if k else src
+        th, tw = turned.shape[0] / up, turned.shape[1] / up        # the turned panel's size, in panel pixels
+        for im in (turned, 255 - turned):                   # dark text on light, and light text on dark
+            words = (_vision_words if kind == "vision" else _tesseract_words)(im, exe)
+            if words is None:
+                return None
+            for x, y, bw, bh, sure, txt in words:
+                txt = txt.strip()
+                if not sure or not txt or not any(ch.isalnum() or ch in "%μ*#†‡" for ch in txt):
+                    continue
+                if len(txt) < 2 and txt not in "%*#":
+                    continue                                    # single letters are often texture read as text
+                if bh / up > 0.6 * th and th > 80 or bw / up > 0.95 * tw and tw > 200:
+                    continue                                    # a "word" that big is image content misread
+                if k == 1:                                      # np.rot90 k=1: turned[i, j] = src[j, W - 1 - i]
+                    x, y, bw, bh = W - y - bh, x, bh, bw
+                elif k == 3:                                    # k=3: turned[i, j] = src[H - 1 - j, i]
+                    x, y, bw, bh = y, H - x - bw, bh, bw
+                x, y, bw, bh = int(x / up), int(y / up), int(round(bw / up)), int(round(bh / up))
+                pad = max(2, min(bw, bh) // 4)
+                mask[max(0, y - pad):y + bh + pad, max(0, x - pad):x + bw + pad] = True
     return mask if mask.any() else None

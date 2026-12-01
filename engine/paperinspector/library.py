@@ -142,12 +142,18 @@ def search(q: str = "", tags: Optional[list[str]] = None, min_score: Optional[in
            max_score: Optional[int] = None, sort: str = "created", limit: int = 200) -> list[dict]:
     """Every word of q must appear in the title, DOI, authors, journal, file name or tags (any case).  tags: the run
     must carry all of them."""
+    return search_counted(q, tags, min_score, max_score, sort, limit)[0]
+
+
+def search_counted(q: str = "", tags: Optional[list[str]] = None, min_score: Optional[int] = None,
+                   max_score: Optional[int] = None, sort: str = "created", limit: int = 200) -> tuple[list[dict], int]:
+    """`search`, plus how many runs match before the limit cuts the list."""
     words = [w for w in re.split(r"\s+", (q or "").lower().strip()) if w]
     want = {clean_tag(t).lower() for t in tags or [] if clean_tag(t)}
     tagmap = _load_tags()
     out = []
     if not pipeline.RUNS.exists():
-        return out
+        return out, 0
     for d in pipeline.RUNS.iterdir():
         if not d.is_dir():
             continue
@@ -166,4 +172,4 @@ def search(q: str = "", tags: Optional[list[str]] = None, min_score: Optional[in
     keys = {"score": lambda s: (-(s["score"] or 0), s["created"]), "title": lambda s: s["title"].lower(),
             "created": lambda s: s["created"]}
     out.sort(key=keys.get(sort, keys["created"]), reverse=sort == "created")
-    return out[:max(1, min(limit, 1000))]
+    return out[:max(1, min(limit, 1000))], len(out)

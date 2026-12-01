@@ -64,10 +64,7 @@ struct FindingDetail: View {
                 Text("Confidence \(Int((f.confidence * 100).rounded()))%").font(.caption).foregroundStyle(.secondary)
             }
             if f.isPair {
-                BlinkView(a: client.frameURL(model.runID, "a", f.panels[0], f.panels[1]),
-                          b: client.frameURL(model.runID, "b", f.panels[0], f.panels[1]),
-                          diff: client.frameURL(model.runID, "diff", f.panels[0], f.panels[1]),
-                          labelA: f.panels[0], labelB: "\(f.panels[1]), aligned")
+                PairBlink(runID: model.runID, a: f.panels[0], b: f.panels[1])
                 Button("Open in Blink Comparator") {
                     openWindow(id: "blink", value: BlinkSpec(run: model.runID, a: f.panels[0], b: f.panels[1], title: f.title))
                 }
@@ -327,11 +324,15 @@ struct ManualCompare: View {
             if let result {
                 BlinkView(a: client.frameURL(runID, "a", a, b), b: client.frameURL(runID, "b", a, b),
                           diff: result.aligned ? client.frameURL(runID, "diff", a, b) : nil,
-                          labelA: a, labelB: result.aligned ? "\(b), aligned" : b)
+                          labelA: a, labelB: result.aligned ? "\(b), aligned" : b,
+                          startMode: result.aligned ? .blink : .side)
                 Text(result.aligned
                      ? "These panels line up: \(result.inliers ?? 0) keypoints agree\(result.mirrored == true ? " after mirroring" : ""), and the fine texture correlates at \(String(format: "%.2f", result.ncc_texture ?? 0)) (copies score above 0.5, unrelated images near 0)."
                      : "No shared content found: the panels don’t line up under any shift, rotation, mirror or rescale.")
                     .textSelection(.enabled)
+                if let strip = result.stripText {
+                    Text(strip).textSelection(.enabled)
+                }
             } else if let error {
                 ErrorBanner(error: error, retry: { self.error = nil; Task { await run() } })
             } else {

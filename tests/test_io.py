@@ -476,6 +476,70 @@ def test_image_budget_appends_notes_instead_of_editing_history(monkeypatch):
     assert budget.admit([img])[0]["type"] == "text"
 
 
+def test_list_findings_pages_whole_findings_until_every_id_is_seen(tmp_path):
+    import re
+    ws = _workspace(tmp_path)
+    ws.report["findings"] = [{"id": f"{i:03d}", "check": "image.duplicate", "severity": "medium", "title": f"t{i}",
+                              "detail": "x" * 600, "confidence": 0.5, "locations": [{"panel": "F1.a"}],
+                              "evidence": [], "data": {"ncc_texture": 0.61, "note": "y" * 200, "boxes": [1, 2]}}
+                             for i in range(200)]
+    seen, pages, args = [], 0, {}
+    while True:
+        out = agent.run_tool(ws, "list_findings", args)[0]["text"]
+        body = out.split("<paper_quote>", 1)[1].split("</paper_quote>", 1)[0]
+        rows = json.loads(body)                     # every page is whole, valid JSON
+        assert rows and len(body) <= agent.LIST_CHARS
+        seen += [r["id"] for r in rows]
+        pages += 1
+        nxt = re.search(r"(\d+) more: call list_findings again with offset (\d+)\.$", out)
+        if not nxt:
+            break
+        assert int(nxt.group(1)) == 200 - len(seen) and int(nxt.group(2)) == len(seen)
+        args = {"offset": int(nxt.group(2))}
+    assert seen == [f["id"] for f in ws.report["findings"]] and pages > 1
+    assert "of 200" in agent.run_tool(ws, "list_findings", {"offset": 0, "limit": 5})[0]["text"]
+    assert len(json.loads(agent.run_tool(ws, "list_findings", {"limit": 5})[0]["text"]
+                          .split("<paper_quote>")[1].split("</paper_quote>")[0])) == 5
+    assert "No findings from offset 200" in agent.run_tool(ws, "list_findings", {"offset": 900})[0]["text"]
+    assert agent.TOOLS[0]["name"] == "list_findings" and set(agent.TOOLS[0]["input_schema"]["properties"]) == \
+        {"offset", "limit"}
+
+
+def test_openai_loop_says_when_images_were_not_sent(tmp_path, monkeypatch):
+    ws = _workspace(tmp_path)
+
+    def call(cid, name, args):
+        return types.SimpleNamespace(id=cid, function=types.SimpleNamespace(name=name, arguments=args))
+
+    def reply(*calls):
+        msg = types.SimpleNamespace(content=None, tool_calls=list(calls))
+        return types.SimpleNamespace(choices=[types.SimpleNamespace(message=msg)], usage=None)
+
+    eight = [call(str(i), "view_panel", '{"panel_id": "F1.a", "mode": "original"}') for i in range(8)]
+    script = iter([reply(*eight), reply(*eight[:3]),
+                   reply(call("9", "submit_review", json.dumps({"summary": "s", "verdicts": [], "observations": [],
+                                                                "pubpeer": "p"})))])
+    sent: list = []
+
+    class FakeOpenAI:
+        def __init__(self, **kw):
+            self.chat = types.SimpleNamespace(completions=types.SimpleNamespace(create=self.create))
+
+        def create(self, model, messages, tools):
+            sent.append(json.loads(json.dumps(messages)))
+            return next(script)
+    import openai
+    monkeypatch.setattr(openai, "OpenAI", FakeOpenAI)
+    cfg = {"key": "k", "base_url": "", "vision": True, "provider": "openai", "model": "m"}
+    review, usage = agent._openai(ws, cfg, lambda s, f: None, 5)
+    assert review["summary"] == "s" and usage["turns"] == 3
+    shown = sent[1][-1]["content"]
+    assert [b["type"] for b in shown] == ["image_url"] * agent.OPENAI_IMAGES + ["text"]
+    assert shown[-1]["text"] == "2 more images were not shown; ask for them one at a time."
+    three = sent[2][-1]["content"]                 # every image fitted: no note
+    assert [b["type"] for b in three] == ["image_url"] * 3
+
+
 # ---------------------------------------------------------------- settings and command line
 
 @pytest.fixture()

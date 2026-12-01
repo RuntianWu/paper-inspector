@@ -161,6 +161,51 @@ class Cancelled(_UserStop):
     models.Cancelled, so the server, the queue and the pipeline catch one class for every kind of cancel."""
 
 
+class Offline(ConnectionError):
+    """Nothing could be fetched and neither Crossref nor OpenAlex answered: the computer is most likely offline or
+    was asleep.  Raised (only for callers that ask for it, such as a batch) instead of screening an empty paper, so an
+    outage is retried later rather than reported as a paper with nothing found."""
+
+    def __init__(self, message: str = "", doi: str = ""):
+        super().__init__(message or "could not reach Crossref or OpenAlex and nothing was fetched (offline, or the "
+                                    "computer was asleep); nothing was scanned")
+        self.doi = doi
+
+
+def looks_offline(b: "Bundle") -> bool:
+    """True when the fetch got nothing at all (no PDF, full text, figures or supplements) and both Crossref and
+    OpenAlex were unreachable.  Crossref is also marked unreachable when only its notices lookup failed, so its
+    metadata lookup must have failed too (meta['lookup_errors'], when the bundle records it)."""
+    if b.pdf or b.xml or b.figures or b.supplements:
+        return False
+    if not {"Crossref", "OpenAlex"} <= set(summary(b)["unreachable"]):
+        return False
+    errs = (b.meta or {}).get("lookup_errors")
+    return errs is None or {"crossref", "openalex"} <= set(errs)
+
+
+PROBES = ("https://api.crossref.org/works?rows=0", "https://api.openalex.org/works?per-page=1")
+
+
+def probe(timeout: float = 15.0) -> bool:
+    """Is the network back?  One cheap request to Crossref, then (only if that fails) one to OpenAlex; either
+    answering with readable JSON counts as up, so one service's outage does not look like the whole network's.  No
+    retries here: the caller waits and probes again."""
+    cl = _Client(timeout=timeout)
+    try:
+        for url in PROBES:
+            try:
+                r = cl.c.get(url, timeout=timeout)
+                if r.status_code == 200:
+                    r.json()
+                    return True
+            except (httpx.HTTPError, httpx.InvalidURL, ValueError):
+                pass
+        return False
+    finally:
+        cl.close()
+
+
 # Answers that mean "busy, try again soon".  A plain 500 is usually a lasting server fault, and PLOS answers past
 # its last supplementary file with errors, so only these are retried.
 RETRY_STATUS = {429, 502, 503, 504}
@@ -439,6 +484,11 @@ def fetch(doi: str, root: Path, progress: Optional[Callable[[str, float], None]]
             _oa_pdf(cl, b)
         progress("Reading the publisher's page for supplementary files", 0.55)
         _landing(cl, b)
+        if pmcid and not b.figures and not b.pdf:
+            # the last resort, after the publisher's own originals and any PDF: some open-access packages hold only
+            # the XML and some publishers refuse automated readers, and Europe PMC's package carries the figure images
+            progress("Asking Europe PMC for the figure images", 0.6)
+            _europepmc(cl, b, pmcid, figures=True)
     except _UserStop:                      # our own Cancelled, or one raised by the caller's progress callback
         shutil.rmtree(b.dir, ignore_errors=True)
         try:
@@ -448,6 +498,7 @@ def fetch(doi: str, root: Path, progress: Optional[Callable[[str, float], None]]
         raise
     finally:
         cl.close()
+    _drop_article_copies(b)
     b.save()
     return b
 
@@ -592,11 +643,69 @@ def _oa_urls(oa: dict, msg: dict) -> list[str]:
     return urls
 
 
-def _add_supp(b: Bundle, path: Path, source: str, label: str = "") -> None:
-    if any(s["file"] == str(path.relative_to(b.dir)) for s in b.supplements):
-        return
-    b.supplements.append({"file": str(path.relative_to(b.dir)), "name": path.name, "label": label or path.stem,
+def _same_bytes(a: Path, b: Path) -> bool:
+    try:
+        if a.stat().st_size != b.stat().st_size:
+            return False
+        digest = []
+        for p in (a, b):
+            h = hashlib.sha256()
+            with open(p, "rb") as fh:
+                for chunk in iter(lambda: fh.read(1 << 20), b""):
+                    h.update(chunk)
+            digest.append(h.digest())
+        return digest[0] == digest[1]
+    except OSError:
+        return False
+
+
+def _label_key(label: str) -> str:
+    """'Supplementary Figure 1 (JPG 248 kb) (download JPG )' and 'Supplementary Figure 1' name the same file."""
+    s = re.sub(r"\([^()]*\b(?:download|kb|mb)\b[^()]*(?:\)|$)", " ", label, flags=re.I)   # labels are cut at 80
+    return " ".join(s.lower().split()).strip(" .:")
+
+
+def _add_supp(b: Bundle, path: Path, source: str, label: str = "") -> bool:
+    """Registers a supplementary file; False when it is a copy of something the bundle already has: the article PDF,
+    a figure image, an earlier supplement, or the same supplement offered again by another source under its label.
+    A copy would otherwise "match" its original panel for panel.  A copy of the article with other bytes is dropped
+    at the end of the fetch (_drop_article_copies)."""
+    rel = str(path.relative_to(b.dir))
+    if any(s["file"] == rel for s in b.supplements):
+        return False
+    key = _label_key(label)
+    if key and any(s["source"] != source and _label_key(s["label"]) == key for s in b.supplements):
+        b.log.append(f"{source}: {path.name} is {label!r} again; the copy from another source is kept")
+        return False
+    others = [b.dir / s["file"] for s in b.supplements] + [b.dir / f["file"] for f in b.figures if f.get("file")]
+    if b.pdf:
+        others.append(b.dir / b.pdf)
+    if any(o != path and _same_bytes(path, o) for o in others):
+        b.log.append(f"{source}: {path.name} is a copy of a file already fetched (the article or a figure); skipped")
+        return False
+    b.supplements.append({"file": rel, "name": path.name, "label": label or path.stem,
                           "source": source, "status": "downloaded"})
+    return True
+
+
+def _drop_article_copies(b: Bundle) -> None:
+    """Supplementary PDF and Word files that hold the article's own text, from all through it, are the article again,
+    in another rendering (the publisher's PDF next to PMC's) or as a manuscript draft, so their bytes differ from the
+    article's.  They are dropped like a byte copy, once the article's PDF and XML are both known (sources.ARTICLE_COPY:
+    a file that reprints one section, such as the methods, is kept).  Without article text to compare, a PDF stamped
+    as retracted on every page is the article's copy (sources.stamped_copy)."""
+    from . import sources
+    cand = [s for s in b.supplements if Path(s["file"]).suffix.lower() in (".pdf", ".docx")]
+    if not cand:
+        return
+    article = sources.article_grams(b.dir / b.pdf if b.pdf else None, b.dir / b.xml if b.xml else None)
+    for s in cand:
+        share = sources.article_copy(b.dir / s["file"], article)
+        if share or not article and sources.stamped_copy(b.dir / s["file"]):
+            b.supplements.remove(s)
+            why = f"holds {share:.0%} of the article's text, from all through it" if share else \
+                "carries the retraction stamp on every page"
+            b.log.append(f"{s['source']}: {s['name']} {why}; it is another copy of the article, skipped")
 
 
 PMC_S3 = "https://pmc-oa-opendata.s3.amazonaws.com"
@@ -687,7 +796,9 @@ def _from_jats(b: Bundle, xml: str, folder: Path) -> None:
                 _add_supp(b, p, "PMC", label)
 
 
-def _europepmc(cl: _Client, b: Bundle, pmcid: str) -> None:
+def _europepmc(cl: _Client, b: Bundle, pmcid: str, figures: bool = False) -> None:
+    """Full text and supplements from Europe PMC; with `figures`, also the figure images when the paper has no
+    figures and no PDF from any other source.  Figure images are never taken for supplementary files."""
     base = "https://www.ebi.ac.uk/europepmc/webservices/rest"
     if not b.xml:
         r = cl.get(f"{base}/{pmcid}/fullTextXML")
@@ -696,20 +807,64 @@ def _europepmc(cl: _Client, b: Bundle, pmcid: str) -> None:
             p.write_text(r.text)
             b.xml = p.name
             _note(b, "Europe PMC", "ok", "full-text XML")
-    if not b.supplements:
+    want_figures = figures and not b.figures and not b.pdf and bool(b.xml)
+    if not b.supplements or want_figures:
         z = cl.download(f"{base}/{pmcid}/supplementaryFiles", b.dir / "europepmc-supplements.zip")
         if z is not None and zipfile.is_zipfile(z):
-            n = _unzip(b, z, "Europe PMC")
-            _note(b, "Europe PMC", "ok" if n else "none", f"{n} supplementary files")
+            had = len(b.figures)
+            # figure images (article-g001.jpg) are never supplementary material; they become the figures only when the
+            # paper has no other picture of them
+            figs = _europepmc_figures(b, z, use=want_figures)
+            n = _unzip(b, z, "Europe PMC", skip=figs) if not b.supplements else 0
+            got = len(b.figures) - had
+            _note(b, "Europe PMC", "ok" if n or got else "none",
+                  f"{got} figure images, {n} supplementary files" if got else f"{n} supplementary files")
         else:
             _note(b, "Europe PMC", "none", "no supplementary files")
         if z is not None:
             z.unlink(missing_ok=True)
 
 
-def _unzip(b: Bundle, archive: Path, source: str) -> int:
-    """Members become supplements, up to MAX_SUPP for the whole bundle and MAX_UNZIP bytes in all.  A damaged
-    archive is logged and skipped: one bad download must not end the fetch."""
+_FIGURE_FILE = re.compile(r"[-_.]g\d+[a-z]?\.(jpe?g|png|tiff?|gif)$", re.I)     # PMC's naming: article-g001.jpg
+_FIG_PREFERENCE = (".tif", ".tiff", ".png", ".jpg", ".jpeg", ".gif")   # the GIFs are small thumbnails
+
+
+def _europepmc_figures(b: Bundle, archive: Path, use: bool) -> set:
+    """The figure images in Europe PMC's package (named like article-g001.jpg).  With `use`, the best copy of each
+    is matched to the figures the XML lists and becomes the paper's figures.  Returns every figure image's member
+    name, so none of them is taken for supplementary material."""
+    best: dict[str, zipfile.ZipInfo] = {}
+    seen: set = set()
+    try:
+        with zipfile.ZipFile(archive) as z:
+            for info in z.infolist():
+                name = Path(info.filename).name
+                if info.is_dir() or not _FIGURE_FILE.search(name) or info.file_size > MAX_FILE:
+                    continue
+                seen.add(info.filename)
+                stem, ext = Path(name).stem.lower(), Path(name).suffix.lower()
+                old = best.get(stem)
+                if old is None or _FIG_PREFERENCE.index(ext) < _FIG_PREFERENCE.index(Path(old.filename).suffix.lower()):
+                    best[stem] = info
+            if not use or not best:
+                return seen
+            folder = b.dir / "europepmc"
+            folder.mkdir(exist_ok=True)
+            for stem, info in sorted(best.items())[:60]:
+                dest = folder / _safe_name(Path(info.filename).name)
+                with z.open(info) as src, open(dest, "wb") as out:
+                    shutil.copyfileobj(src, out, 1 << 20)
+    except (zipfile.BadZipFile, zlib.error, EOFError, OSError, RuntimeError, NotImplementedError) as e:
+        b.log.append(f"Europe PMC: figure images unreadable ({type(e).__name__})")
+        return seen
+    _from_jats(b, (b.dir / b.xml).read_text(errors="replace"), folder)
+    return seen
+
+
+def _unzip(b: Bundle, archive: Path, source: str, skip: set = frozenset()) -> int:
+    """Members become supplements, up to MAX_SUPP for the whole bundle and MAX_UNZIP bytes in all; members named in
+    `skip` (figure images already used as figures) are left out.  A damaged archive is logged and skipped: one bad
+    download must not end the fetch."""
     n = total = 0
     folder = b.dir / "supplements"
     try:
@@ -717,7 +872,7 @@ def _unzip(b: Bundle, archive: Path, source: str) -> int:
             for info in z.infolist():
                 if len(b.supplements) >= MAX_SUPP:
                     break
-                if info.is_dir() or info.file_size > MAX_FILE or "__MACOSX" in info.filename:
+                if info.is_dir() or info.file_size > MAX_FILE or "__MACOSX" in info.filename or info.filename in skip:
                     continue
                 if total + info.file_size > MAX_UNZIP:
                     b.log.append(f"{source}: archive larger than {MAX_UNZIP >> 20} MB; the rest was skipped")
@@ -733,8 +888,10 @@ def _unzip(b: Bundle, archive: Path, source: str) -> int:
                 with z.open(info) as src, open(dest, "wb") as out:
                     shutil.copyfileobj(src, out, 1 << 20)   # bounded by the member's declared size
                 total += info.file_size
-                _add_supp(b, dest, source)
-                n += 1
+                if _add_supp(b, dest, source):
+                    n += 1
+                else:
+                    dest.unlink(missing_ok=True)
     except (zipfile.BadZipFile, zlib.error, EOFError, OSError, RuntimeError, NotImplementedError) as e:
         b.log.append(f"{source}: archive unreadable ({type(e).__name__}); kept {n} files from it")
     return n
@@ -868,7 +1025,9 @@ def _arxiv(cl: _Client, b: Bundle) -> None:
     _note(b, "arXiv", "failed", "the preprint PDF could not be downloaded" + (f" ({cl.last_error})" if cl.last_error else ""))
 
 
-SUPP_WORDS = re.compile(r"suppl|supporting|additional file|appendix|source data|mmc\d|media-\d|dataset|\bS\d+\b", re.I)
+# "S1".."S999" only: a longer number is an article identifier (nature.com/articles/s41598-017-06868-8.pdf)
+SUPP_WORDS = re.compile(r"suppl|supporting|additional file|appendix|source data|mmc\d|media-\d|dataset|\bS\d{1,3}\b",
+                        re.I)
 
 
 def _landing(cl: _Client, b: Bundle) -> None:
@@ -893,6 +1052,7 @@ def _landing(cl: _Client, b: Bundle) -> None:
             if p:
                 p.unlink(missing_ok=True)
     have = {s["name"].lower() for s in b.supplements}
+    own = {urljoin(base, u).split("#")[0].split("?")[0] for u in page.meta.get("citation_pdf_url", [])}
     got = 0
     for href, text in page.links:
         if len(b.supplements) >= MAX_SUPP:
@@ -900,6 +1060,9 @@ def _landing(cl: _Client, b: Bundle) -> None:
         url = urljoin(base, href)
         ext = Path(urlparse(url).path).suffix.lower()
         if ext not in SUPP_EXT or ext in (".xml", ".json"):
+            continue
+        # the article's own PDF ("Download PDF") and its figure images (article-g001.jpg) are not supplements
+        if url.split("#")[0].split("?")[0] in own or _FIGURE_FILE.search(urlparse(url).path):
             continue
         if not (SUPP_WORDS.search(text) or SUPP_WORDS.search(urlparse(url).path)):
             continue
@@ -917,9 +1080,10 @@ def _landing(cl: _Client, b: Bundle) -> None:
         if ext == ".zip" and zipfile.is_zipfile(p):
             got += _unzip(b, p, "publisher page")
             p.unlink(missing_ok=True)
-        else:
-            _add_supp(b, p, "publisher page", text[:80])
+        elif _add_supp(b, p, "publisher page", text[:80]):
             got += 1
+        else:
+            p.unlink(missing_ok=True)
         have.add(name.lower())
         time.sleep(0.3)
     _note(b, "Publisher page", "ok" if got else "none", f"{got} supplementary files")

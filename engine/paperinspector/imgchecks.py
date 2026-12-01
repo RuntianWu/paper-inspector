@@ -16,13 +16,15 @@ Bik categories (Bik, Casadevall and Fang, mBio 2016) sort duplications by how mu
 """
 from __future__ import annotations
 
+import copy
 import logging
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Optional
 
 import numpy as np
 
-from . import blotrows, clone, evidence, forensics, imgdup
+from . import blotrows, clone, evidence, forensics, imgdup, imgutil
 from .imgutil import dog, gray
 from .models import Finding, Location, Panel, Paper
 
@@ -33,6 +35,13 @@ BIK = {
     "II": "Bik category II (repositioned): the same image appears shifted, cropped to overlap, rotated, mirrored "
           "or rescaled.",
     "III": "Bik category III (altered): parts of an image were copied inside it, or a copy was edited.",
+}
+# a shared row of bands is not "the same image": say what is the same
+BIK_STRIP = {
+    "I": "Bik category I (simple duplication): the same strip of bands appears twice, unchanged.",
+    "II": "Bik category II (repositioned): the same strip of bands appears again, mirrored, rotated, rescaled or "
+          "shifted.",
+    "III": "Bik category III (altered): a strip of bands was copied within one blot, or shown again as a negative.",
 }
 IMAGE_PANEL_KINDS = {"blot", "micrograph", "photo", "other"}
 
@@ -53,12 +62,31 @@ def check(paper: Paper, ev: Optional[Path], findings: list[Finding],
         ("negatives", lambda: negatives(panels, ev, findings + out)),
         ("band rows", lambda: band_rows(panels, ev, findings + out)),
     ]
+    failed: list[Finding] = []
     for name, run in steps:
         try:
             out += run()
         except Exception as e:          # noqa: BLE001 - one extra check must not sink a finished scan
             log.warning("image check %s stopped: %s", name, type(e).__name__)
-    return out
+            failed.append(_unchecked(name, e))
+    return out + failed
+
+
+STEP_WORDS = {
+    "mirrored clones": "flipped or turned copies inside one picture",
+    "embedded reuse": "one embedded picture drawn twice",
+    "negatives": "negatives (a panel with dark and light swapped)",
+    "band rows": "reused rows of blot bands",
+}
+
+
+def _unchecked(step: str, e: Exception) -> Finding:
+    """An info finding for one extra check that stopped, so a reader can tell a check that did not run from a clean
+    result.  The message goes into the report, so the user's home folder in it (a file path) is shown as ~."""
+    msg = str(e).replace(str(Path.home()), "~")[:200]
+    return Finding("image.unchecked", "info", f"The check for {STEP_WORDS.get(step, step)} could not run",
+                   f"It stopped with {type(e).__name__}: {msg}. The other image checks still ran. Nothing here is "
+                   "evidence about the paper; re-run the scan to try again.", 0.9, data={"step": step})
 
 
 def reported_pairs(findings: list[Finding]) -> set[frozenset]:
@@ -134,9 +162,18 @@ def mirrored_clones(panels: list[Panel], ev: Optional[Path], findings: list[Find
               and not _channel_subset(p.image, c.src, c.dst)]
         if not cl:
             continue
-        best = max(cl, key=lambda c: (c.ncc, c.blocks))
+        confirmed = [c for c in cl if c.confirmed]
+        best = max(confirmed or cl, key=lambda c: (c.ncc, c.blocks))
         how = evidence.MODE_WORDS.get(best.mode, best.mode)
-        sev = "critical" if best.ncc >= 0.93 and best.blocks >= 12 else "high"
+        if confirmed:
+            sev = "critical" if best.ncc >= 0.93 and best.blocks >= 12 else "high"
+            unsure = ""
+        else:
+            # mirror images on one line with each other: a symmetric object or layout looks the same
+            sev = "medium"
+            unsure = (" The two regions sit on one line as mirror images of each other, which a symmetric object or "
+                      "a symmetric layout (a row of similar bands, a plot drawn symmetric) also produces, and the "
+                      "camera noise in their plain parts does not confirm a copy.")
         if _supplementary(p):
             sev = _down(sev)
         more = f" {len(cl) - 1} more flipped region(s) in the same panel." if len(cl) > 1 else ""
@@ -149,64 +186,243 @@ def mirrored_clones(panels: list[Panel], ev: Optional[Path], findings: list[Find
             f"A {best.src[2]:.0f}×{best.src[3]:.0f}-pixel region appears again {np.hypot(*best.shift):.0f} pixels "
             f"away, {how}. Once the flip is undone, the fine texture of the two regions matches at {best.ncc:.2f}. "
             "Bands and cells can look alike, but camera noise never repeats, and never as a mirror image; a patch "
-            f"that was copied and flipped carries its noise with it.{more}",
+            f"that was copied and flipped carries its noise with it.{unsure}{more}",
             float(np.clip(0.5 + (best.ncc - 0.8) * 2.5, 0.4, 0.97)),
             [loc for c in cl[:3] for loc in (Location(figure=p.figure_id, panel=p.id, box=[round(v, 1) for v in c.src]),
                                              Location(figure=p.figure_id, panel=p.id, box=[round(v, 1) for v in c.dst]))],
             evidence=files,
             data={"relation": "mirrored-clone", "mode": best.mode, "regions": len(cl),
                   "shift": [round(v, 1) for v in best.shift], "blocks": best.blocks, "ncc": round(best.ncc, 3),
-                  "bik": "III"}))
+                  "noise_confirmed": bool(confirmed), "bik": "III"}))
     return out
 
 
 # ------------------------------------------------------------------ band rows (loading controls)
 
 def band_rows(panels: list[Panel], ev: Optional[Path], findings: list[Finding]) -> list[Finding]:
-    out = []
     skip = reported_pairs(findings)
-    for m in blotrows.find(panels, skip):
-        pa, pb = m.a.panel, m.b.panel
-        how = []
-        if m.flip:
-            how.append("mirrored")
-        if m.inverted:
-            how.append("shown as a negative")
-        if abs(m.scale - 1) > 0.06:
-            how.append(f"rescaled ×{max(m.scale, 1 / m.scale):.2f}")
-        suffix = f" ({', '.join(how)})" if how else ""
-        w, h = m.box_a[2], m.box_a[3]
-        same = pa is pb
-        transformed = bool(how)
-        sev = "critical" if transformed and m.ncc_fine >= 0.8 else "high"
-        if _supplementary(pa, pb):
-            sev = _down(sev)
-        conf = float(np.clip(0.45 + 0.6 * (m.ncc_fine - 0.4), 0.4, 0.95))
-        detail = (f"A {w:.0f}×{h:.0f}-pixel strip of bands in {pa.id} appears again in {pb.id}"
-                  f"{', ' + ', '.join(how) if how else ''}. After alignment the band intensities agree at "
-                  f"{m.ncc_int:.2f} (rank correlation, so brightness and contrast edits do not matter) and the fine "
-                  f"background noise at {m.ncc_fine:.2f}, in both halves of the strip. Strips from two different "
-                  "blots share band shapes but never their noise.")
-        if same:
-            title = f"{pa.id}: one row of bands appears twice in the blot{suffix}"
-            detail += " Two rows of one blot should come from two different probings or exposures."
-            check, bik = "image.clone", "III"
-        else:
-            title = f"{pa.id} and {pb.id} share the same row of bands{suffix}"
-            detail += (" If this is a loading control (actin, tubulin, GAPDH), showing it under two blots is "
-                       "acceptable only when both were probed on the same membrane and the legend says so.")
-            check, bik = "image.duplicate", "III" if m.inverted else ("II" if transformed else "I")
-        files = _files(ev, lambda: evidence.strip_evidence(ev, f"rows-{pa.id}-{pb.id}", pa.image, pb.image, m.box_a,
-                                                           m.box_b, pa.id, pb.id, m.flip, m.inverted))
-        out.append(Finding(check, sev, title, detail, conf,
-                           [Location(figure=pa.figure_id, panel=pa.id, box=m.box_a),
-                            Location(figure=pb.figure_id, panel=pb.id, box=m.box_b)],
-                           evidence=files,
-                           data={"relation": "band-row", "ncc_texture": round(m.ncc_fine, 3),
-                                 "ncc_intensity": round(m.ncc_int, 3), "halves": round(m.halves, 3),
-                                 "mirrored": m.flip, "inverted": m.inverted, "scale": round(m.scale, 3),
-                                 "bik": bik}))
-    return out
+    return [band_row_finding(m, ev) for m in blotrows.find(panels, skip)]
+
+
+def band_row_finding(m: blotrows.RowMatch, ev: Optional[Path], strip: Optional[blotrows.Strip] = None,
+                     labels: Optional[tuple[str, str]] = None, cross_paper: bool = False) -> Finding:
+    """The finding for one shared row of bands.  `strip` is set when the two panels also matched as wholes and only
+    this strip agreed (see `strip_finding`); its boxes, from the whole-panel alignment, then span every shared lane.
+    `labels` name the two panels in the text (the case scan puts the paper in front of each panel id)."""
+    pa, pb = m.a.panel, m.b.panel
+    la, lb = labels or (pa.id, pb.id)
+    box_a, box_b = (strip.box_a, strip.box_b) if strip is not None else (m.box_a, m.box_b)
+    how = []
+    if m.flip:
+        how.append("mirrored")
+    if m.inverted:
+        how.append("shown as a negative")
+    if abs(m.scale - 1) > 0.06:
+        how.append(f"rescaled ×{max(m.scale, 1 / m.scale):.2f}")
+    suffix = f" ({', '.join(how)})" if how else ""
+    w, h = box_a[2], box_a[3]
+    same = pa is pb
+    transformed = bool(how)
+    sev = "critical" if (transformed or cross_paper) and m.ncc_fine >= (0.6 if cross_paper else 0.8) else "high"
+    if _supplementary(pa, pb):
+        sev = _down(sev)
+    conf = float(np.clip(0.45 + 0.6 * (m.ncc_fine - 0.4), 0.4, 0.95))
+    detail = (f"A {w:.0f}×{h:.0f}-pixel strip of bands in {la} appears again in {lb}"
+              f"{', ' + ', '.join(how) if how else ''}. After alignment the band intensities agree at "
+              f"{m.ncc_int:.2f} (rank correlation, so brightness and contrast edits do not matter) and the fine "
+              f"background noise at {m.ncc_fine:.2f}, in both halves of the strip. Strips from two different "
+              "blots share band shapes but never their noise.")
+    if strip is not None:
+        detail += _rest_differs(strip)
+    if same:
+        title = f"{la}: one row of bands appears twice in the blot{suffix}"
+        detail += " Two rows of one blot should come from two different probings or exposures."
+        check, bik = "image.clone", "III"
+    else:
+        title = f"{la} and {lb} share {_rows_word(strip)}{suffix}"
+        detail += _why_it_matters(strip, cross_paper)
+        check, bik = "image.duplicate", "III" if m.inverted else ("II" if transformed else "I")
+    files = _files(ev, lambda: evidence.strip_evidence(ev, f"rows-{pa.id}-{pb.id}", pa.image, pb.image, box_a,
+                                                       box_b, pa.id, pb.id, m.flip, m.inverted))
+    data = {"relation": "band-row", "ncc_texture": round(m.ncc_fine, 3), "ncc_intensity": round(m.ncc_int, 3),
+            "halves": round(m.halves, 3), "mirrored": m.flip, "inverted": m.inverted, "scale": round(m.scale, 3),
+            "bik": bik}
+    if strip is not None:
+        data.update(rest_texture=round(strip.other, 3), overlap_a=round(strip.frac_a, 3),
+                    overlap_b=round(strip.frac_b, 3), rows=strip.n_rows)
+    return Finding(check, sev, title, detail, conf,
+                   [Location(figure=pa.figure_id, panel=pa.id, box=box_a),
+                    Location(figure=pb.figure_id, panel=pb.id, box=box_b)],
+                   evidence=files, data=data)
+
+
+_SEVERITY_RANK = {"info": 0, "low": 1, "medium": 2, "high": 3, "critical": 4}
+
+
+def _rows_word(s: Optional[blotrows.Strip]) -> str:
+    n = s.n_rows if s is not None else 1
+    return "the same row of bands" if n == 1 else f"the same {n} rows of bands"
+
+
+def _why_it_matters(s: Optional[blotrows.Strip], cross_paper: bool) -> str:
+    if cross_paper:
+        return (" The same strip in two different papers cannot show two separate experiments, unless one paper "
+                "says it re-uses the other's blot; ask for the uncropped original blots.")
+    if s is not None and s.n_rows > 1:
+        return (" Rows shared between two blots are acceptable only when both were probed on the same membrane and "
+                "the legend says so.")
+    return (" If this is a loading control (actin, tubulin, GAPDH), showing it under two blots is acceptable only "
+            "when both were probed on the same membrane and the legend says so.")
+
+
+def _rest_differs(s: blotrows.Strip) -> str:
+    one = len(s.rows) - s.n_rows == 1
+    back = f", and the background around {'it' if one else 'them'} at {s.back + 0.0:.2f}".replace("-0.00", "0.00") \
+        if s.back is not None else ""
+    return (f" The rest of the two panels does not match: lined up the same way, their other "
+            f"{'row of bands correlates' if one else 'rows of bands correlate'} at only {s.other:.2f}{back}, against "
+            f"{s.ncc:.2f} inside this strip.")
+
+
+def _rows_overlap(a: list, b: list) -> bool:
+    lo, hi = max(a[1], b[1]), min(a[1] + a[3], b[1] + b[3])
+    return hi - lo >= 0.5 * min(a[3], b[3])
+
+
+def _higher(a: str, b: str) -> str:
+    return a if _SEVERITY_RANK.get(a, 0) >= _SEVERITY_RANK.get(b, 0) else b
+
+
+def confined_strip(m: imgdup.Match) -> Optional[tuple[blotrows.Strip, list[blotrows.RowMatch]]]:
+    """The one strip of bands a whole-panel match between two blots really holds (`blotrows.shared_strip`), with the
+    band-row matches that confirm it (possibly none); None when the match is not confined to one strip, also when
+    the band-row search confirms a copied row outside it (then the panels share more than the strip)."""
+    s = blotrows.shared_strip(m)
+    if s is None:
+        return None
+    copies = blotrows.pair_rows(m.a.panel, m.b.panel)
+    inside = [r for r in copies
+              if r.flip == m.flip and _rows_overlap(r.box_a, s.box_a) and _rows_overlap(r.box_b, s.box_b)]
+    if len(inside) < len(copies):
+        return None
+    return s, inside
+
+
+def strip_finding(m: imgdup.Match, ev: Optional[Path], old: Optional[Finding] = None,
+                  labels: Optional[tuple[str, str]] = None, cross_paper: bool = False) -> Optional[Finding]:
+    """A whole-panel match (imgdup) between two blots that holds for one horizontal strip only - two different
+    blots over one shared loading control.  Returns the band-row finding for that strip, with the strip boxed, or
+    None when the match is not confined to one strip (then `old`, the whole-image finding, stands).
+
+    Guards that keep this from under-stating a real copy or raising an honest pair: `blotrows.shared_strip` leaves
+    a whole copy whole (also with a row saturated, re-compressed, pasted over or painted out); if the band-row
+    search confirms a copied row outside the strip, more than the strip is shared; when the band-row search cannot
+    confirm the strip, the strip is reported from the panel match only if `old` was a warning, never at a higher
+    severity than `old`, and not at all when the strip's own background noise was compared and differs (the same
+    bands imaged twice, not one picture used twice).  Between two papers the strip is never rated below `old`."""
+    found = confined_strip(m)
+    if found is None:
+        return None
+    s, inside = found
+    pa, pb = m.a.panel, m.b.panel
+    la, lb = labels or (pa.id, pb.id)
+    if inside:
+        f = band_row_finding(inside[0], ev, s, labels, cross_paper)
+        if cross_paper and old is not None:
+            f.severity = _higher(f.severity, old.severity)
+        return f
+    if old is not None and (old.severity == "info" or (old.data or {}).get("relation")):
+        return None                     # the panel match alone does not turn a note into a warning
+    if s.noise is not None and s.noise < blotrows.FINE_MIN:
+        return None                     # the strip's background noise differs: the same bands imaged twice
+    geo = m.geo
+    rot = (geo["rotation"] + 180) % 360 - 180
+    zoom = max(geo["scale"], 1 / geo["scale"])
+    how = []
+    if m.flip:
+        how.append("mirrored")
+    if abs(rot) > 3:
+        how.append(f"rotated {abs(rot):.0f}°")
+    if geo.get("aniso", 1.0) > 1.08:
+        how.append(f"stretched (×{geo['sx']:.2f} by ×{geo['sy']:.2f})")
+    elif zoom > 1.12:
+        how.append(f"rescaled ×{zoom:.2f}")
+    sev = "critical" if (how or cross_paper) and s.ncc >= (0.6 if cross_paper else 0.8) else "high"
+    if _supplementary(pa, pb):
+        sev = _down(sev)
+    if old is not None and _SEVERITY_RANK.get(sev, 0) > _SEVERITY_RANK.get(old.severity, 0):
+        sev = old.severity
+    conf = float(np.clip(0.45 + 0.6 * (s.ncc - 0.4), 0.4, 0.95) * min(1.0, 0.6 + m.inliers / 60))
+    if s.noise is None:
+        conf *= 0.8
+        noise = (" There is too little clean background in the strip to compare its noise, so the match rests on "
+                 "the alignment of the two panels and the band pattern; a second exposure of the same membrane "
+                 "can look the same.")
+    else:
+        noise = (f" The background noise between its bands agrees at {s.noise:.2f}; separate exposures, even of "
+                 "the same membrane, do not share their noise.")
+    w, h = s.box_a[2], s.box_a[3]
+    detail = (f"A {w:.0f}×{h:.0f}-pixel strip of bands in {la} appears again in {lb}"
+              f"{', ' + ', '.join(how) if how else ''}. {m.inliers} matching keypoints line the two panels up, and "
+              f"after alignment the band pattern of this strip correlates at {s.ncc:.2f}." + noise
+              + _rest_differs(s) + _why_it_matters(s, cross_paper))
+    files = _files(ev, lambda: evidence.pair_evidence(ev, f"rows-{pa.id}-{pb.id}", pa.image, pb.image, pa.id, pb.id,
+                                                      s.box_a, s.box_b, m.M, m.flip))
+    return Finding("image.duplicate", sev, f"{la} and {lb} share {_rows_word(s)}"
+                   + (f" ({', '.join(how)})" if how else ""), detail, conf,
+                   [Location(figure=pa.figure_id, panel=pa.id, box=s.box_a),
+                    Location(figure=pb.figure_id, panel=pb.id, box=s.box_b)],
+                   evidence=files,
+                   data={"relation": "band-row", "inliers": m.inliers, "ncc_texture": round(s.ncc, 3),
+                         "noise": None if s.noise is None else round(s.noise, 3),
+                         "rest_texture": round(s.other, 3), "overlap_a": round(s.frac_a, 3),
+                         "overlap_b": round(s.frac_b, 3), "rows": s.n_rows, "mirrored": m.flip,
+                         "rotation": round(rot, 1), "scale": round(geo["scale"], 3), "bik": "II" if how else "I"})
+
+
+# ------------------------------------------------------------------ two panels compared by hand
+
+@dataclass
+class Comparison:
+    textured: bool                          # both panels had enough texture to compare
+    match: Optional[imgdup.Match] = None    # how B lines up with A, if it does
+    strip: Optional[blotrows.Strip] = None  # set when only one strip of bands lines up (two blots, one control)
+
+
+def compare_panels(pa: Panel, pb: Panel) -> Comparison:
+    """Align two panels picked by hand (the blink comparator, the AI investigator) the way the scan compares them:
+    same features, plain, mirrored, turned or rescaled, with the printed letters and labels left out (each panel's
+    kept mask as its text_mask, plus any text read inside its pixels, so two pictures under one label do not align
+    on the label).  Any panel can be compared, charts too; a blot pair that shares only one strip of bands says so,
+    as the scan's finding does."""
+    def comparable(p: Panel) -> Panel:
+        q = copy.copy(p)                    # keeps an inset's overlay mask
+        if q.kind not in imgdup.IMAGE_KINDS:
+            q.kind = "other"
+        try:
+            m = imgutil.ocr_mask(p.image) if p.image is not None else None
+        except Exception as e:              # noqa: BLE001 - compare without the text then
+            log.warning("reading text in %s failed: %s", p.id, type(e).__name__)
+            m = None
+        if m is not None and m.shape == p.image.shape[:2]:
+            q.text_mask = m if p.text_mask is None or p.text_mask.shape != m.shape else (p.text_mask | m)
+        return q
+    fa, fb = imgdup.features(comparable(pa)), imgdup.features(comparable(pb))
+    if fa is None or fb is None:
+        return Comparison(False)
+    best = None
+    for flip in (False, True):
+        m = imgdup.verify(fa, fb, flip)
+        if m is not None and (best is None or m.ncc_dog > best.ncc_dog):
+            best = m
+    strip = None
+    if best is not None:
+        try:
+            found = confined_strip(best)
+            strip = found[0] if found else None
+        except Exception as e:          # noqa: BLE001 - the alignment itself still stands
+            log.warning("shared-strip check stopped: %s", type(e).__name__)
+    return Comparison(True, best, strip)
 
 
 # ------------------------------------------------------------------ negatives
@@ -391,5 +607,6 @@ def label_bik(findings: list) -> list:
             continue
         f.data["bik"] = cat
         if "Bik category" not in f.detail:
-            f.detail = f.detail.rstrip() + " " + BIK[cat]
+            text = BIK_STRIP[cat] if f.data.get("relation") == "band-row" else BIK[cat]
+            f.detail = f.detail.rstrip() + " " + text
     return findings

@@ -70,6 +70,9 @@ INJECTION_RE = re.compile(
     r"do not (?:highlight|mention) (?:any )?(?:negatives|weaknesses)|recommend (?:accept|acceptance)|"
     r"(?:llm|ai|language model)s? (?:reviewer|reading this)|as a reviewer,? you (?:must|should)|"
     r"rate this (?:paper|manuscript) (?:highly|as)", re.I)
+# a publisher's machine-readable page marker, printed in white on every page of some journals: not hidden prose.
+# Such a span is still read for instructions; it only does not count as hidden words.
+MARKER_RE = re.compile(r"Vol\s*[.:]+\s*\(\s*(?:0123456789|1234567890)\s*\)")
 
 INVISIBLE = {"​": "zero-width space", "‌": "zero-width non-joiner", "‍": "zero-width joiner",
              "⁠": "word joiner", "﻿": "zero-width no-break space", "­": "soft hyphen",
@@ -209,6 +212,7 @@ def hidden_text(pdf_path: str | Path) -> list[Finding]:
                             confidence=0.97,
                             locations=[Location(page=p, quote=t[:160]) for p, _, t in group[:5]],
                             data={"spans": len(group)})]
+    spans = [s for s in spans if not (s[1] == "white text" and MARKER_RE.fullmatch(s[2]))]
     joined = " ".join(t for _, _, t in spans)
     words = len(joined.split())
     if words < 6:

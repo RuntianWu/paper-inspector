@@ -5,6 +5,7 @@ Sholto David's most-used trick is to crank brightness and contrast until the bac
 """
 from __future__ import annotations
 
+import warnings
 from dataclasses import dataclass
 
 import cv2
@@ -18,7 +19,7 @@ class Seam:
     axis: str          # "x": a vertical seam at column `pos`; "y": horizontal
     pos: float
     step: float        # background brightness jump across the seam (grey levels)
-    consistency: float  # share of rows (or columns) that agree on the jump
+    consistency: float  # share of the measured rows (or columns: not printed labels) that agree on the jump
     z: float
 
 
@@ -40,27 +41,56 @@ def seams(img: np.ndarray, text_mask: np.ndarray | None = None, axes: tuple[str,
         if tm is not None:
             bad = tm[:, 1:w - 2] | tm[:, 2:w - 1]
             step = np.where(bad, np.nan, step)
-        # trimmed mean, not median: grey levels are integers and a median of them is too coarse to rank seams
-        lo, hi = np.nanpercentile(step, (20, 80), axis=0)
-        clipped = np.where((step >= lo) & (step <= hi), step, np.nan)
-        med = np.nanmean(clipped, axis=0)
-        sign = np.sign(med)
-        agree = np.nanmean((np.sign(step) == sign[None, :]) & (np.abs(step) > 1.0), axis=0)
-        robust = np.nanmedian(np.abs(med - np.nanmedian(med))) * 1.4826 + 0.15
-        z = np.abs(med - np.nanmedian(med)) / robust
+        valid = ~np.isnan(step)
+        if valid.sum() < 16 * 3:
+            continue
+        with warnings.catch_warnings():         # a column that is all printed text has nothing to measure
+            warnings.simplefilter("ignore", RuntimeWarning)
+            # trimmed mean, not median: grey levels are integers and a median of them is too coarse to rank seams
+            lo, hi = np.nanpercentile(step, (20, 80), axis=0)
+            clipped = np.where((step >= lo) & (step <= hi), step, np.nan)
+            med = np.nanmean(clipped, axis=0)
+            sign = np.sign(med)
+            # agreement among the rows that were measured: rows hidden as printed text neither agree nor disagree
+            agree = ((np.sign(step) == sign[None, :]) & (np.abs(step) > 1.0) & valid).sum(axis=0) \
+                / np.maximum(valid.sum(axis=0), 1)
+            robust = np.nanmedian(np.abs(med - np.nanmedian(med))) * 1.4826 + 0.15
+            z = np.abs(med - np.nanmedian(med)) / robust
+        z = np.where(valid.sum(axis=0) >= max(8, 0.3 * h), z, np.nan)    # too few rows measured: no seam here
         for i in np.argsort(-z)[:3]:
             pos = i + 1.5
             if pos < 10 or pos > w - 10:
                 continue
             if z[i] >= 5.5 and agree[i] >= 0.65 and 2.0 <= abs(med[i]) <= 40:   # bigger jumps are object edges
                 # a band edge is local; a seam is everywhere - require the jump in both halves of the strip
-                top = np.nanmean(clipped[: h // 2, i])
-                bot = np.nanmean(clipped[h // 2:, i])
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore", RuntimeWarning)
+                    top = np.nanmean(clipped[: h // 2, i])
+                    bot = np.nanmean(clipped[h // 2:, i])
                 if np.sign(top) == np.sign(bot) == sign[i] and min(abs(top), abs(bot)) > 1.0:
                     if any(o.axis == axis and abs(o.pos - pos) <= 4 for o in out):
                         continue        # the same seam seen one column over
+                    if _page_edge(a, pos):
+                        continue        # blank page beside it: where a strip begins, not two blots butted together
                     out.append(Seam(axis, float(pos), float(med[i]), float(agree[i]), float(z[i])))
     return out
+
+
+# A strip of blot sits on the page with a white margin around it; the step from blot background to the margin is the
+# strip's own border.  On the new-journal dev half, 16 of the audited splice flags were that border (page white on 80-100%
+# of the rows - labels or a frame line cross the rest - 2-3 px from the measured seam because resampling softens the
+# edge), none a splice.
+BLANK_TONE = 245        # page white
+BLANK_SHARE = 0.75      # of a column's pixels
+BLANK_NEAR = 5          # px from the seam
+
+
+def _page_edge(a: np.ndarray, pos: float) -> bool:
+    """Two neighbouring blank page columns within BLANK_NEAR px of the seam."""
+    h, w = a.shape
+    cols = range(max(0, int(pos) - BLANK_NEAR), min(w, int(pos) + BLANK_NEAR + 1))
+    blank = {c for c in cols if float((a[:, c] >= BLANK_TONE).mean()) >= BLANK_SHARE}
+    return any(c + 1 in blank for c in blank)
 
 
 @dataclass
@@ -101,12 +131,41 @@ def flat_patches(img: np.ndarray, text_mask: np.ndarray | None = None) -> list[F
             elsewhere = ((g <= 2) | (g >= 253)).mean()
             if elsewhere > 0.02 or x == 0 or y == 0 or x + bw == w or y + bh == h:
                 continue        # clipping, not painting
+        elif _clip_level(g, comp, val, flat):
+            continue            # the panel's own black or white point, or its blank background
         ring = cv2.dilate(comp.astype(np.uint8), np.ones((9, 9), np.uint8)).astype(bool) & ~comp
         rn = float(np.median(noise[ring])) if ring.any() else 0.0
         if rn < 1.0:
             continue
         out.append(Flat([float(x), float(y), float(bw), float(bh)], float(area), val, rn))
     return out
+
+
+# A levels adjustment clips a blot's bands at its own black point (often not 0: 32 is common) and a fluorescence
+# background at its floor; inside a saturated band, an empty dark field or a white margin the picture is flat for that
+# reason.  A patch is left out when, counting only areas at its level that are SEPARATE from it (a brush stroke is one
+# connected run of its colour, so its own pieces never vouch for it):
+#   - it sits at the panel's darkest or brightest level and those separate areas hold that exact level widely, or
+#   - the separate areas that are noise-free add up to BACKGROUND_X times the patch: a blank background or margin (a
+#     natural level is shared by noisy pixels too, so only noise-free ones count).
+# On the new-journal dev half, 9 audited flat-patch flags were such clipping or background (none painted); every
+# painted stroke of the synthetic benchmark (dark on blots, near-black on fluorescence) is still reported.  Left out
+# with the clipping: a stroke painted in exactly the clipped black of a blot whose bands are saturated elsewhere -
+# flatness cannot tell those apart.
+CLIP_SHARE = 0.01       # of the panel, outside the patch, within one grey level of the patch
+BACKGROUND_X = 3.0
+
+
+def _clip_level(g: np.ndarray, comp: np.ndarray, val: float, flat: np.ndarray) -> bool:
+    level = (np.abs(g.astype(np.int16) - int(round(val))) <= 1).astype(np.uint8)
+    _, lab = cv2.connectedComponents(cv2.dilate(level, np.ones((3, 3), np.uint8)), connectivity=8)
+    own = np.isin(lab, np.unique(lab[comp]))
+    same = level.astype(bool) & ~own & ~comp
+    lo, hi = np.percentile(g, (0.5, 99.5))
+    if not lo + 2 < val < hi - 2 and float(same.mean()) >= CLIP_SHARE and int(same.sum()) >= int(comp.sum()):
+        return True
+    calm = int((same & (flat > 0)).sum())
+    return calm >= BACKGROUND_X * int(comp.sum()) and calm >= CLIP_SHARE * g.size
 
 
 VIEW_MODES = ("original", "levels", "reveal", "noise", "edges", "false")

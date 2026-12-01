@@ -15,12 +15,15 @@ fetches the paper, the original figure files and every supplementary file from P
 * Click the overlapping fields → Swipe mode.
 * Click the cloned region → the arrow between two identical patches. Switch the stage to **Reveal** and **Noise**.
 * Click the spliced blot → the seam line.
+* Figure 5: click F5.c → a patch of liver copied and flipped upside down ("camera noise never repeats, and never as
+  a mirror image"). Click F5.a/F5.e → two blots for different proteins sitting on one loading-control strip.
 
 **1:20–1:50 — Numbers and text.** Click: p-value mismatch ("t(14) = 2.10 cannot give p < 0.001"), impossible mean
-(GRIM), the same SE after every mean, chatbot text next to "no generative AI was used", tortured phrases
+(GRIM), an impossible SD ("3.00 ± 0.85 SD from 5 whole numbers": GRIMMER), a 95% CI that excludes 1 next to
+p = 0.40, the same SE after every mean, chatbot text next to "no generative AI was used", tortured phrases
 ("counterfeit consciousness" = artificial intelligence).
 
-**1:50–2:15 — Supplementary data.** Drop a PDF plus an .xlsx: copied block of values (cells shown), a `RAND()`
+**1:50–2:15 — Supplementary data.** Drop a PDF plus an .xlsx: copied block of values (cells shown), a run copied with 0.5 added to every value, a `RAND()`
 formula, gene names turned into dates, a hidden sheet. "Spreadsheets nobody opens."
 
 **2:15–2:35 — References and record (real DOI).** Paper tab: self-citation rate, retracted references, references

@@ -1,5 +1,5 @@
 import { ReactNode, useEffect, useMemo, useRef, useState } from "react";
-import { FigureInfo, Finding, Severity, SEVERITY_ORDER, url } from "./api";
+import { FigureInfo, Finding, PanelInfo, Severity, SEVERITY_ORDER, url } from "./api";
 import { ZoomGroup } from "./Blink";
 import { useKeydown, useReducedMotion, useStored, useZoomPan } from "./lib/hooks";
 import { Icon, Spinner } from "./ui";
@@ -182,11 +182,13 @@ export function FigureStage({ run, fig, figures, finding, pick, onPanel, onFigur
               const [x, y, w, h] = p.box;
               const pi = pick.indexOf(p.id);
               const name = p.id.split(".").pop()!.toUpperCase();
+              const note = panelNote(p);
               return (
-                <g key={p.id} className={`pan${pi === 0 ? " pick-a" : pi === 1 ? " pick-b" : ""}`} role="button" tabIndex={0}
-                  aria-pressed={pi >= 0} aria-label={`Panel ${fig.label.replace(/^Figure\s*/i, "")}${name}. ${pi >= 0 ? `Picked as ${pi ? "B" : "A"}.` : "Press Enter to pick it for comparison."}`}
+                <g key={p.id} className={`pan${pi === 0 ? " pick-a" : pi === 1 ? " pick-b" : ""}${note ? ` ${note.cls}` : ""}`} role="button" tabIndex={0}
+                  aria-pressed={pi >= 0} aria-label={`Panel ${fig.label.replace(/^Figure\s*/i, "")}${name}. ${note ? `${note.text} ` : ""}${pi >= 0 ? `Picked as ${pi ? "B" : "A"}.` : "Press Enter to pick it for comparison."}`}
                   onClick={() => { if (!zp.wasDrag()) onPanel(p.id); }}
                   onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPanel(p.id); } }}>
+                  {note && <title>{`Panel ${name}: ${note.text}`}</title>}
                   <rect className="halo" x={x} y={y} width={w} height={h} />
                   <rect className="line" x={x} y={y} width={w} height={h} />
                 </g>
@@ -269,6 +271,16 @@ export function FigureStage({ run, fig, figures, finding, pick, onPanel, onFigur
       )}
     </div>
   );
+}
+
+/** How the scan treated a panel, when that is not the usual picture comparison: panels typed chart or text are
+ *  not compared as pictures (a blot typed as a chart is a known gap, so a reviewer should see it); a rescued panel
+ *  looked like a chart but has a camera's noise, so it was compared, with its findings kept at medium. */
+export function panelNote(p: PanelInfo): { cls: string; text: string } | null {
+  if (p.rescued) return { cls: "rescued", text: "First read as a chart, but it has a camera's noise: compared as a picture, and findings on it are kept at medium." };
+  if (p.kind === "chart") return { cls: "skip", text: "Read as a chart or diagram, so it was not compared as a picture." };
+  if (p.kind === "text") return { cls: "skip", text: "Read as text or a label, so it was not compared as a picture." };
+  return null;
 }
 
 /** Worst severity and count of non-note findings per figure, for badges. */

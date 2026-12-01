@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { absTime, api, QueueAdd, QueueItem, QueueState, QueueStatus, relTime, scoreTone, url } from "./api";
+import { absTime, api, QueueAdd, QueueItem, QueueState, QueueStatus, relTime, SCREEN_RANK, screenLevel, scoreTone, url } from "./api";
 import { Route, usePoll } from "./lib/hooks";
 import { Icon, Spinner, useToast } from "./ui";
 
@@ -16,6 +16,7 @@ export default function Queue({ batch, go }: { batch?: string; go: (r: Route, re
   const [adding, setAdding] = useState(false);
   const [last, setLast] = useState<QueueAdd | null>(null);
   const [filter, setFilter] = useState<QueueStatus | "all">("all");
+  const [byScreen, setByScreen] = useState(false);      // order by the screening level: the papers to read first on top
   const toast = useToast();
 
   const load = useCallback(() => api.queue(batch).then((s) => { setState(s); setErr(""); }, (e) => setErr((e as Error).message)), [batch]);
@@ -60,8 +61,10 @@ export default function Queue({ batch, go }: { batch?: string; go: (r: Route, re
 
   const items = useMemo(() => {
     const list = (state?.items ?? []).filter((i) => filter === "all" || i.status === filter);
-    return [...list].sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status) || a.added.localeCompare(b.added));
-  }, [state, filter]);
+    const rank = (i: QueueItem) => (i.screening_level ? SCREEN_RANK[i.screening_level] ?? 3 : 3);
+    return [...list].sort((a, b) => (byScreen ? rank(a) - rank(b) || (b.screening ?? -1) - (a.screening ?? -1) : 0)
+      || ORDER.indexOf(a.status) - ORDER.indexOf(b.status) || a.added.localeCompare(b.added));
+  }, [state, filter, byScreen]);
   const cur = state?.batches.find((b) => b.id === batch);
   const c = state?.counts;
   const totalN = c ? c.queued + c.running + c.done + c.error + c.cancelled : 0;
@@ -140,7 +143,14 @@ export default function Queue({ batch, go }: { batch?: string; go: (r: Route, re
           {!state && !err ? <div className="rows">{[0, 1, 2].map((i) => <div key={i} className="skeleton row-skel" />)}</div> :
             items.length === 0 ? <p className="muted empty-q">{filter === "all" ? "Nothing in the queue. Paste a list above to start." : "No papers with this status."}</p> : (
               <table className="qtable">
-                <thead><tr><th scope="col">Paper</th><th scope="col">Status</th><th scope="col">Score</th><th scope="col">Added</th><th scope="col"><span className="sr">Actions</span></th></tr></thead>
+                <thead><tr><th scope="col">Paper</th><th scope="col">Status</th><th scope="col">Score</th>
+                  <th scope="col" aria-sort={byScreen ? "ascending" : "none"}>
+                    <button className="th-sort" aria-pressed={byScreen} onClick={() => setByScreen((x) => !x)}
+                      title={byScreen ? "Back to queue order" : "Put the papers to review first on top"}>
+                      Screening {byScreen ? <Icon name="chevD" size={12} /> : null}
+                    </button>
+                  </th>
+                  <th scope="col">Added</th><th scope="col"><span className="sr">Actions</span></th></tr></thead>
                 <tbody>
                   {items.map((it) => <Row key={it.id} it={it} go={go} act={act} />)}
                 </tbody>
@@ -170,6 +180,9 @@ function Row({ it, go, act }: { it: QueueItem; go: (r: Route) => void; act: (fn:
         )}
       </td>
       <td>{it.score !== null && it.score !== undefined ? <span className={`score-pill ${scoreTone(it.score)}`}>{it.score}</span> : <span className="muted">–</span>}</td>
+      <td>{it.status === "done" ? <span className={`screen-level ${it.screening_level ?? "unscreened"}`}
+        title={it.screening !== null && it.screening !== undefined ? `Screening score ${it.screening}: a reading order for many papers, not a verdict` : undefined}>
+        {screenLevel(it.screening_level)}</span> : <span className="muted">–</span>}</td>
       <td><span title={absTime(it.added)}>{relTime(it.added)}</span></td>
       <td className="q-acts">
         {it.run && <button className="btn s" onClick={() => go({ page: "run", run: it.run! })}>Open</button>}

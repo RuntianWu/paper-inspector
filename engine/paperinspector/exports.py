@@ -286,6 +286,8 @@ def evidence_zip(run: Path, out_dir: Optional[Path] = None, include_notes: bool 
         rel = p.relative_to(run).as_posix()
         if not p.is_file() or p.is_symlink() or any(part.startswith(".") for part in p.relative_to(run).parts):
             continue
+        if rel.split("/", 1)[0] == "masks":
+            continue                # the comparator's own record of the letters it ignores: nothing for a reader
         files.append((rel, p))
     manifest = {"pack": top, "made": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "engine": __version__,
                 "run": rid, "scanned": report.get("created"), "scan_engine": report.get("version"),
@@ -323,11 +325,16 @@ def evidence_zip(run: Path, out_dir: Optional[Path] = None, include_notes: bool 
 
 # --- a batch --------------------------------------------------------------------------------------------------------
 
-BATCH_COLUMNS = ["input", "doi", "status", "run", "title", "score", "serious", "top_checks", "error"]
+BATCH_COLUMNS = ["input", "doi", "status", "run", "title", "score", "screening", "screening_level", "serious",
+                 "top_checks", "error",
+                 # how much of the paper was examined, so a "none" can be told from a paper nobody could look at;
+                 # added at the end so the earlier columns keep their places
+                 "coverage", "verdict", "figures", "panels", "unreachable"]
 
 
 def batch_csv(items: list[dict], runs_dir: Path) -> bytes:
-    """A triage table for a batch: one row per paper, with its score and the checks that fired most seriously."""
+    """A triage table for a batch: one row per paper, with its score, the checks that fired most seriously, and how
+    much of the paper was examined (coverage, figures, panels, sources that could not be reached)."""
     buf = io.StringIO()
     w = csv.DictWriter(buf, BATCH_COLUMNS, extrasaction="ignore")
     w.writeheader()
@@ -345,6 +352,13 @@ def batch_csv(items: list[dict], runs_dir: Path) -> bytes:
                 top = [f["check"] for f in r.get("findings") or []
                        if f.get("kind") == "integrity" and f.get("severity") in ("critical", "high", "medium")]
                 row["top_checks"] = " ".join(list(dict.fromkeys(top))[:5])
+                sc = r.get("screening") or {}
+                row["screening"], row["screening_level"] = sc.get("score", ""), sc.get("level", "")
+                row["coverage"] = r.get("coverage") or ""
+                row["verdict"] = r.get("verdict") or ""
+                row["figures"] = len(r.get("figures") or [])
+                row["panels"] = r.get("panels", "")
+                row["unreachable"] = "; ".join((r.get("fetch") or {}).get("unreachable") or [])
             except (OSError, ValueError, KeyError, TypeError):
                 pass
         w.writerow({k: _safe(v) for k, v in row.items()})

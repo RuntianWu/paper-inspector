@@ -42,6 +42,7 @@ export const Inspector = forwardRef<InspectorHandle, {
   figures: FigureInfo[];
   catalog: Catalog | null;
   saving: boolean;
+  aligned?: boolean | null;     // whether the comparator lined the finding's two panels up (null: not known yet)
   onRuling: (r: RulingId, note?: string) => void;
   onFigure: (id: string) => void;
   onCompare: () => void;
@@ -49,7 +50,7 @@ export const Inspector = forwardRef<InspectorHandle, {
   onNext: () => void;
   onCopyLink: () => void;
   position: string;
-}>(function Inspector({ run, f, figures, catalog, saving, onRuling, onFigure, onCompare, onPrev, onNext, onCopyLink, position }, ref) {
+}>(function Inspector({ run, f, figures, catalog, saving, aligned, onRuling, onFigure, onCompare, onPrev, onNext, onCopyLink, position }, ref) {
   const pair = pairOf(f);
   const figs = Array.from(new Set(f.locations.map((l) => l.figure).filter(Boolean))) as string[];
   const ruling = f.ruling?.ruling ?? "unreviewed";
@@ -156,7 +157,7 @@ export const Inspector = forwardRef<InspectorHandle, {
       {pair && (
         sec("cmp", "Comparison", <>
           <MiniBlink a={url.frame(run, "a", pair[0], pair[1])} b={url.frame(run, "b", pair[0], pair[1])} onOpen={onCompare} />
-          <p className="muted">A is {panelLabel(pair[0], figures)}, B is {panelLabel(pair[1], figures)}, aligned onto A.</p>
+          <p className="muted">A is {panelLabel(pair[0], figures)}, B is {panelLabel(pair[1], figures)}{aligned === false ? "; the comparator could not line them up again, so they are shown side by side, not aligned." : ", aligned onto A."}</p>
         </>)
       )}
 
@@ -268,7 +269,8 @@ function DataList({ data }: { data: Record<string, unknown> }) {
 /** The inspector when two panels were picked by hand. */
 export function ManualSummary({ a, b, figures, res, err, onClear, onRetry }: {
   a: string; b: string; figures: FigureInfo[];
-  res: { aligned: boolean; inliers?: number; ncc_texture?: number; mirrored?: boolean } | null;
+  res: { aligned: boolean; inliers?: number; ncc_texture?: number; mirrored?: boolean; shared_strip?: boolean; rows?: number;
+    overlap_a?: number; overlap_b?: number } | null;
   err: string; onClear: () => void; onRetry: () => void;
 }) {
   return (
@@ -286,7 +288,12 @@ export function ManualSummary({ a, b, figures, res, err, onClear, onRetry }: {
         ) : !res ? (
           <p className="muted"><Spinner /> Aligning the panels…</p>
         ) : res.aligned ? (
-          <p className="detail">These panels line up: {num(res.inliers)} keypoints agree{res.mirrored ? " after mirroring" : ""}, and the fine texture correlates at {num(res.ncc_texture, 2)} (copies usually score above 0.5, unrelated images near 0).</p>
+          <>
+            <p className="detail">These panels line up: {num(res.inliers)} keypoints agree{res.mirrored ? " after mirroring" : ""}, and the fine texture correlates at {num(res.ncc_texture, 2)} (copies usually score above 0.5, unrelated images near 0).</p>
+            {res.shared_strip && (
+              <p className="detail">Only one strip of bands{res.rows && res.rows > 1 ? ` (${res.rows} rows)` : ""} really matches: {Math.round(Number(res.overlap_a) * 100)}% of A and {Math.round(Number(res.overlap_b) * 100)}% of B. The rest of the two blots does not, so this looks like two different blots sharing one strip, such as a loading control. In the blink view that strip stands still while the rest changes.</p>
+            )}
+          </>
         ) : (
           <p className="detail">No shared content found: the panels do not line up under any shift, rotation, mirror or rescale. The stage shows them side by side, unaligned.</p>
         )}

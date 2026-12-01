@@ -10,7 +10,7 @@ import html
 import json
 from pathlib import Path
 
-from . import catalog
+from . import catalog, screening
 from .models import RULING_LABELS, SEVERITIES
 
 ASK = {
@@ -41,12 +41,19 @@ def _active(report: dict) -> list[dict]:
     return out
 
 
+def _reasoned(f: dict) -> bool:
+    """The engine itself gives a reason the flag may be innocent (printed text, a channel beside its merge, a
+    magnified view...) and no person has confirmed it: a public comment should not repeat it."""
+    rl = (f.get("ruling") or {}).get("ruling") if isinstance(f.get("ruling"), dict) else f.get("ruling")
+    return rl != "confirmed" and screening.innocent(f.get("data") or {})
+
+
 def pubpeer(report: dict, max_items: int = 8) -> str:
     """A draft comment.  It is a draft: a person must look at every item before posting anything."""
     p = report["paper"]
     items = [f for f in _active(report) if f["severity"] in ("critical", "high", "medium")
              and (f.get("kind", "integrity") == "integrity" or f.get("category") in ("data", "stats"))
-             and not f["check"].startswith("record.")][:max_items]
+             and not f["check"].startswith("record.") and not _reasoned(f)][:max_items]
     ai = report.get("ai_review") or {}
     if ai.get("pubpeer"):
         return ai["pubpeer"]

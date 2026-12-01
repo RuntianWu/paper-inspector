@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   api, Catalog, CATEGORY_NAMES, checkLabel, Compare, FigureInfo, Finding, Job, loadCatalog, pairOf, panelLabel, Report,
-  Review, RULING_LABEL, RulingId, scoreTone, scoreWord, SEV_GLYPH, SEV_LABEL, SEVERITY_ORDER, url, VERDICT, whereOf,
+  Review, RULING_LABEL, RulingId, SCREEN_CLASS, screenLevel, scoreTone, scoreWord, SEV_GLYPH, SEV_LABEL, SEVERITY_ORDER,
+  url, VERDICT, whereOf,
 } from "./api";
 import { CompareStage } from "./Blink";
 import { ExportMenu, LettersDialog } from "./Exports";
@@ -51,8 +52,8 @@ export default function RunView({ id, route, go, onSettings, onShortcuts }: {
   const [saving, setSaving] = useState(false);
   const [letters, setLetters] = useState(false);
   const [narrowPane, setNarrowPane] = useState<"findings" | "stage" | "details">("findings");
-  const [cmpRes, setCmpRes] = useState<Compare | null>(null);
-  const [cmpErr, setCmpErr] = useState("");
+  // the engine's answer for one pair of panels, kept with the pair it belongs to so another pair never shows it
+  const [cmp, setCmp] = useState<{ key: string; res?: Compare; err?: string } | null>(null);
   const [cmpTry, setCmpTry] = useState(0);
   const [drawer, setDrawer] = useState(false);
   // filters
@@ -126,13 +127,20 @@ export default function RunView({ id, route, go, onSettings, onShortcuts }: {
   }, [report, route.figure, finding]);
   const figure = report?.figures.find((f) => f.id === figId) ?? null;
 
-  // Manual comparison: ask the engine to align the two panels.
+  // Ask the engine to align the two panels on the stage: picked by hand, or the pair a finding names (its frames come
+  // from the same comparison, so the stage only says "aligned" when they really are).
+  const cmpKey = cmpPair ? `${id}|${cmpPair[0]}|${cmpPair[1]}` : "";
+  const cmpRes = cmp && cmp.key === cmpKey ? cmp.res ?? null : null;
+  const cmpErr = cmp && cmp.key === cmpKey ? cmp.err ?? "" : "";
   useEffect(() => {
-    if (!manual) return;
-    setCmpRes(null);
-    setCmpErr("");
-    api.compare(id, manual[0], manual[1]).then(setCmpRes, (e) => setCmpErr((e as Error).message));
-  }, [id, manual?.[0], manual?.[1], cmpTry]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (!cmpPair) return;
+    let live = true;
+    const key = cmpKey;
+    setCmp({ key });
+    api.compare(id, cmpPair[0], cmpPair[1]).then((r) => { if (live) setCmp({ key, res: r }); },
+      (e) => { if (live) setCmp({ key, err: (e as Error).message }); });
+    return () => { live = false; };
+  }, [cmpKey, cmpTry]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Keep the selected finding visible in the list (deep links, palette, j/k).
   useEffect(() => {
@@ -258,7 +266,7 @@ export default function RunView({ id, route, go, onSettings, onShortcuts }: {
     const md = [
       `**${report.paper.title || report.paper.source}**`,
       report.paper.doi ? `DOI: ${report.paper.doi}` : "",
-      `Integrity score ${report.score_ai ?? report.score} of 100. ${report.verdict}`,
+      `Integrity score ${report.score} of 100${report.score_ai !== undefined && report.score_ai !== null && report.score_ai !== report.score ? ` (${report.score_ai} after the AI review)` : ""}. ${report.verdict}`,
       "",
       ...list.map((f) => `- ${SEV_LABEL[f.severity]}, ${checkLabel(f.check, catalog)}: ${f.title}${f.ruling && f.ruling.ruling !== "unreviewed" ? ` (${RULING_LABEL[f.ruling.ruling]})` : ""}`),
     ].filter((x, i) => x || i > 2).join("\n");
@@ -363,7 +371,8 @@ export default function RunView({ id, route, go, onSettings, onShortcuts }: {
   }
   if (!report) return <div className="page-msg" aria-live="polite"><Spinner size={20} /><p>Opening the scan…</p></div>;
 
-  const score = report.score_ai ?? report.score;
+  // the detector score is the headline: a model's (or a paper's injected) false-positive calls must not move it
+  const score = report.score;
   const review = report.review;
   const pos = finding ? `${Math.max(1, shown.findIndex((f) => f.id === finding.id) + 1)} of ${shown.length}` : "";
   const meta = report.meta ?? {};
@@ -418,6 +427,7 @@ export default function RunView({ id, route, go, onSettings, onShortcuts }: {
             <Meter value={review.reviewed} max={review.total} label={`${review.reviewed} of ${review.total} findings reviewed`} />
           </button>
         )}
+        {report.screening && <ScreeningChip report={report} />}
         <ScoreButton report={report} score={score} />
         <div className="run-actions">
           <button className="btn primary ai-btn" disabled={aiJob?.status === "running"} onClick={investigate} title={aiJob?.status === "running" ? aiJob.stage : undefined}>
@@ -486,8 +496,9 @@ export default function RunView({ id, route, go, onSettings, onShortcuts }: {
             <CompareStage key={`${cmpPair[0]}|${cmpPair[1]}`} active={stageMode === "compare"}
               a={url.frame(id, "a", cmpPair[0], cmpPair[1])} b={url.frame(id, "b", cmpPair[0], cmpPair[1])} diff={url.frame(id, "diff", cmpPair[0], cmpPair[1])}
               labelA={panelLabel(cmpPair[0], report.figures)}
-              labelB={`${panelLabel(cmpPair[1], report.figures)}${manual && cmpRes?.aligned === false ? "" : ", aligned"}`}
-              aligned={manual ? (cmpRes ? cmpRes.aligned : null) : true}
+              labelB={`${panelLabel(cmpPair[1], report.figures)}${cmpRes?.aligned === false ? "" : ", aligned"}`}
+              aligned={cmpRes ? cmpRes.aligned : (manual ? null : true)}
+              forFinding={!manual}
               onBack={leaveCompare}
               measures={<CompareMeasures d={manual ? (cmpRes as unknown as Record<string, unknown>) : finding?.data} />}
               toolbarStart={modeSwitch} />
@@ -511,6 +522,7 @@ export default function RunView({ id, route, go, onSettings, onShortcuts }: {
                   onClear={leaveCompare} onRetry={() => setCmpTry((n) => n + 1)} />
               ) : finding ? (
                 <Inspector ref={inspRef} run={id} f={finding} figures={report.figures} catalog={catalog} saving={saving}
+                  aligned={cmpRes ? cmpRes.aligned : null}
                   onRuling={(r, note) => rule(finding, r, note)} onFigure={openFigure} onCompare={() => { setFigOverride(null); setNarrowPane("stage"); }}
                   onPrev={() => step(-1)} onNext={() => step(1)} onCopyLink={copyLink} position={pos} />
               ) : (
@@ -580,12 +592,45 @@ function ScoreButton({ report, score }: { report: Report; score: number }) {
               ))}
             </tbody>
           </table>
-          {report.score_ai !== undefined && report.score_ai !== null && <p className="muted">Before the AI review: {report.score}</p>}
+          {report.score_ai !== undefined && report.score_ai !== null && <p className="muted">After the AI review: {report.score_ai}</p>}
+          {(() => {
+            const n = report.findings.filter((f) => f.ai?.verdict === "false_positive" && (f.severity === "critical" || f.severity === "high")).length;
+            return n > 0 ? <p className="score-warn">The AI called {n} critical or high finding{n === 1 ? "" : "s"} a false alarm. Look at {n === 1 ? "it" : "them"} yourself before relying on the AI score.</p> : null;
+          })()}
           {report.review && report.review.reviewed > 0 && report.review.score_reviewed !== score && (
             <p className="muted">With your rulings applied: {report.review.score_reviewed}</p>
           )}
           <p>{report.verdict}</p>
           {report.coverage && report.coverage !== "full" && <p className="muted">Coverage: {report.coverage}. Some files could not be checked.</p>}
+        </div>
+      )}
+    </Popover>
+  );
+}
+
+/** The screening level: where this paper sits in a reading order across many papers, with the evidence it rests on. */
+function ScreeningChip({ report }: { report: Report }) {
+  const sc = report.screening!;
+  const name = screenLevel(sc.level);
+  const figName = (id: string) => report.figures.find((f) => f.id === id)?.label ?? id;
+  return (
+    <Popover label={`Screening: ${name}`} buttonClass={`screen-chip ${sc.level}`} align="end" title="Screening level: the reading order for many papers"
+      button={<><small>Screening</small><b>{name}</b></>}>
+      {() => (
+        <div className="score-pop screen-pop">
+          <h3>Screening: {name}</h3>
+          <p>The screening level ranks papers for reading when you check many at once. It rests only on the strongest image evidence, and it is a reading order, not a verdict. The integrity score describes this paper's findings.</p>
+          {sc.evidence.length ? (
+            <ul className="screen-ev">
+              {sc.evidence.map((x, i) => (
+                <li key={i}>
+                  <span className={`sev-text ${x.severity}`}>{SEV_GLYPH[x.severity]} {SEV_LABEL[x.severity]}</span>{" "}
+                  {SCREEN_CLASS[x.class] ?? x.class}{x.figures.length ? `: ${x.figures.map(figName).join(" and ")}` : ""}
+                </li>
+              ))}
+            </ul>
+          ) : <p className="muted">No image finding here counts as strong screening evidence.</p>}
+          <p className="muted">Screening score {sc.score.toFixed(2)}.</p>
         </div>
       )}
     </Popover>

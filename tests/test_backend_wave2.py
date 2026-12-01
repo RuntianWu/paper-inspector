@@ -389,7 +389,8 @@ def test_queue_cancel_waiting_and_running(tmp_path):
 def test_queue_endpoints(client, sv, monkeypatch):
     scanned = []
 
-    def fake_scan_doi(doi, progress=None, online=True, should_cancel=None):
+    def fake_scan_doi(doi, progress=None, online=True, should_cancel=None, offline_error=False):
+        assert offline_error, "the queue asks for an outage to be raised, not reported as an empty paper"
         progress("Fetching", 0.1)
         scanned.append((doi, online))
         return {"id": f"run-{len(scanned)}", "score": 3, "paper": {"title": doi}}

@@ -1,23 +1,26 @@
 {
- "note": "What each PLOS ONE retraction notice says was wrong. image: figure numbers the notice names; kind: what was found. Papers retracted for other reasons should score low on images.",
+ "note": "What each PLOS ONE retraction notice says was wrong. image: figure numbers the notice names; kind: what was found. Papers retracted for other reasons should score low on images. 'visible' says what a scan of the article alone could see, read from the notice by two readers blind to each other and to every scan result (they agreed on all 7 notices in this file; an adjudicator decided the ones both called unclear): within (a repeat or an edit inside this article), cross (reuse from other publications only), none (nothing a copy or edit check can see, such as missing raw data), unclear (too vague to tell).",
  "10.1371/journal.pone.0055487": {
   "image": [
    "2",
    "5",
    "7"
   ],
+  "visible": "within",
   "kind": "duplicated western blot and other panels, within Fig 5 and 7 and between Fig 7 and Fig 2"
  },
  "10.1371/journal.pone.0065456": {
   "image": [
    "5"
   ],
+  "visible": "within",
   "kind": "vertical splice irregularities between blot lanes"
  },
  "10.1371/journal.pone.0089622": {
   "image": [
    "1"
   ],
+  "visible": "within",
   "kind": "similar lanes inside one western blot (P-gp, beta-actin)"
  },
  "10.1371/journal.pone.0104743": {
@@ -25,6 +28,7 @@
    "3",
    "4"
   ],
+  "visible": "within",
   "kind": "splice discontinuities in Fig 3D; beta-actin of Fig 3D duplicates Fig 4B"
  },
  "10.1371/journal.pone.0100232": {
@@ -32,6 +36,7 @@
    "3",
    "7"
   ],
+  "visible": "within",
   "kind": "7 pairs of same or overlapping images between Fig 3A and Fig 7A"
  },
  "10.1371/journal.pone.0112135": {
@@ -61,12 +66,14 @@
    "4",
    "5"
   ],
+  "visible": "within",
   "kind": "blots reused across conditions and papers; partially overlapping panels in Figs 3 and 4"
  },
  "10.1371/journal.pone.0062705": {
   "image": [
    "2"
   ],
+  "visible": "within",
   "kind": "bands duplicated (some horizontally flipped) and splice discontinuities in Fig 2"
  }
 }

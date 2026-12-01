@@ -526,12 +526,15 @@ function Library({ go }: { go: (r: Route) => void }) {
       ) : (
         <ul className="rows">
           {runs.map((r) => {
-            const tone = scoreTone(r.score_ai ?? r.score);
-            const sc = r.score_ai ?? r.score;
+            // the detector score, as on the run page; the AI's view is a second line in the tooltip
+            const sc = r.score;
+            const tone = scoreTone(sc);
+            const ai = r.score_ai !== undefined && r.score_ai !== null && r.score_ai !== sc ? r.score_ai : null;
             return (
               <li key={r.id} className="lib-row">
                 <a className="lib-main" href={`#/run/${r.id}`} onClick={(e) => { e.preventDefault(); go({ page: "run", run: r.id }); }}>
-                  <span className={`score-pill ${tone}`} aria-label={`Score ${sc}, ${scoreWord(sc).toLowerCase()}`}>{sc}</span>
+                  <span className={`score-pill ${tone}`} aria-label={`Score ${sc}, ${scoreWord(sc).toLowerCase()}${ai !== null ? `; ${ai} after the AI review` : ""}`}
+                    title={ai !== null ? `Integrity score ${sc}; ${ai} after the AI review` : undefined}>{sc}</span>
                   <span className="lib-title">
                     <b>{r.title || r.source}</b>
                     <small>{[r.authors?.[0] ? `${r.authors[0]}${(r.authors?.length ?? 0) > 1 ? " et al." : ""}` : "", r.journal, r.doi || r.source].filter(Boolean).join(", ")}</small>

@@ -310,6 +310,11 @@ select.s { height: 28px; font-size: 13px; }
 .qtable td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .qtable td small { display: block; font-size: 12px; color: var(--ink-3); overflow-wrap: anywhere; }
 .q-title { font: 400 15px/1.3 var(--serif); overflow-wrap: anywhere; }
+.th-sort { border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 2px; }
+.th-sort[aria-pressed="true"] { color: var(--ink); font-weight: 700; }
+.screen-level { font-size: 13px; white-space: nowrap; color: var(--ink-2); }
+.screen-level.strong { color: var(--high); font-weight: 700; }
+.screen-level.some { color: var(--medium); font-weight: 500; }
 .q-status { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; white-space: nowrap; }
 .q-status i { width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); }
 .q-status.done i { background: var(--ok); } .q-status.error i { background: var(--critical); } .q-status.cancelled i { background: var(--ink-3); }
@@ -343,6 +348,15 @@ select.s { height: 28px; font-size: 13px; }
 .score-pop p { margin: 6px 0; font-size: 14px; }
 .score-pop table { border-collapse: collapse; margin: 6px 0; }
 .score-pop th { text-align: left; font-weight: 400; padding: 1px 16px 1px 0; }
+.score-pop .score-warn { color: var(--high); font-weight: 500; }
+.screen-chip { display: grid; line-height: 1.2; border: 1px solid var(--line-strong); background: var(--raised); padding: 3px 10px; border-radius: var(--r-s); cursor: pointer; text-align: left; color: var(--ink); white-space: nowrap; }
+.screen-chip small { font-size: 11px; color: var(--ink-2); }
+.screen-chip b { font-size: 13px; }
+.screen-chip.strong { border-color: var(--high); box-shadow: inset 3px 0 0 var(--high); }
+.screen-chip.some { border-color: var(--medium); box-shadow: inset 3px 0 0 var(--medium); }
+.screen-chip:hover { background: color-mix(in srgb, var(--ink) 6%, var(--raised)); }
+.screen-pop { max-width: 380px; }
+.screen-ev { margin: 6px 0; padding-left: 18px; font-size: 14px; display: grid; gap: 4px; }
 .run-actions { display: flex; gap: 8px; align-items: center; }
 .ai-btn { width: 196px; }
 .head-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; overflow: hidden; }
@@ -554,6 +568,10 @@ blockquote { margin: 0; padding: 6px 10px; border-left: 3px solid var(--line-str
 .pan.pick-a .line { stroke: var(--mark-a); stroke-width: 2.5; fill: rgba(18, 160, 196, .1); }
 .pan.pick-b .line { stroke: var(--mark-b); stroke-width: 2.5; }
 .pan.pick-a .halo, .pan.pick-b .halo { stroke: rgba(0, 0, 0, .6); stroke-width: 5; }
+/* panels not compared as pictures (typed chart or text): dashed; rescued ones: dotted, compared but kept at medium */
+.pan.skip .line { stroke-dasharray: 6 4; stroke: rgba(255, 255, 255, .7); }
+.pan.rescued .line { stroke-dasharray: 2 3; }
+.pan.skip.pick-a .line, .pan.skip.pick-b .line, .pan.rescued.pick-a .line, .pan.rescued.pick-b .line { stroke-dasharray: none; }
 .mark rect { fill: none; vector-effect: non-scaling-stroke; pointer-events: none; }
 .mark .halo { stroke: rgba(0, 0, 0, .55); stroke-width: 5; }
 .mark .line { stroke-width: 2; }

@@ -228,6 +228,7 @@ def test_reader_keeps_calc_chain_links_and_program(tmp_path):
     assert len(links) == 1 and "raw plate 2.xlsx" in links[0].detail and "C:/" not in links[0].detail
     assert "data.calc_order" not in _ids(found)
     assert all("Example Author" not in f.detail for f in found)
+    assert "Example Author" not in repr(ts[0].meta)                    # person names are not even read
 
 
 def test_reader_without_internals_is_unchanged(tmp_path):

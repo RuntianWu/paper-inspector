@@ -30,9 +30,17 @@ class Panel:
     kind: str = "other"     # blot | micrograph | photo | chart | text | other
     image: Optional[np.ndarray] = field(default=None, repr=False)   # BGR uint8
     text_mask: Optional[np.ndarray] = field(default=None, repr=False)  # True where PDF text (letters, labels) lies
+    rescued: bool = False   # the chart rules matched, but the panel carries a camera's noise: compared as a picture
 
     def public(self) -> dict:
-        return {"id": self.id, "figure": self.figure_id, "box": self.box.as_list(), "kind": self.kind}
+        out = {"id": self.id, "figure": self.figure_id, "box": self.box.as_list(), "kind": self.kind}
+        if self.rescued:
+            out["rescued"] = True
+        return out
+
+
+CAPTION_MAX = 5000      # characters of a figure legend kept in the report: the end of a long legend often holds the
+#   innocent explanation ("representative images", "the same membrane re-probed")
 
 
 @dataclass
@@ -51,7 +59,7 @@ class Figure:
     def public(self) -> dict:
         h, w = (self.image.shape[:2] if self.image is not None else (0, 0))
         return {"id": self.id, "label": self.label, "page": self.page, "page_box": self.page_box.as_list(),
-                "caption": self.caption[:600], "width": w, "height": h, "dpi": round(self.dpi),
+                "caption": self.caption[:CAPTION_MAX], "width": w, "height": h, "dpi": round(self.dpi),
                 "panels": [p.public() for p in self.panels]}
 
 

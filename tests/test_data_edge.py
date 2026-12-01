@@ -166,6 +166,15 @@ def test_repeated_values_respect_the_real_grid():
     assert "data.repeated_values" in _checks(datacheck.check([t]))
 
 
+def test_long_decimals_on_large_values_do_not_overflow_the_grid():
+    # a column exported with 15 decimals on values in the hundred thousands: the grid in steps of 1e-15 does not fit
+    # an integer, so the printed precision is taken as it is (no overflow warning, no made-up grid)
+    vals = np.array([123456.123456789012, 234567.5, 1.25])
+    with np.errstate(all="raise"):
+        assert datacheck._resolution(vals, 15) == 10.0 ** -15
+    assert datacheck._resolution(np.array([1.0, 1.5, 2.5, 3.0]), 1) == 0.5
+
+
 def test_generator_digits_and_long_ids(tmp_path):
     rng = np.random.default_rng(6)
     p = tmp_path / "weights.csv"

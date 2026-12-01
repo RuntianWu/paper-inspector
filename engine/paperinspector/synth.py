@@ -305,12 +305,23 @@ def demo_paper(seed: int = 7) -> PaperSpec:
     f4 = [phase_contrast(rng) for _ in range(6)]
     f4[4] = rescale(crop(f4[1], 0.1, 0.15, 0.85, 0.9), 1.3, 1.15)
     plants.append(Plant("image.duplicate", ["F4.b", "F4.e"], "rescaled, stretched crop"))
+    # Figure 5 (wave 2 checks; its own generator so figures 1-4 stay as they were): two stacked blots that share
+    # one loading-control strip, and a histology panel with a region pasted back upside down
+    rng5 = np.random.default_rng(seed + 35)
+    s5a, s5b = reused_loading_control(rng5)
+    h5, _ = mirror_clone_patch(histology(rng5), rng5, 0.25, "mirror-v")
+    f5 = [s5a, blot(rng5), h5, blot(rng5), s5b, histology(rng5)]
+    plants.append(Plant("image.duplicate", ["F5.a", "F5.e"], "same loading-control strip under two blots"))
+    plants.append(Plant("image.clone", ["F5.c"], "region copied and flipped upside down"))
     figs = [
         FigureSpec(1, "Immunofluorescence of control (A-C) and treated (D-F) cells; DAPI (blue), marker (green).",
                    f1),
         FigureSpec(2, "H&E staining of liver sections from control (A-C) and treated (D-F) mice.", f2),
         FigureSpec(3, "Western blots of target proteins; beta-actin loading control in B and E.", f3, cols=2),
         FigureSpec(4, "Phase-contrast images of wound closure at 0, 12, 24 h (A-C) and treated (D-F).", f4),
+        FigureSpec(5, "Western blots of collagen I (A) and SMAD3 (E) from two independent experiments, each with its "
+                   "own GAPDH loading control (bottom strip); further blots (B, D); liver histology at week 8 "
+                   "(C, F).", f5, cols=2),
     ]
     body = [
         "Introduction. Hepatic fibrosis remains a major cause of morbidity. Here we report that compound X reverses "
@@ -320,7 +331,8 @@ def demo_paper(seed: int = 7) -> PaperSpec:
         "Results. Treatment reduced the fibrosis score (control 3.42 ± 0.51 vs treated 1.87 ± 0.49, n = 8; "
         "t(14) = 2.10, p < 0.001). ALT fell from 88.1 to 41.3 U/L (t(14) = 6.25, p = 0.21). 12 of 40 mice (35%) "
         "developed ascites. The mean number of lesions per mouse was 2.47 (n = 8). Serum AST: control 102.4 ± 3.24, "
-        "treated 61.7 ± 3.24, recovery 74.2 ± 3.24, sham 99.8 ± 3.24 (SE).",
+        "treated 61.7 ± 3.24, recovery 74.2 ± 3.24, sham 99.8 ± 3.24 (SE). The mean number of nodules per liver was "
+        "3.00 ± 0.85 SD (n = 5). For ascites, the odds ratio was 2.10 (95% CI 1.20-3.60), p = 0.40.",
         "Discussion. As an AI language model, I cannot verify these results, but the findings suggest compound X "
         "is a prognostic biomarker and therapeutic target. Certainly! Here is a revised version of the discussion.",
         "Author statement. No generative AI tools were used in the preparation of this manuscript.",
@@ -330,7 +342,9 @@ def demo_paper(seed: int = 7) -> PaperSpec:
     refs.append(refs[2])
     plants += [Plant("text.ai_boilerplate", []), Plant("text.tortured", []), Plant("stats.recompute", []),
                Plant("stats.grim", []), Plant("stats.percent", []), Plant("stats.repeated_se", []),
-               Plant("refs.uncited", []), Plant("refs.duplicate", [])]
+               Plant("refs.uncited", []), Plant("refs.duplicate", []),
+               Plant("stats.grimmer", [], "3.00 ± 0.85 SD is impossible for 5 whole numbers"),
+               Plant("stats.ci_p", [], "a 95% CI that excludes 1 next to p = 0.40")]
     return PaperSpec("Compound X reverses hepatic fibrosis via the Y signalling axis", "We show that compound X "
                      "reverses fibrosis in a mouse model.", body, figs, refs, plants)
 
@@ -378,6 +392,14 @@ def demo_supplement(path, seed: int = 11) -> None:
     hidden.sheet_state = "hidden"
     for i in range(12):
         hidden.append([i + 1] + [float(np.round(v, 2)) for v in rng.normal(60, 12, 3)])
+    # added last, so the sheets above keep their values: 12 control values pasted into the treated column plus 0.5
+    wound = wb.create_sheet("Fig 4 source data")
+    wound.append(["Well", "Control wound width (um)", "Treated wound width (um)"])
+    wc = np.round(rng.normal(20.0, 4.0, 40), 3)
+    wt = np.round(rng.normal(30.0, 4.0, 40), 3)
+    wt[10:22] = np.round(wc[2:14] + 0.5, 3)
+    for i in range(40):
+        wound.append([i + 1, float(wc[i]), float(wt[i])])
     wb.save(path)
 
 

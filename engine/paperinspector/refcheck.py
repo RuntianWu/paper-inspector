@@ -45,6 +45,23 @@ CONCERN_TYPES = {"expression_of_concern"}
 # how long before the citing paper's date a retraction must be before we say the authors could have known:
 # literature searches happen before submission, and notices take time to reach the databases
 GRACE_DAYS = {"received": 60, "accepted": 180, "published": 365}
+# references Crossref does not hold reliably: books (edition, "2nd edn", publishers), chapters, theses, reports,
+# organisations' documents, software ("version 4.2", "v2.1"), patents, conference papers and web pages
+NOT_IN_CROSSREF = re.compile(
+    r"\b(book|press|edition|edn|eds?\.|chapter|thesis|dissertation|http|www\.|software|database|report|manual|"
+    r"patent|conference|proceedings|version[\s~:]*\d+|v\d+(?:\.\d+)+|ISBN)\b", re.I)
+# publishers and organisations by name, in capitals: "brain organization" in a title is a journal article
+PUBLISHER_OR_BODY = re.compile(r"\b(Organi[sz]ation|Ministry|Agency|Bureau|Institute of|Publishers?|Wiley|Springer|"
+                               r"Elsevier|CRC|Cambridge|Oxford|Cengage|McGraw)\b")
+
+
+def not_in_crossref(text: str) -> bool:
+    """A reference whose miss in Crossref says nothing: see NOT_IN_CROSSREF, plus works older than 1970 (no year
+    printed from 1970 on), which Crossref covers patchily."""
+    if NOT_IN_CROSSREF.search(text) or PUBLISHER_OR_BODY.search(text):
+        return True
+    years = [int(y) for y in re.findall(r"(?<!\d)(1[6-9]\d\d|20\d\d)(?!\d)", text)]
+    return bool(years) and max(years) < 1970
 
 
 def _client():
@@ -573,8 +590,7 @@ def analyse(meta: dict, online: bool = True,
             title = r.get("article-title") or ""
             if not re.search(r"(19|20)\d\d", text) or len(text) < 40:
                 return SKIP              # websites, software, personal communications
-            if re.search(r"\b(book|press|edition|eds?\.|chapter|thesis|dissertation|http|www\.|software|"
-                         r"database|report|manual|patent|conference|proceedings)\b", text, re.I):
+            if not_in_crossref(text):
                 return SKIP              # not expected to be in Crossref reliably
             hit = _crossref_lookup(cl, text)
             if hit is FAILED:

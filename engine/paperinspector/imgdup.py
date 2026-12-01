@@ -121,6 +121,9 @@ def candidates(feats: list[Feat]) -> dict[tuple[int, int, bool], int]:
         return {}                       # FLANN on an empty index crashes the process, not just the call
     owner = np.concatenate([np.full(len(f.desc), i) for i, f in enumerate(feats)])
     base = np.vstack([f.desc for f in feats])
+    # the randomised k-d trees draw on OpenCV's random generator (one per thread), whose state depends on whatever ran
+    # before; without a fixed seed the same paper could get a different set of candidate pairs on each scan
+    cv2.setRNGSeed(0x5EED)
     index = cv2.flann_Index(base, dict(algorithm=1, trees=4))
     k = min(8, len(base))
     votes: dict[tuple[int, int, bool], int] = {}
@@ -198,7 +201,9 @@ def verify(fa: Feat, fb: Feat, flip: bool) -> Optional[Match]:
     n_p = int(inl_p.sum()) if inl_p is not None else 0
     n_f = int(inl_f.sum()) if inl_f is not None else 0
     M, inl = Mp, inl_p
-    if Mf is not None and n_f > max(1.25 * n_p, n_p + 6):
+    # a free affine map may also be a reflection; mirror images have their own pass (flip=True), so a reflecting map
+    # here would only undo that pass's flip and report a plain copy as a mirrored one
+    if Mf is not None and n_f > max(1.25 * n_p, n_p + 6) and np.linalg.det(Mf[:, :2]) > 0:
         geo_f = decompose(Mf)
         if geo_f["aniso"] < 1.35 and abs(Mf[0, 1] * Mf[1, 0]) < 0.5:
             M, inl = Mf, inl_f
@@ -311,9 +316,11 @@ def dhash(img: np.ndarray, size: int = 16) -> np.ndarray:
 
 def exact_charts(panels: list[tuple[int, Panel]]) -> list[tuple[tuple[int, Panel], tuple[int, Panel], int]]:
     """Charts and plots drawn twice (same plot under two labels).  Keypoints are unreliable on line art, so compare
-    a gradient hash and confirm with a pixel correlation."""
+    a gradient hash and confirm with a pixel correlation.  Panels rescued from the chart rules (pictures that may be
+    too smooth for the keypoint comparison) are included, so an identical copy of one is still caught."""
     items = [(pp, dhash(pp[1].image)) for pp in panels
-             if pp[1].kind == "chart" and pp[1].image is not None and min(pp[1].image.shape[:2]) >= 60]
+             if (pp[1].kind == "chart" or getattr(pp[1], "rescued", False)) and pp[1].image is not None
+             and min(pp[1].image.shape[:2]) >= 60]
     out = []
     for x in range(len(items)):
         for y in range(x + 1, len(items)):

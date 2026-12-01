@@ -112,15 +112,16 @@ reviews and explains them, but it is not the detector.
 ## How it was built
 
 - **Engine (Python)**: PyMuPDF for PDFs; OpenCV for panel segmentation, SIFT, RANSAC and noise correlation; SciPy
-  for statistics; openpyxl and python-docx for supplements; FastAPI for the local API; optional Tesseract OCR to
-  mask text printed inside images.
+  for statistics; openpyxl and python-docx for supplements; FastAPI for the local API. Text printed inside images
+  is read with macOS's own text recognition (Vision, through a small Swift helper built with the Mac app), or with
+  Tesseract where installed.
 - **Fetching**: Crossref, OpenAlex, the PubMed Central cloud dataset, Europe PMC, bioRxiv/medRxiv, NCBI
   E-utilities, ClinicalTrials.gov and Cellosaurus. All free and keyless, called politely with retries.
 - **Web app**: React, TypeScript and Vite. It has a dark figure stage with zoom, pan and loupe, a full-stage blink
   comparator (blink, swipe, onion skin, difference with gain), keyboard triage, a command palette and deep links.
 - **Mac app**: native SwiftUI over the same engine, with a three-column layout, menus and shortcuts, a batch
   queue and exports.
-- **Testing**: about 500 automated Python tests and 36 Swift tests. A synthetic benchmark renders realistic fake
+- **Testing**: about 1,200 automated Python tests and 36 Swift tests. A synthetic benchmark renders realistic fake
   papers (fluorescence, histology, phase contrast, photos, western blots) with one planted manipulation each. A
   real-paper benchmark compares retracted and non-retracted PLOS ONE papers against what each retraction notice
   says.
@@ -128,12 +129,16 @@ reviews and explains them, but it is not the detector.
 
 ## Results
 
-- **Synthetic, held-out draw** (`tools/bench.py --n 4 --seed 99`): 92.0% (195/212) of planted image
+- **Synthetic, held-out draw** (`tools/bench.py --n 4 --seed 99`): 92.5% (196/212) of planted image
   manipulations found; 0 false alarms on 40 clean papers.
-- **Real papers** (`tools/real_cases.py` + `tools/real_eval.py`): 12 retracted and 12 non-retracted PLOS ONE
-  papers, scored against what each retraction notice says. Of the 7 retracted for image problems, the figure the
-  notice names was flagged in 4. Median risk score 44 for retracted papers against 0 for non-retracted ones; 7 of 12
-  retracted and 3 of 12 non-retracted papers scored 40 or more.
+- **Real papers** (`tools/real_cases.py` + `tools/real_eval.py`, re-measured with `tools/real_rescan.py`): retracted
+  papers scored against what each retraction notice says, next to non-retracted controls from the same journal and
+  year, with thresholds tuned on a dev half and results quoted on a held-out half. PLOS ONE (244 papers): the figure
+  the notice names is flagged in 38 of 46 held-out image retractions (chance level 15/46), with a strong flag in 23
+  of 46 (chance 6/46); 8 of 46 controls carry a high/critical image flag. Eight other journals (459 papers; thresholds were tuned on
+  the dev half and these numbers come from the held-out half): a strong flag on a named figure in 41 of 108 (chance 26/108), and 51
+  of 108 controls flagged, so there false alarms are still the main weakness. The first 24 PLOS ONE papers: the
+  named figure flagged in 4 of 7 image retractions.
 - Real figures are much harder than synthetic ones. The misses are band-level problems inside one blot (flipped
   bands, lane splices) and retracted papers whose PDF is one scanned image per page.
 - The real-paper run also found a false alarm, which was then fixed. A theoretical peptide-mass table in one control's
@@ -143,7 +148,8 @@ reviews and explains them, but it is not the detector.
 
 ## Challenges
 
-- **False alarms are the whole game.** Each innocent repeat found on real papers needed its own guard: OCR masking,
+- **False alarms are the whole game.** Each innocent repeat found on real papers needed its own guard: reading the
+  text inside images (a match that disappears without it is reported at medium),
   line-art detection, an autocorrelation test for halftones, and fetching the original figure files instead of the
   PDF's re-compressed copies.
 - **Getting the supplementary files.** Supplements live in many places. The fetcher tries the PMC cloud dataset,

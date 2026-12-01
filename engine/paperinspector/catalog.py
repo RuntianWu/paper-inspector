@@ -12,7 +12,9 @@ _C: dict[str, tuple[str, str, str, str, str]] = {
         "Two panels share the same picture content. Keypoints line up under one geometric transform and the fine "
         "texture (camera noise, speckle) still matches after alignment.",
         "A magnified inset, the same loading control shown for one membrane, a supplement that repeats a main "
-        "figure, or channels of one field shown side by side.",
+        "figure, or channels of one field shown side by side. A match with a supplement the paper labels as its raw, "
+        "uncropped or original images is expected (journals ask for the original of each blot), so it is reported "
+        "at medium severity with the reason \"raw-image supplement\".",
         "Read the figure legend for both panels. It matters only if they are presented as different samples, "
         "conditions or time points. Use the blink view to compare them.",
         "Could the authors share the original, uncropped image files for these panels?"),
@@ -416,6 +418,13 @@ _C: dict[str, tuple[str, str, str, str, str]] = {
         "The checks for flipped copies, negatives and reused band rows stopped with an error.",
         "Not a finding about the paper: an unusual figure layout or a program fault.",
         "Re-run the scan; the main image checks still ran.",
+        ""),
+    "data.unchecked": (
+        "Data check not run",
+        "One of the data checks (copied and shifted values, typed-over formulas, summary rows, digit patterns, file "
+        "dates) stopped with an error, so its part of the tables was not checked.",
+        "Not a finding about the paper: an unusual table layout or a program fault.",
+        "Re-run the scan; the other data checks still ran.",
         ""),
     "data.offset_copy": (
         "Copied and shifted data",

@@ -401,6 +401,17 @@ struct CompareResult: Decodable, Hashable {
     var mirrored: Bool?
     var rotation: Double?
     var scale: Double?
+    var overlap_a: Double?
+    var overlap_b: Double?
+    var shared_strip: Bool?     // only one strip of bands lines up: two blots over one loading control
+    var rows: Int?
+
+    /// One sentence for a pair that shares only a strip of bands, or nil.
+    var stripText: String? {
+        guard shared_strip == true, let oa = overlap_a, let ob = overlap_b else { return nil }
+        let n = (rows ?? 1) > 1 ? " (\(rows ?? 1) rows)" : ""
+        return "Only one strip of bands\(n) really matches: \(Int((oa * 100).rounded()))% of A and \(Int((ob * 100).rounded()))% of B. The rest of the two blots does not, so this looks like two different blots sharing one strip, such as a loading control."
+    }
 }
 
 /// What GET /api/settings returns.  Keys themselves never come back, only whether one is set.
@@ -499,6 +510,9 @@ let checkNames: [String: String] = [
     "report.misidentified_cells": "Misidentified cells", "report.figure_count": "Figure count",
     "report.abstract_numbers": "Abstract numbers", "report.accession_missing": "Missing accession",
     "image.unchecked": "Extra image checks not run",
+    "refs.unchecked": "References not checked",
+    "record.unchecked": "Publication record not checked",
+    "data.unchecked": "Data check not run",
     "data.offset_copy": "Copied and shifted data",
     "data.typed_over_formula": "Typed over formula",
     "data.calc_order": "Rows moved (Excel record)",

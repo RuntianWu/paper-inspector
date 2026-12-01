@@ -167,9 +167,10 @@ def check(tables: list[Table], dates: Optional[dict] = None,
     out += _duplicate_columns(cols)
     out += _formulas(tables)
     for c in cols:
-        if not (_theoretical(c) or _calculated(c)):
+        stat = _p_column(c)               # p-values and permutation statistics are computed, not measured
+        if not (_theoretical(c) or _calculated(c) or stat):
             out += _digits(c)             # computed values' last digits follow the arithmetic
-        if not _theoretical(c):
+        if not (_theoretical(c) or stat):
             out += _repeats(c)            # theoretical values repeat whenever their inputs do (isomers)
         out += _impossible(c)
         out += _sort_anomaly(c)
@@ -179,24 +180,41 @@ def check(tables: list[Table], dates: Optional[dict] = None,
     out += _generator(tables)
     out += _hidden(tables)
     # second wave: each guarded, so one unexpected layout cannot cost the findings above
-    out += _guard(_offset_copies, cols)
-    out += _guard(_typed_over_formulas, tables)
-    out += _guard(_calc_order, tables)
-    out += _guard(_external_links, tables)
-    out += _guard(_summary_mismatch, tables)
-    out += _guard(_precision_mix, cols)
-    out += _guard(_trailing_repeats, cols)
-    out += _guard(_benford, cols)
+    out += _guard("offset_copies", _offset_copies, cols)
+    out += _guard("typed_over_formulas", _typed_over_formulas, tables)
+    out += _guard("calc_order", _calc_order, tables)
+    out += _guard("external_links", _external_links, tables)
+    out += _guard("summary_mismatch", _summary_mismatch, tables)
+    out += _guard("precision_mix", _precision_mix, cols)
+    out += _guard("trailing_repeats", _trailing_repeats, cols)
+    out += _guard("benford", _benford, cols)
     if dates:
-        out += _guard(lambda: _file_timeline(_file_metas(tables, files), dates))
+        out += _guard("timeline", _timeline, tables, files, dates)
     return out
 
 
-def _guard(fn: Callable, *args) -> list[Finding]:
+def _timeline(tables: list[Table], files: Optional[Iterable], dates: dict) -> list[Finding]:
+    return _file_timeline(_file_metas(tables, files), dates)
+
+
+GUARDED = {"offset_copies": "values copied and shifted", "typed_over_formulas": "numbers typed over formulas",
+           "calc_order": "calculation order", "external_links": "links to other files",
+           "summary_mismatch": "summary rows that do not match", "precision_mix": "mixed precision",
+           "trailing_repeats": "repeated last digits", "benford": "first digits (Benford's law)",
+           "timeline": "file dates"}
+
+
+def _guard(name: str, fn: Callable, *args) -> list[Finding]:
+    """Run one second-wave check.  A check that stops gives one info finding saying so, so a reader can tell a check
+    that did not run from clean data.  The message goes into the report, so the user's home folder in it is ~."""
     try:
         return fn(*args)
-    except Exception:                    # noqa: BLE001 - a data check must never stop the scan
-        return []
+    except Exception as e:               # noqa: BLE001 - a data check must never stop the scan
+        msg = str(e).replace(str(Path.home()), "~")[:200]
+        return [Finding("data.unchecked", "info", f"The check for {GUARDED.get(name, name)} could not run",
+                        f"It stopped with {type(e).__name__}: {msg}. The other data checks still ran. Nothing here "
+                        "is evidence about the paper; re-run the scan to try again.", 0.9,
+                        data={"check": name, "error": type(e).__name__})]
 
 
 def _duplicate_blocks(cols: list[Col]) -> list[Finding]:
@@ -422,7 +440,10 @@ def _resolution(vals: np.ndarray, dec: int) -> float:
     """The grid the values really sit on.  Values recorded to the nearest 0.5, or means of 5 integer scores (steps of
     0.2), print one decimal but repeat 5 or 2 times as often as a 0.1 grid would allow."""
     base = 10.0 ** -dec
-    ints = np.round(vals / base).astype(np.int64)
+    steps = np.round(vals / base)
+    if not np.all(np.abs(steps) < 2.0 ** 53):   # beyond what a float holds exactly (many decimals on large values):
+        return base                              # no grid to find, and the integer cast would overflow
+    ints = steps.astype(np.int64)
     u = np.unique(ints)
     g = int(np.gcd.reduce(np.diff(u))) if len(u) > 1 else 1
     if g <= 1:                            # a few values off the grid (typos, pasted duplicates do not do this)
@@ -439,6 +460,14 @@ PCT_RELATIVE_H = re.compile(r"of control|relative|viab|recover|growth|inhibit|ch
                             r"fold|vs\.?|versus|baseline|survival|efficiency", re.I)
 P_H = re.compile(r"^\s*(p|p[\s_.-]?val(ue)?s?|q[\s_.-]?val(ue)?|fdr|padj|p[\s_.-]?adj(usted)?|adj(usted)?[\s_.-]?p"
                  r"([\s_.-]?val(ue)?)?)\s*(\(.*\))?\s*$", re.I)
+# enrichment and multiple-testing statistics (GSEA "NOM p-val", "FDR q-val", "FWER p-val", "NES", corrected p)
+STAT_H = re.compile(r"nom p-val|fwer|fdr q-val|^\s*nes\s*$|benjamini|bonferroni|fisher_p", re.I)
+
+
+def _p_column(c: Col) -> bool:
+    """A column of p-values, q-values or enrichment statistics, by heading."""
+    h = c.header or ""
+    return bool(P_H.search(h) or STAT_H.search(h))
 NONNEG_H = re.compile(r"\b(count|counts|number|no\.|n|age|weight|mass|length|area|volume|concentration|conc|size)\b", re.I)
 
 
@@ -700,6 +729,23 @@ def _print_tol(a: np.ndarray, ra: list[str], b: np.ndarray, rb: list[str], rel: 
     return 0.5 * 10.0 ** -dec(rb) + 0.5 * k * 10.0 ** -dec(ra) + 1e-12 * max(1.0, big)
 
 
+# offsets that relate two columns by definition: ion and adduct masses ([M+H]+ or [M-H]- beside the neutral mass,
+# [M+Na]+ or [M+K]+ beside [M+H]+), water and ammonia losses, and the kelvin and rankine offsets
+PHYSICAL_OFFSETS = (1.007276, 1.007825, 22.989218, 22.989770, 38.963158, 38.963707, 18.033823, 18.010565,
+                    17.026549, 21.981942, 37.955882, 273.15, 459.67)
+
+
+def _physical_offset(rel: tuple[str, float], ra: list[str], rb: list[str]) -> bool:
+    """The constant of an offset copy is a physical constant to the precision the values are printed with, and that
+    precision can tell it from a round number (a copy nudged by +1.0 printed to one decimal is still reported)."""
+    kind, v = rel
+    if kind != "add":
+        return False
+    dec = lambda raw: min(max((_decimals(r) for r in raw), default=0), 12)
+    tol = 0.5 * 10.0 ** -dec(ra) + 0.5 * 10.0 ** -dec(rb) + 1e-9
+    return any(abs(abs(v) - k) <= tol < abs(k - round(k)) for k in PHYSICAL_OFFSETS)
+
+
 def _offset_copies(cols: list[Col]) -> list[Finding]:
     """A run of 8+ values that equals another run plus a constant, or times a constant: data copied and nudged.
     Exact copies are the block check's job; whole-column transforms are derived_column's.  Columns whose heading says
@@ -760,6 +806,9 @@ def _offset_copies(cols: list[Col]) -> list[Finding]:
                 continue                         # a repeating design (per-subject offsets), not a copied run
         elif cov_a.mean() >= 0.6 or cov_b.mean() >= 0.6:
             continue                             # one column derived from the other, possibly piece by piece
+        rs = [r for r in rs if not _physical_offset(r[3], a.raw[r[0]:r[0] + r[2]], b.raw[r[1]:r[1] + r[2]])]
+        if not rs:
+            continue                             # an adduct or ion mass, or a temperature scale: by definition
         sa, sb, ln, rel = max(rs, key=lambda r: r[2])
         if max(_formula_share(a, sa, ln), _formula_share(b, sb, ln)) >= 0.5:
             continue                             # computed cells: the formula is the explanation

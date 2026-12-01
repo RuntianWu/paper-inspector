@@ -92,6 +92,13 @@ def _iclac(online: bool) -> dict[str, str]:
 
 
 CELL_WORD = re.compile(r"\b(cell lines?|cells|cell culture)\b", re.I)
+# register names that are also surnames (Yamada, McCoy, Parks, Grey) or only 2-4 letters (OF, MS, CO, HEK): they
+# collide with author names, initials and abbreviations, so they need a cell phrase.  Names with a digit (K1, LO2,
+# RT4) keep the plain rule: "TPC-1, K1, HTH83 and BCPAP cell lines" names a real misidentified line.
+COLLIDING_NAME = re.compile(r"(?:Mc|Mac)?[A-Z][a-z]+|[A-Za-z]{2,4}")
+# such a name straight before "cell(s)" or "cell line(s)", at most one word between ("KB tumour cells"), and no
+# digit straight after it (HEK293, MS 2); "CMP, and HSC cell populations" or a running head does not count
+CELL_AFTER = r"(?!\s*-?\s*\d)\s*(?:\(|,|and|or|[A-Za-z0-9-]+){0,3}?\s*\b(?:cells?|cell lines?)\b"
 
 
 def _find(text: str, pattern: str, flags=re.I):
@@ -323,8 +330,14 @@ HUMAN = r"\b(patients|participants|volunteers|human subjects|biopsies|blood samp
 # not a bare "licence" (every open-access footer has one) or "approved by" (the FDA, all authors)
 ETHICS = r"ethic|IACUC|institutional review board|\bIRB\b|animal care and use|informed consent|" \
          r"approved by (?:the |an? )?[^.]{0,60}?(?:ethic|committee|board|IACUC|IRB|authorit|ministry)|" \
-         r"Declaration of Helsinki|ARRIVE|Home Office|(?:project|animal|personal|establishment) licen[cs]e"
-TRIAL = r"randomi[sz]ed(?:,)? (?:controlled |clinical |double-blind )*trial|\bRCT\b"
+         r"Declaration of Helsinki|ARRIVE|Home Office|(?:project|animal|personal|establishment) licen[cs]e|" \
+         r"approv\w*\s+(?:by|of|from)\s+[^.]{0,120}?(?:ethic|committee|commission|board|council|IACUC|IRB|authorit|" \
+         r"ministry|office|animal|institution)|(?:committee|board|council)\s+(?:has\s+)?(?:reviewed\s+and\s+)?approved|" \
+         r"review board|animal use and care|animal welfare (?:committee|board|body)|" \
+         r"(?:licen[cs]e|permit|approval)\s+(?:no\.?|number)"
+# "Rct" is a charge-transfer resistance: the abbreviation counts only in capitals
+TRIAL = r"randomi[sz]ed(?:,)? (?:controlled |clinical |double-blind )*trial"
+TRIAL_ABBR = r"\bRCT\b"
 REG_ID = r"\b(NCT\d{8}|ISRCTN\d{8}|ChiCTR[-A-Z0-9]{6,}|ACTRN\d{14}|EUCTR[-\d]+|DRKS\d{8}|CTRI/\d{4}/\d+/\d+|" \
          r"jRCT\w+|UMIN\d{9}|IRCT\w+|KCT\d{7}|PACTR\d+|TCTR\d{11}|SLCTR/\d{4}/\d+|RBR-\w{6,8}|NTR\d{3,5}|" \
          r"(?:EudraCT|EU CT|CTIS)\s*(?:number|no\.?|#)?\s*:?\s*\d{4}-\d{6}-\d{2}(?:-\d{2})?)\b"
@@ -399,14 +412,18 @@ def statements(paper: Paper, meta: dict | None = None) -> list[Finding]:
                            "The data are only available on request. Studies find that most such requests go "
                            "unanswered, so the claims cannot be checked independently.", 0.6,
                            [Location(page=_page(paper, _quote(text, m)), quote=_quote(text, m))]))
-    # a passing mention ("patients with this disease...") does not make the paper human or animal research
-    animal = len(re.findall(ANIMAL, text, re.I)) >= 3
-    human = len(re.findall(HUMAN, text, re.I)) >= 3
+    # a passing mention ("patients with this disease...") does not make the paper human or animal research, and
+    # neither do cited titles: subject words and trial wording count outside the reference list only
+    from .refs import split
+    body, entries = split(paper.text)
+    body = " ".join(body.split()) if entries else text
+    animal = len(re.findall(ANIMAL, body, re.I)) >= 3
+    human = len(re.findall(HUMAN, body, re.I)) >= 3
     if (animal or human) and not re.search(ETHICS, text, re.I):
         out.append(Finding("report.no_ethics", "medium", "No ethics approval mentioned",
                            f"The paper works with {'animals' if animal else 'people'} but no ethics approval, "
                            "committee or consent statement was found.", 0.55))
-    if re.search(TRIAL, text, re.I) and not re.search(REG_ID, text):
+    if (re.search(TRIAL, body, re.I) or re.search(TRIAL_ABBR, body)) and not re.search(REG_ID, text):
         out.append(Finding("report.no_registration", "medium", "Clinical trial without a registration number",
                            "The paper describes a randomised trial but gives no registry number (NCT, ISRCTN, "
                            "ChiCTR…). Unregistered trials can change their outcomes after seeing the data.", 0.6))
@@ -430,40 +447,52 @@ def cell_lines(paper: Paper, online: bool = False, client=None) -> list[Finding]
     text = " ".join(paper.text.split())
     if not CELL_WORD.search(text):
         return []
+    from .refs import split
+    body, entries = split(paper.text)
+    body = " ".join(body.split()) if entries else text
     hits = {}
     iclac = _iclac(online)
     for name, real in iclac.items():
         if not real or len(name) < 2:
             continue
         pat = r"(?<![\w-])" + re.escape(name).replace(r"\ ", r"[\s-]?").replace(r"\-", r"[\s-]?") + r"(?![\w-])"
-        short = len(name) <= 4 or name in SHORT_NAMES
-        m = re.search(pat, text, 0 if short else re.I)
-        if not m:
-            continue
-        ctx = text[max(0, m.start() - 80):m.end() + 80]
-        if short and not CELL_WORD.search(ctx):
-            continue
+        if COLLIDING_NAME.fullmatch(name):
+            # a surname (Yamada, McCoy) or a few letters (OF, MS, HEK): only "NAME cells", "NAME cell line" or
+            # "cell line NAME" in the body counts; author lists, initials, McCoy's 5A medium and HEK293 do not
+            src = body
+            m = re.search(pat + CELL_AFTER, body) or re.search(r"\bcell lines?\s+" + pat, body)
+            if not m:
+                continue
+        else:
+            src = text
+            short = len(name) <= 4 or name in SHORT_NAMES
+            m = re.search(pat, text, 0 if short else re.I)
+            if not m:
+                continue
+            if short and not CELL_WORD.search(text[max(0, m.start() - 80):m.end() + 80]):
+                continue
+        ctx = src[max(0, m.start() - 80):m.end() + 80]
         if re.search(re.escape(real.split()[0]), ctx, re.I):
             continue                     # the paper already says what the line really is
-        hits[name] = (real, m)
+        hits[name] = (real, m, src)
     sources = {k: "ICLAC" for k in hits}
     if online:
         known = {_cl_key(n) for n in iclac}
         for name, (real, m) in _cellosaurus_hits(text, known, client).items():
             if name not in hits:
-                hits[name] = (real, m)
+                hits[name] = (real, m, text)
                 sources[name] = "Cellosaurus"
     if not hits:
         return []
     by = sorted(set(sources.values()))
     return [Finding("report.misidentified_cells", "medium", "Uses cell lines known to be misidentified",
                     f"These lines are listed by {' and '.join(by)} as misidentified or contaminated: " +
-                    "; ".join(f"{k} is actually {v}" for k, (v, _) in list(hits.items())[:8]) +
+                    "; ".join(f"{k} is actually {v}" for k, (v, _, _) in list(hits.items())[:8]) +
                     ". Results attributed to the named tissue may come from a different cancer. Check whether the "
                     "authors authenticated the lines (STR profiling).", 0.75,
-                    [Location(page=_page(paper, _quote(text, m)), quote=_quote(text, m, 40))
-                     for _, (_, m) in list(hits.items())[:6]],
-                    data={"lines": {k: v for k, (v, _) in hits.items()}, "sources": sources})]
+                    [Location(page=_page(paper, _quote(src, m)), quote=_quote(src, m, 40))
+                     for _, (_, m, src) in list(hits.items())[:6]],
+                    data={"lines": {k: v for k, (v, _, _) in hits.items()}, "sources": sources})]
 
 
 def _cl_key(name: str) -> str:

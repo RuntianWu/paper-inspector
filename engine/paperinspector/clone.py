@@ -22,6 +22,7 @@ from dataclasses import dataclass
 import cv2
 import numpy as np
 
+from . import lookalike
 from .imgutil import fit_scale, gray, periodicity
 
 MIN_PAIRS = 5
@@ -38,6 +39,9 @@ class Clone:
     blocks: int            # keypoint pairs supporting it
     ncc: float
     mode: str = "shift"    # shift | mirror-h (flipped left-right) | mirror-v (flipped top-bottom) | rot180
+    confirmed: bool = True  # False: a mirror image in line with its twin, its camera noise not confirming a copy
+    lookalike: str = ""     # why a same-orientation repeat may be innocent: printed, periodic, channel
+                            # (lookalike.py), text (pipeline._text_only_clones)
 
 
 _sift = None
@@ -72,9 +76,12 @@ def _key(img: np.ndarray, text_mask: np.ndarray | None) -> str:
 
 def find(img: np.ndarray, text_mask: np.ndarray | None = None) -> list[Clone]:
     """Same-orientation copies.  The mirrored search runs in the same pass (it shares the keypoints) and its result
-    is kept for `find_mirrored`."""
+    is kept for `find_mirrored`.  A repeat that looks like printed matter, a regular layout or a channel beside its
+    merge (lookalike.py) is kept, with the reason in `lookalike`."""
     same, mirrored = _find_both(img, text_mask)
     _remember(_key(img, text_mask), mirrored)
+    for c in same:
+        c.lookalike = lookalike.clone_reason(img, c, text_mask) or ""
     return same
 
 
@@ -141,7 +148,7 @@ def _find_both(img: np.ndarray, text_mask: np.ndarray | None = None) -> tuple[li
         pairs.append((i, j, v))
     fine = _fine(g)
     tmw = tm if text_mask is not None else None
-    mirrored = _mirrored(g, fine, pts, d, pairs, min_sep, tmw, (sx, sy))
+    mirrored = _mirrored(g, fine, pts, d, pairs, min_sep, tmw, (sx, sy), g0)
     if len(pairs) < MIN_PAIRS:
         return [], mirrored
 
@@ -177,11 +184,145 @@ def _find_both(img: np.ndarray, text_mask: np.ndarray | None = None) -> tuple[li
             continue
         if any(abs(dx0 - x0 - c.shift[0] * sx) < 4 and abs(dy0 - y0 - c.shift[1] * sy) < 4 for c in out):
             continue
-        out.append(Clone([x0 / sx, y0 / sy, bw / sx, bh / sy], [dx0 / sx, dy0 / sy, bw / sx, bh / sy],
-                         ((dx0 - x0) / sx, (dy0 - y0) / sy), len(consistent), float(score)))
+        c = Clone([x0 / sx, y0 / sy, bw / sx, bh / sy], [dx0 / sx, dy0 / sy, bw / sx, bh / sy],
+                  ((dx0 - x0) / sx, (dy0 - y0) / sy), len(consistent), float(score))
+        if _typeset_repeat(g0, c):
+            continue
+        out.append(c)
         if len(out) >= 4:
             break
     return out, mirrored
+
+
+# Printed matter repeats by design: the same letters in two labels, a table row, plot symbols, a drawn grid.  The
+# noise test cannot tell two prints of a glyph from a copy (both carry the same anti-aliasing and compression
+# ringing), so a same-orientation repeat is left out when it looks printed in both places:
+#   - hard edges: over STEEP_MAX of its pixels step by ~50 grey levels or more, measured after a 3x3 median filter so
+#     that heavy pixel noise does not count as edges;
+#   - on a page: its most common tone is light, or dark but free of camera noise (a label strip; a fluorescence or
+#     nuclear-stain background is dark and noisy);
+#   - and lined up along a row or a column (typesetting does that; a clone tool almost never does), or mostly that
+#     one page tone.
+# Measured on a table of 3,083 synthetic copies (micrographs, photos, nuclear stains, noisy EM-like images, blots with
+# their contrast pushed up; several sizes and JPEG qualities) and 328 audited real-paper clone regions (dev half): no
+# copy, synthetic or real, is left out, and 20 of the 116 false clone findings are.  Text enlarged a lot before
+# printing has soft edges and is not caught; neither is text on a noisy dark background.
+AXIS_TOL = 1.5          # px, panel pixels
+STEEP_MAX = 0.3         # share of pixels with an intensity step over ~50 grey levels per pixel
+PAGE_MAX = 0.4          # share of pixels within 6 grey levels of the region's most common tone
+PAGE_LIGHT = 128        # a page tone at least this light
+PAGE_CLEAN = 0.8        # or this little camera noise on a dark page
+
+
+def _region(g: np.ndarray, box) -> np.ndarray:
+    x, y, w, h = (int(round(v)) for v in box)
+    return g[max(0, y):y + h, max(0, x):x + w].astype(np.float32)
+
+
+def _steep(r: np.ndarray) -> float:
+    if r.size < 25:
+        return 0.0
+    m = cv2.medianBlur(np.clip(r, 0, 255).astype(np.uint8), 3).astype(np.float32)
+    mag = np.hypot(cv2.Sobel(m, cv2.CV_32F, 1, 0, ksize=3), cv2.Sobel(m, cv2.CV_32F, 0, 1, ksize=3))
+    return float((mag > 200).mean())
+
+
+def _page(r: np.ndarray) -> tuple[int, float, float]:
+    """The region's most common grey tone, the share of pixels at it, and the camera noise on those pixels away
+    from every edge (-1 when too few are left to measure)."""
+    if r.size < 25:
+        return 0, 0.0, -1.0
+    hist = np.bincount(np.clip(r, 0, 255).astype(int).ravel(), minlength=256).astype(float)
+    tone = int(np.argmax(np.convolve(hist, np.ones(13), "same")))
+    on = np.abs(r - tone) <= 6
+    mag = np.hypot(cv2.Sobel(r, cv2.CV_32F, 1, 0, ksize=3), cv2.Sobel(r, cv2.CV_32F, 0, 1, ksize=3))
+    away = on & (cv2.dilate((mag > 60).astype(np.uint8), np.ones((5, 5), np.uint8)) == 0)
+    noise = float(np.std((r - cv2.GaussianBlur(r, (0, 0), 1.0))[away])) if away.sum() >= 50 else -1.0
+    return tone, float(on.mean()), noise
+
+
+def _typeset_repeat(g: np.ndarray, c: Clone) -> bool:
+    a, b = _region(g, c.src), _region(g, c.dst)
+    if min(_steep(a), _steep(b)) <= STEEP_MAX:
+        return False
+    (ta, sa, na), (tb, sb, nb) = _page(a), _page(b)
+    if min(ta, tb) < PAGE_LIGHT and not 0 <= max(na, nb) <= PAGE_CLEAN:
+        return False
+    return min(abs(c.shift[0]), abs(c.shift[1])) <= AXIS_TOL or min(sa, sb) > PAGE_MAX
+
+
+# A pure reflection - a left-right mirror on the same rows, or a top-bottom mirror on the same columns - is also what
+# symmetric content looks like: a plot drawn symmetric, a row of similar lanes, the two halves of one band.  Their
+# shapes mirror edge for edge, so the noise layer (which also carries edges) agrees.  The camera noise in the calm
+# parts, away from every edge, settles it when there is enough of it: a patch copied and flipped carries its noise
+# along, a symmetric object has its own noise on each side.  Measured with the two crops registered on the mirror axis:
+# synthetic flipped copies (821, micrographs, photos, blots, nuclear stains, at several sizes and JPEG qualities) never
+# fall below 0.4 (1st percentile 0.56); 9 of the 47 audited real-paper mirrored flags (dev half, all false alarms) do.
+# Where the calm noise cannot confirm a copy (too little calm area, or agreement below CALM_SAME) the region is kept
+# but marked unconfirmed, and the finding says so at a lower severity.
+PURE_TOL = 3.0          # px, panel pixels
+CALM_MIN = 1000         # calm pixels needed to judge the noise
+CALM_SAME = 0.7         # the noise mirrors too: a confirmed copy
+CALM_DIFF = 0.4         # the noise is independent: a symmetric object or layout, not reported
+
+
+def _pure(c: Clone) -> bool:
+    """The twin sits on the same rows or the same columns: a reflection across a line (two halves of one object, or
+    a row of similar objects), or a shape symmetric about its own axis repeated along that axis."""
+    if c.mode in ("mirror-h", "mirror-v"):
+        return abs(c.dst[1] - c.src[1]) <= PURE_TOL or abs(c.dst[0] - c.src[0]) <= PURE_TOL
+    return False                        # a 180-degree turn has no free offset along its axis
+
+
+def _calm_noise(g: np.ndarray, c: Clone) -> tuple[int, float]:
+    """Calm pixels compared, and how well their fine noise agrees under the clone's mirror map.  The destination crop
+    is placed from the mirror axis (not rounded on its own, which can leave the two crops a pixel apart) and searched
+    one pixel around it."""
+    H, W = g.shape
+    xs, ys, w, h = (int(round(v)) for v in c.src)
+    ax = c.src[0] + c.dst[0] + c.src[2] - 1            # x + x' along a left-right mirror
+    ay = c.src[1] + c.dst[1] + c.src[3] - 1
+    xd = int(round(ax)) - xs - w + 1 if c.mode in ("mirror-h", "rot180") else xs + int(round(c.dst[0] - c.src[0]))
+    yd = int(round(ay)) - ys - h + 1 if c.mode in ("mirror-v", "rot180") else ys + int(round(c.dst[1] - c.src[1]))
+    if xs < 0 or ys < 0 or xs + w > W or ys + h > H or min(w, h) < 8:
+        return 0, 0.0
+    a = g[ys:ys + h, xs:xs + w].astype(np.float32)
+
+    def calm(x):
+        mag = np.hypot(cv2.Sobel(x, cv2.CV_32F, 1, 0, ksize=3), cv2.Sobel(x, cv2.CV_32F, 0, 1, ksize=3))
+        return cv2.dilate((mag > 60).astype(np.uint8), np.ones((5, 5), np.uint8)) == 0
+    ca, fa_all = calm(a), _fine(a)
+    best = (0, 0.0)
+    for dx in (-1, 0, 1):
+        for dy in (-1, 0, 1):
+            x, y = xd + dx, yd + dy
+            if x < 0 or y < 0 or x + w > W or y + h > H:
+                continue
+            b = g[y:y + h, x:x + w].astype(np.float32)
+            b = {"mirror-h": b[:, ::-1], "mirror-v": b[::-1, :]}.get(c.mode, b[::-1, ::-1])
+            m = ca & calm(b)
+            n = int(m.sum())
+            if n < 150:
+                best = max(best, (n, 0.0))
+                continue
+            fa, fb = fa_all[m], _fine(b)[m]
+            fa, fb = fa - fa.mean(), fb - fb.mean()
+            r = float((fa * fb).sum() / (np.sqrt((fa * fa).sum() * (fb * fb).sum()) + 1e-6))
+            if (r, n) > (best[1], best[0]):
+                best = (n, r)
+    return best
+
+
+def _judge_mirror(g: np.ndarray, c: Clone) -> Clone | None:
+    """None for a symmetric layout; otherwise the clone, marked unconfirmed when it is a pure reflection whose calm
+    noise cannot confirm the copy."""
+    if not _pure(c):
+        return c
+    n, r = _calm_noise(g, c)
+    if n >= CALM_MIN and r < CALM_DIFF:
+        return None
+    c.confirmed = n >= CALM_MIN and r >= CALM_SAME
+    return c
 
 
 def _line_art(fine: np.ndarray, comp: np.ndarray, g: np.ndarray | None = None) -> bool:
@@ -259,7 +400,7 @@ MIRROR_MODES = ("mirror-h", "mirror-v", "rot180")
 
 
 def _mirrored(g: np.ndarray, fine: np.ndarray, pts: np.ndarray, d: np.ndarray, plain_pairs: list, min_sep: float,
-              tm: np.ndarray | None, scale: tuple[float, float]) -> list[Clone]:
+              tm: np.ndarray | None, scale: tuple[float, float], g0: np.ndarray) -> list[Clone]:
     """Regions repeated as a mirror image (left-right or top-bottom) or turned 180 degrees, in panel pixels."""
     h, w = g.shape
     sx, sy = scale
@@ -304,7 +445,9 @@ def _mirrored(g: np.ndarray, fine: np.ndarray, pts: np.ndarray, d: np.ndarray, p
                 continue                # unless the evidence is overwhelming
             src = [x0 / sx, y0 / sy, bw / sx, bh / sy]
             dst = [dx0 / sx, dy0 / sy, bw / sx, bh / sy]
-            cands.append(Clone(src, dst, (dst[0] - src[0], dst[1] - src[1]), n, float(score), mode))
+            judged = _judge_mirror(g0, Clone(src, dst, (dst[0] - src[0], dst[1] - src[1]), n, float(score), mode))
+            if judged is not None:          # judged before the de-duplication, so a layout cannot hide a real copy
+                cands.append(judged)
     out: list[Clone] = []
     # strongest first.  The region and its twin are one finding; and where two maps nearly coincide (inside a real
     # copy) a small patch agrees under both - that is the same copy seen again, not a second one

@@ -40,6 +40,7 @@ export interface PanelInfo {
   figure: string;
   box: number[];
   kind: string;
+  rescued?: boolean;        // the chart rules matched, but it has a camera's look: compared as a picture, kept at medium
 }
 
 export interface FigureInfo {
@@ -74,6 +75,7 @@ export interface Report {
   verdict: string;
   counts: Record<Severity, number>;
   panels: number;
+  screening?: Screening;
   timings: Record<string, number>;
   case?: { index: number; source: string; title: string; doi: string }[];
   kinds?: { integrity: number; quality: number };
@@ -217,6 +219,36 @@ export interface QueueItem {
   finished: string | null;
   title: string | null;
   score: number | null;
+  screening?: number | null;
+  screening_level?: ScreeningLevel | null;
+}
+
+/** The paper-level screening result (engine screening.py): a reading order for many papers, not a verdict. */
+export type ScreeningLevel = "strong" | "some" | "none";
+export interface Screening {
+  score: number;
+  level: ScreeningLevel;
+  evidence: { class: string; severity: Severity; figures: string[] }[];
+}
+
+export const SCREEN_LEVEL: Record<ScreeningLevel, string> = {
+  strong: "Review first",
+  some: "Review if time allows",
+  none: "No priority flags",
+};
+export const SCREEN_RANK: Record<ScreeningLevel, number> = { strong: 0, some: 1, none: 2 };
+/** What each class of screening evidence is, in plain words. */
+export const SCREEN_CLASS: Record<string, string> = {
+  across: "One picture shown in two different figures",
+  transformed: "A copy that was rotated, flipped, rescaled, stretched or inverted",
+  within: "Two panels of one figure showing the same picture",
+  clone: "A region repeated inside one picture",
+  "band-row": "One row of blot bands shown twice",
+  identical: "Two panels identical pixel for pixel",
+  other: "Another strong image finding",
+};
+export function screenLevel(level?: string | null): string {
+  return level && level in SCREEN_LEVEL ? SCREEN_LEVEL[level as ScreeningLevel] : "Not screened";
 }
 
 export interface Batch {
@@ -302,6 +334,10 @@ export interface Compare {
   scale?: number;
   overlap_a?: number;
   overlap_b?: number;
+  shared_strip?: boolean;           // only one strip of bands lines up (two blots over one loading control)
+  rows?: number;
+  strip_a?: number[];
+  strip_b?: number[];
 }
 
 export interface Preset {
@@ -578,7 +614,10 @@ export const CHECK_NAMES: Record<string, string> = {
   "refs.missing": "Missing reference",
   "refs.duplicate": "Duplicate reference",
   "refs.retracted": "Retracted citation",
+  "refs.unchecked": "References not checked",
+  "record.unchecked": "Publication record not checked",
   "image.unchecked": "Extra image checks not run",
+  "data.unchecked": "Data check not run",
   "data.offset_copy": "Copied and shifted data",
   "data.typed_over_formula": "Typed over formula",
   "data.calc_order": "Rows moved (Excel record)",

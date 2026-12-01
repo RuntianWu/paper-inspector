@@ -11,6 +11,7 @@ struct BlinkView: View {
     let labelA: String
     let labelB: String
     var tall = false
+    var startMode: Mode = .blink    // side by side for two panels the engine could not line up
 
     enum Mode: String, CaseIterable { case blink = "Blink", swipe = "Swipe", diff = "Difference", side = "Side by Side" }
 
@@ -36,6 +37,7 @@ struct BlinkView: View {
             }
             .pickerStyle(.segmented)
             .labelsHidden()
+            .onAppear { mode = startMode }
 
             stage
                 .frame(maxWidth: .infinity, minHeight: 200, maxHeight: tall ? .infinity : 360)
@@ -189,12 +191,43 @@ struct BlinkWindow: View {
     let spec: BlinkSpec
 
     var body: some View {
-        let client = EngineController.shared.client
-        BlinkView(a: client.frameURL(spec.run, "a", spec.a, spec.b), b: client.frameURL(spec.run, "b", spec.a, spec.b),
-                  diff: client.frameURL(spec.run, "diff", spec.a, spec.b), labelA: spec.a, labelB: "\(spec.b), aligned",
-                  tall: true)
+        PairBlink(runID: spec.run, a: spec.a, b: spec.b, tall: true)
             .padding(16)
             .navigationTitle("\(spec.a) and \(spec.b)")
             .navigationSubtitle(spec.title)
+    }
+}
+
+
+/// The comparator for two panels of a run.  The engine is asked to align them first, so the view says "aligned" and
+/// offers the difference only when the two frames really are aligned.
+struct PairBlink: View {
+    let runID: String
+    let a: String
+    let b: String
+    var tall = false
+
+    @State private var result: CompareResult?
+    @State private var checked = false
+
+    var body: some View {
+        let client = EngineController.shared.client
+        let ok = result?.aligned ?? !checked
+        VStack(alignment: .leading, spacing: 6) {
+            BlinkView(a: client.frameURL(runID, "a", a, b), b: client.frameURL(runID, "b", a, b),
+                      diff: ok ? client.frameURL(runID, "diff", a, b) : nil,
+                      labelA: a, labelB: ok ? "\(b), aligned" : b, tall: tall, startMode: ok ? .blink : .side)
+                .id("\(a)|\(b)|\(ok)")
+            if checked && result?.aligned == false {
+                Text("The comparator could not line these two panels up again, so they are shown side by side. It lines up shifted, turned, mirrored and rescaled copies; a copy shown as a negative, one shared row of bands, or a run scanned before printed letters were kept needs the finding’s own evidence pictures.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+        }
+        .task(id: "\(runID)|\(a)|\(b)") {
+            result = nil
+            checked = false
+            result = try? await client.compare(runID, a, b)
+            checked = true
+        }
     }
 }

@@ -266,3 +266,14 @@ def test_delete_run_drops_cached_comparisons(client, sv):
     assert client.delete(f"/api/runs/{rid}", headers=G).status_code == 200
     assert list(sv._COMPARE) == [("other", "a", "b")]
     assert client.get(f"/api/runs/{rid}/compare?a=a&b=b").status_code == 404
+
+
+def test_a_skipped_check_does_not_show_the_home_folder():
+    """A failed check's message goes into the report and the evidence pack: a file path in it shows the home folder
+    as ~, so a shared pack does not carry the user's account name."""
+    from pathlib import Path
+
+    from paperinspector import pipeline
+    f = pipeline._skipped("image.clone", "Clone check skipped",
+                          FileNotFoundError(f"[Errno 2] No such file or directory: '{Path.home()}/runs/x/F1.png'"))
+    assert str(Path.home()) not in f.detail and "'~/runs/x/F1.png'" in f.detail

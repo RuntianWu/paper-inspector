@@ -1,0 +1,6385 @@
+{
+ "note": "Labels for real_cases_more2_dois.json: retracted open-access articles of eight journals (Scientific Reports, Oncotarget, Oncology Letters, Molecular Medicine Reports, Experimental and Therapeutic Medicine, Frontiers in Oncology, Cell Death & Disease, Journal of Cellular and Molecular Medicine) drawn from Europe PMC with tools/collect_cases.py, labelled from their retraction notices by two independent readers (an adjudicator settled disagreements), and one control per image case from the same journal and year. 'image' lists the figures a notice names for an image problem; 'split' says whether a paper may be used for tuning (dev) or only for reporting (held-out). Notices that say images were reused from other papers count as image problems even though a one-paper scan cannot see that reuse. 'visible' says what a scan of the article alone could see, read from the notice by two readers blind to each other and to every scan result (they agreed on all 210 notices in this file; an adjudicator decided the ones both called unclear): within (a repeat or an edit inside this article), cross (reuse from other publications only), none (nothing a copy or edit check can see, such as missing raw data), unclear (too vague to tell).",
+ "10.1038/cddis.2012.32": {
+  "image": [
+   "1"
+  ],
+  "kind": "A far-western blot image in Figure 1a was a mismatched image previously published in another journal.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1038/cddis.2012.104",
+  "year": 2012,
+  "journal": "Cell Death Dis",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/cddis.2015.76": {
+  "image": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "7"
+  ],
+  "kind": "Many blot and image panels were highly similar within the article and to other papers by the same group, one flipped.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1038/s41419-026-09338-0",
+  "year": 2015,
+  "journal": "Cell Death Dis",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/cddis.2016.11": {
+  "image": [
+   "2"
+  ],
+  "kind": "Authors found overlapping microscopy images from different treatment wells in Figure 2B.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1038/s41419-019-1606-1",
+  "year": 2016,
+  "journal": "Cell Death Dis",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/cddis.2016.403": {
+  "image": [
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "kind": "Vinculin loading-control bands were reused across figures, within blots, one stretched, and also appeared in other publications for different experiments.",
+  "types": [
+   "duplicate-panels",
+   "within-image",
+   "altered"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1038/s41419-022-04992-6",
+  "year": 2017,
+  "journal": "Cell Death Dis",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/cddis.2017.119": {
+  "image": [
+   "2",
+   "6"
+  ],
+  "kind": "Panels for different conditions in Figures 2j and 6a partially overlapped.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1038/s41419-026-08631-2",
+  "year": 2017,
+  "journal": "Cell Death Dis",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/cddis.2017.181": {
+  "image": [
+   "5"
+  ],
+  "kind": "Ki-67 staining images in Figure 5b overlapped images from an earlier article, and raw images could not be provided.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "cross",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1038/s41419-024-07111-9",
+  "year": 2017,
+  "journal": "Cell Death Dis",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/cddis.2017.356": {
+  "image": [
+   "2",
+   "3",
+   "6"
+  ],
+  "kind": "Migration and invasion images overlapped across several figures, and the cell lines used were contaminated or unsuitable.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "other"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1038/s41419-023-05765-5",
+  "year": 2017,
+  "journal": "Cell Death Dis",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/cddis.2017.407": {
+  "image": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "kind": "Panels in Figure 1 and beta-actin loading controls across several figures were duplicated, with further labelling and scale errors.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1038/s41419-019-1482-8",
+  "year": 2017,
+  "journal": "Cell Death Dis",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/cddis.2017.54": {
+  "image": [
+   "7",
+   "8"
+  ],
+  "kind": "Panels in Figures 7a, 7b and 8b contained repeating features, and the article overlapped heavily with an earlier publication.",
+  "types": [
+   "within-image"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1038/s41419-022-05252-3",
+  "year": 2017,
+  "journal": "Cell Death Dis",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41419-017-0103-7": {
+  "image": [
+   "5"
+  ],
+  "kind": "A migration assay panel in Figure 5F overlapped with an invasion assay panel in Figure 5G.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1038/s41419-021-03974-4",
+  "year": 2018,
+  "journal": "Cell Death Dis",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41419-018-0454-8": {
+  "image": [
+   "3",
+   "5"
+  ],
+  "kind": "Microscopy panels overlapped across Figures 3 and 5, and a western blot in Figure 5G showed a possible splice.",
+  "types": [
+   "duplicate-panels",
+   "splice"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1038/s41419-024-06761-z",
+  "year": 2018,
+  "journal": "Cell Death Dis",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41419-018-0683-x": {
+  "image": [
+   "2",
+   "5",
+   "6"
+  ],
+  "kind": "Migration, invasion and time-point images looked highly similar across panels, and Figure 6c panels matched images in another article.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1038/s41419-026-08531-5",
+  "year": 2018,
+  "journal": "Cell Death Dis",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41419-018-0706-7": {
+  "image": [
+   "3"
+  ],
+  "kind": "A group of flow-cytometry data points appeared replicated between two panels of Figure 3f.",
+  "types": [
+   "flow-cytometry",
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1038/s41419-020-2320-8",
+  "year": 2018,
+  "journal": "Cell Death Dis",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41419-018-1002-2": {
+  "image": [
+   "1",
+   "2",
+   "4"
+  ],
+  "kind": "Institutional investigation found falsified panels reused under different cell line labels in grants and another paper, plus extensive text overlap.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1038/s41419-022-05311-9",
+  "year": 2018,
+  "journal": "Cell Death Dis",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41419-018-1090-z": {
+  "image": [
+   "1",
+   "3",
+   "4",
+   "6",
+   "7"
+  ],
+  "kind": "Image panels appeared to overlap between different figures representing different conditions.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1038/s41419-022-05485-2",
+  "year": 2018,
+  "journal": "Cell Death Dis",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41419-018-1116-6": {
+  "image": [
+   "4",
+   "5",
+   "6"
+  ],
+  "kind": "Resized panels in Figure 4H overlapped, more figures were questioned, and the ethics approval documentation was inconsistent.",
+  "types": [
+   "duplicate-panels",
+   "unspecified"
+  ],
+  "other": [
+   "ethics-approval"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1038/s41419-024-06445-8",
+  "year": 2018,
+  "journal": "Cell Death Dis",
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.1038/s41419-019-1475-7": {
+  "image": [
+   "8",
+   "9",
+   "S1",
+   "S9"
+  ],
+  "kind": "Authors reported multiple errors in how the images in Figures 8, 9, S1 and S9 were assembled.",
+  "types": [
+   "unspecified"
+  ],
+  "other": [],
+  "visible": "unclear",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1038/s41419-023-06174-4",
+  "year": 2019,
+  "journal": "Cell Death Dis",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41419-019-1736-5": {
+  "image": [
+   "2",
+   "5",
+   "S1"
+  ],
+  "kind": "Blots in Figure 5 overlapped, Figure S1C had irregularities, and Figure 2E reused images from an earlier paper.",
+  "types": [
+   "duplicate-panels",
+   "unspecified"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1038/s41419-026-08455-0",
+  "year": 2019,
+  "journal": "Cell Death Dis",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41419-019-2204-y": {
+  "image": [
+   "3",
+   "4",
+   "5"
+  ],
+  "kind": "Figure panels overlapped within the paper and with two earlier articles; no evidence of ethics approval or participant consent was provided.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "ethics-approval"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1038/s41419-025-08326-0",
+  "year": 2020,
+  "journal": "Cell Death Dis",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41419-021-04303-5": {
+  "image": [
+   "4",
+   "6"
+  ],
+  "kind": "Images overlapped between conditions in Figures 4 and 6, and the cell lines used were contaminated or misclassified.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "other"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1038/s41419-025-07669-y",
+  "year": 2021,
+  "journal": "Cell Death Dis",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41419-022-04678-z": {
+  "image": [
+   "1",
+   "2",
+   "4",
+   "5"
+  ],
+  "kind": "Several image panels shared features or overlapped across Figures 1, 2, 4 and 5, and some showed irregularities within the image.",
+  "types": [
+   "duplicate-panels",
+   "altered"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1038/s41419-022-05464-7",
+  "year": 2022,
+  "journal": "Cell Death Dis",
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.1038/s41598-017-06868-8": {
+  "image": [
+   "2",
+   "3",
+   "4"
+  ],
+  "kind": "Histology images and loading-control bands were reused within the article and from an earlier publication to represent different conditions.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1038/s41598-025-85803-8",
+  "year": 2017,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-017-18509-1": {
+  "image": [
+   "1",
+   "4"
+  ],
+  "kind": "Identical flow cytometry plots carried different percentages, and control images were duplicated across experiments, one set at altered brightness.",
+  "types": [
+   "flow-cytometry",
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1038/s41598-022-08386-8",
+  "year": 2018,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-018-21331-y": {
+  "image": [
+   "7"
+  ],
+  "kind": "Apparent inappropriate manipulation of data in seven of nine panels of Figure 7.",
+  "types": [
+   "unspecified"
+  ],
+  "other": [],
+  "visible": "unclear",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1038/s41598-022-15966-1",
+  "year": 2018,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.1038/s41598-018-23105-y": {
+  "image": [
+   "12"
+  ],
+  "kind": "Images in Figure 12 had been published before in other articles, described as different cell lines.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1038/s41598-023-40237-y",
+  "year": 2018,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-019-44350-9": {
+  "image": [
+   "4",
+   "S5",
+   "S6"
+  ],
+  "kind": "Similar lanes in a Coomassie gel, inconsistent blot backgrounds in supplementary gels, and duplicated rotated or stretched DAPI images.",
+  "types": [
+   "within-image",
+   "altered",
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1038/s41598-022-13459-9",
+  "year": 2019,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-019-44979-6": {
+  "image": [
+   "10"
+  ],
+  "kind": "Four images in Fig. 10b appear identical to images from other papers presented as different treatments.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1038/s41598-023-43642-5",
+  "year": 2019,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-019-45800-0": {
+  "image": [
+   "1",
+   "2",
+   "3",
+   "5"
+  ],
+  "kind": "Same western blot shown in two figures, overlapping rotated DAPI panels with duplicated cells, and inconsistent tubulin band backgrounds.",
+  "types": [
+   "duplicate-panels",
+   "within-image",
+   "altered"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1038/s41598-022-09098-9",
+  "year": 2019,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-019-50538-w": {
+  "image": [
+   "2"
+  ],
+  "kind": "Archived data underlying Figure 2 contained duplicated and mislabelled images.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "unclear",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1038/s41598-022-17483-7",
+  "year": 2019,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-019-51770-0": {
+  "image": [
+   "3",
+   "4"
+  ],
+  "kind": "Histopathology panels were duplicated between figures, and one panel was edited to move glomeruli closer together.",
+  "types": [
+   "duplicate-panels",
+   "altered"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1038/s41598-021-93174-z",
+  "year": 2019,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-020-69293-4": {
+  "image": [
+   "3"
+  ],
+  "kind": "Images in two panels of one figure overlapped, and the raw data and original images were not provided.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1038/s41598-025-00263-4",
+  "year": 2020,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-020-70945-8": {
+  "image": [
+   "10",
+   "4"
+  ],
+  "kind": "Micrographs had repeated regions within panels, and one micrograph overlapped a rotated image from another publication.",
+  "types": [
+   "within-image",
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1038/s41598-024-73028-0",
+  "year": 2020,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-020-74374-5": {
+  "image": [
+   "3"
+  ],
+  "kind": "The corrected sequencing trace had abruptly ending discontinuous lines and did not match the plasmid; no original data was provided.",
+  "types": [
+   "altered",
+   "splice"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1038/s41598-025-89490-3",
+  "year": 2020,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.1038/s41598-021-83738-4": {
+  "image": [
+   "5"
+  ],
+  "kind": "Images in Figure 5 appeared duplicated and rotated, and the replacement images had dates that did not match the article.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1038/s41598-025-86535-5",
+  "year": 2021,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-021-85097-6": {
+  "image": [
+   "3",
+   "5"
+  ],
+  "kind": "Images representing different cell lines and conditions overlapped across figures, some rotated, and raw data showed further overlap.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1038/s41598-022-21189-1",
+  "year": 2021,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-022-14847-x": {
+  "image": [
+   "2",
+   "3"
+  ],
+  "kind": "Duplicated confocal images in panels, plus unexplained file-labeling inconsistencies in the raw microscopy data.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1038/s41598-025-00282-1",
+  "year": 2022,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-022-15980-3": {
+  "image": [
+   "13",
+   "4",
+   "5",
+   "7"
+  ],
+  "kind": "FT-IR spectra appear composited, XRD traces share noise patterns, and microscopy figures do not match the stated methods.",
+  "types": [
+   "splice",
+   "duplicate-panels",
+   "unspecified"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1038/s41598-025-02715-3",
+  "year": 2022,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.1038/s41598-023-28418-1": {
+  "image": [
+   "6",
+   "S1",
+   "S2"
+  ],
+  "kind": "Brain section images overlapped between conditions and original western blots showed unusual features; verifiable raw data were not provided.",
+  "types": [
+   "duplicate-panels",
+   "unspecified"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1038/s41598-026-65407-6",
+  "year": 2023,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-023-28731-9": {
+  "image": [
+   "3"
+  ],
+  "kind": "Data and figures were previously published in another article, with images in Figure 3C overlapping a prior publication.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1038/s41598-024-70879-5",
+  "year": 2023,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.1038/s41598-023-36929-0": {
+  "image": [
+   "1",
+   "7",
+   "8"
+  ],
+  "kind": "Panels showed similar noise patterns, overlapping regions between panels, and repetitive elements within images; raw data were not provided.",
+  "types": [
+   "duplicate-panels",
+   "within-image"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1038/s41598-024-59109-0",
+  "year": 2023,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-023-50635-x": {
+  "image": [
+   "2"
+  ],
+  "kind": "X-ray diffraction plots in Fig. 2 duplicated from earlier papers, with repetitive features; original data differed from published figures.",
+  "types": [
+   "duplicate-panels",
+   "within-image"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1038/s41598-024-57685-9",
+  "year": 2024,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.1038/s41598-024-81354-6": {
+  "image": [
+   "8"
+  ],
+  "kind": "SEM panels overlapped each other and an image from another paper, and the XRD patterns did not match the materials.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1038/s41598-026-47608-1",
+  "year": 2024,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-025-08382-8": {
+  "image": [
+   "19",
+   "2",
+   "20",
+   "3"
+  ],
+  "kind": "Tables and figures were reused from an earlier Persian-language article by different authors.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1038/s41598-025-17967-2",
+  "year": 2025,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.1038/s41598-025-12160-x": {
+  "image": [
+   "2",
+   "3",
+   "6"
+  ],
+  "kind": "Cell lines were misidentified or contaminated, and staining and migration assay images were duplicated between figures.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1038/s41598-026-51866-4",
+  "year": 2025,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-025-88181-3": {
+  "image": [
+   "S1"
+  ],
+  "kind": "Described methods cannot identify the parasites, raw microscopy data were unavailable, and a supplementary image resembled another group's published figure.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "data-or-results",
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1038/s41598-026-48541-z",
+  "year": 2025,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/srep03308": {
+  "image": [
+   "1",
+   "2",
+   "4",
+   "6",
+   "S3"
+  ],
+  "kind": "Western blot bands appeared duplicated across panels and figures, molecular weights were mislabeled, and original blots did not match the cropped figure blots.",
+  "types": [
+   "duplicate-panels",
+   "unspecified"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1038/s41598-025-87746-6",
+  "year": 2013,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/srep08209": {
+  "image": [
+   "1",
+   "5"
+  ],
+  "kind": "Flipped, overlapping blots and FACS plots appeared reused from other papers; the authors did not provide the original data.",
+  "types": [
+   "duplicate-panels",
+   "flow-cytometry"
+  ],
+  "other": [],
+  "visible": "cross",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1038/s41598-026-40543-1",
+  "year": 2015,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/srep11463": {
+  "image": [
+   "3",
+   "S3"
+  ],
+  "kind": "Images were contrast-enhanced to shrink features, one panel came from a different sample, and spectral and other data were unsubstantiated.",
+  "types": [
+   "altered"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "none",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1038/s41598-021-84101-3",
+  "year": 2015,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/srep15151": {
+  "image": [
+   "3"
+  ],
+  "kind": "Top and bottom panels of Figure 3A appear identical; original data could not be provided.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1038/s41598-022-15433-x",
+  "year": 2015,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/srep15574": {
+  "image": [
+   "2",
+   "3"
+  ],
+  "kind": "Findings and figures were reused without citation from the authors' earlier publications, including duplicated figure insets and panels.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1038/s41598-020-63852-5",
+  "year": 2015,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.1038/srep21884": {
+  "image": [
+   "2",
+   "5"
+  ],
+  "kind": "Fig. 5 images were published elsewhere, flow cytometry plots in Fig. 2F partially overlap, and Fig. 4 results were incorrect.",
+  "types": [
+   "duplicate-panels",
+   "flow-cytometry"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1038/s41598-022-10210-2",
+  "year": 2016,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/srep22034": {
+  "image": [
+   "1",
+   "2",
+   "3"
+  ],
+  "kind": "Western blot bands and lanes were reused across figures and cell lines, some flipped, and one matched another paper; raw data unavailable.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1038/s41598-026-35495-5",
+  "year": 2016,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/srep23100": {
+  "image": [
+   "2",
+   "3",
+   "4"
+  ],
+  "kind": "Western blot actin panels and other blot panels showed duplications within and between panels; original data files could not be located.",
+  "types": [
+   "duplicate-panels",
+   "within-image"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1038/s41598-021-96814-6",
+  "year": 2016,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/srep28066": {
+  "image": [
+   "1",
+   "3"
+  ],
+  "kind": "An image and a loading-control blot appeared similar to images published earlier elsewhere.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1038/s41598-026-67547-1",
+  "year": 2016,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/srep40088": {
+  "image": [
+   "2",
+   "6",
+   "S1"
+  ],
+  "kind": "Duplicated areas within and between image panels in main and supplementary figures, plus irregularities in provided data files.",
+  "types": [
+   "within-image",
+   "duplicate-panels"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1038/s41598-023-36331-w",
+  "year": 2017,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/srep45608": {
+  "image": [
+   "3"
+  ],
+  "kind": "Different samples in Figure 3 panels showed unusually similar background noise, and original data for other figures were unavailable.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1038/s41598-022-17706-x",
+  "year": 2017,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "low"
+ },
+ "10.1038/srep46603": {
+  "image": [
+   "1",
+   "2",
+   "6",
+   "7"
+  ],
+  "kind": "Nanorod images and a fluorescence spectrum matched figures in other published articles, and one image was duplicated between two figures.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1038/s41598-023-40251-0",
+  "year": 2017,
+  "journal": "Sci Rep",
+  "agreement": "adjudicated",
+  "confidence": "medium"
+ },
+ "10.1111/j.1582-4934.2008.00601.x": {
+  "image": [
+   "2",
+   "3",
+   "6",
+   "7"
+  ],
+  "kind": "Image elements in several figures had previously been published by the same group in a different scientific context.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1111/jcmm.70160",
+  "year": 2009,
+  "journal": "J Cell Mol Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1111/jcmm.12770": {
+  "image": [
+   "2",
+   "3",
+   "5",
+   "6",
+   "7"
+  ],
+  "kind": "Images across many figures were duplicated and manipulated relative to five other articles by overlapping authors.",
+  "types": [
+   "duplicate-panels",
+   "altered"
+  ],
+  "other": [],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1111/jcmm.18314",
+  "year": 2016,
+  "journal": "J Cell Mol Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1111/jcmm.12856": {
+  "image": [
+   "1",
+   "2",
+   "4"
+  ],
+  "kind": "Image panels were duplicated within the article and with three earlier articles from overlapping authors.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1111/jcmm.18312",
+  "year": 2016,
+  "journal": "J Cell Mol Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1111/jcmm.12943": {
+  "image": [
+   "3",
+   "5"
+  ],
+  "kind": "Figures 3 and 5 contained duplicated images, and the authors could not provide the uncropped western blot raw data.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1111/jcmm.70467",
+  "year": 2017,
+  "journal": "J Cell Mol Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1111/jcmm.13510": {
+  "image": [
+   "1",
+   "2",
+   "3",
+   "5",
+   "6"
+  ],
+  "kind": "Panels for different conditions were duplicated across several figures and with an earlier paper; tumor images looked irregular; raw data were only partial.",
+  "types": [
+   "duplicate-panels",
+   "unspecified"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1111/jcmm.70365",
+  "year": 2018,
+  "journal": "J Cell Mol Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1111/jcmm.13529": {
+  "image": [
+   "4",
+   "6"
+  ],
+  "kind": "Image panels in Figures 4A and 6G duplicated panels in articles by a different group of authors.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1111/jcmm.70174",
+  "year": 2018,
+  "journal": "J Cell Mol Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1111/jcmm.14305": {
+  "image": [
+   "2",
+   "5",
+   "6"
+  ],
+  "kind": "Multiple duplications were found within Figures 2B, 5B and 6B and between Figures 2B and 5B.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1111/jcmm.71247",
+  "year": 2019,
+  "journal": "J Cell Mol Med",
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.1111/jcmm.14348": {
+  "image": [
+   "1",
+   "2"
+  ],
+  "kind": "Figures 1 and 2 mistakenly used tumour tissue images in place of paracancerous tissue images.",
+  "types": [
+   "unspecified"
+  ],
+  "other": [],
+  "visible": "none",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1111/jcmm.16336",
+  "year": 2019,
+  "journal": "J Cell Mol Med",
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.1111/jcmm.14992": {
+  "image": [
+   "4",
+   "6"
+  ],
+  "kind": "Panels in Figures 4C, 4D and 6B duplicated figures published earlier in other articles by a different author group.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1111/jcmm.70999",
+  "year": 2020,
+  "journal": "J Cell Mol Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1111/jcmm.15162": {
+  "image": [
+   "2"
+  ],
+  "kind": "A flow-cytometry image in Figure 2G closely matched one in another group's article from a different scientific context.",
+  "types": [
+   "flow-cytometry",
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1111/jcmm.70355",
+  "year": 2020,
+  "journal": "J Cell Mol Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1111/jcmm.15173": {
+  "image": [
+   "2"
+  ],
+  "kind": "Figure 2E images were taken without attribution from another published article and resized, cropped and inverted.",
+  "types": [
+   "duplicate-panels",
+   "altered"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1111/jcmm.17151",
+  "year": 2020,
+  "journal": "J Cell Mol Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1111/jcmm.15287": {
+  "image": [
+   "4",
+   "5",
+   "6"
+  ],
+  "kind": "Images were duplicated and resized within the article and shared with another group's paper; animal ethics approval was missing.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "ethics-approval"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1111/jcmm.70583",
+  "year": 2020,
+  "journal": "J Cell Mol Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1111/jcmm.16847": {
+  "image": [
+   "3",
+   "4"
+  ],
+  "kind": "Western blot bands were duplicated between Figures 3A and 4B for different proteins, and actin bands matched another group's earlier publication.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1111/jcmm.70876",
+  "year": 2021,
+  "journal": "J Cell Mol Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1111/jcmm.17286": {
+  "image": [
+   "1",
+   "3",
+   "4"
+  ],
+  "kind": "Image elements were duplicated between figures and with other articles in different contexts; original raw data could not be provided.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1111/jcmm.71059",
+  "year": 2022,
+  "journal": "J Cell Mol Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1111/jcmm.70569": {
+  "image": [
+   "2",
+   "3"
+  ],
+  "kind": "Images for different conditions overlapped in Figure 2, and control images for two cell lines in Figure 3 were identical.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1111/jcmm.71001",
+  "year": 2025,
+  "journal": "J Cell Mol Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1111/jcmm.70623": {
+  "image": [
+   "6"
+  ],
+  "kind": "Apoptosis data in Figure 6 also appeared in another group's article; ethics approval numbers mismatched and methods and original data were inadequate.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "ethics-approval",
+   "data-or-results"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1111/jcmm.71311",
+  "year": 2025,
+  "journal": "J Cell Mol Med",
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.18632/oncotarget.10386": {
+  "image": [
+   "2",
+   "3",
+   "5"
+  ],
+  "kind": "Western blot and invasion assay images had previously appeared in unrelated papers representing different proteins or cell types.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.18632/oncotarget.28749",
+  "year": 2016,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.18632/oncotarget.10730": {
+  "image": [
+   "2",
+   "3",
+   "7"
+  ],
+  "kind": "A scatter plot was reused across many papers, and electron microscopy and fluorescent images overlapped between figures.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.18632/oncotarget.28787",
+  "year": 2016,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.18632/oncotarget.10782": {
+  "image": [
+   "2",
+   "5"
+  ],
+  "kind": "Institutional misconduct finding of manipulated data and histograms with missing underlying data, plus bright-field images overlapping between figures.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.18632/oncotarget.28777",
+  "year": 2016,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.18632/oncotarget.10795": {
+  "image": [
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "kind": "Beta-actin blots and a PDIA6 panel were duplicated between figures, and corrections could not be made from original data.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.18632/oncotarget.28522",
+  "year": 2016,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.18632/oncotarget.10905": {
+  "image": [
+   "1",
+   "3",
+   "4",
+   "5"
+  ],
+  "kind": "Western blot bands were duplicated as different proteins across figures and in a later paper; authorship contributions were also disputed.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "authorship-or-consent"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.18632/oncotarget.28773",
+  "year": 2016,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.18632/oncotarget.11087": {
+  "image": [
+   "5",
+   "6"
+  ],
+  "kind": "Transwell assay images in Figures 5 and 6 were duplicated internally and overlapped with images in several other published articles.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.18632/oncotarget.28821",
+  "year": 2016,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.18632/oncotarget.11095": {
+  "image": [
+   "3",
+   "4"
+  ],
+  "kind": "Alpha-SMA and fibronectin expression images were duplicated from a previously published paper.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.18632/oncotarget.28532",
+  "year": 2016,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.18632/oncotarget.11122": {
+  "image": [
+   "3",
+   "S1"
+  ],
+  "kind": "Wound healing and colony formation images were duplicated across treatment groups and cell lines within main and supplementary figures.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.18632/oncotarget.28751",
+  "year": 2016,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.18632/oncotarget.11351": {
+  "image": [
+   "3",
+   "4",
+   "6"
+  ],
+  "kind": "Western blots and flow cytometry plots were duplicated internally and across concurrently or later published unrelated papers.",
+  "types": [
+   "duplicate-panels",
+   "flow-cytometry"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.18632/oncotarget.28881",
+  "year": 2016,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.18632/oncotarget.11947": {
+  "image": [
+   "3",
+   "5",
+   "6"
+  ],
+  "kind": "Western blot lanes reused, rotated and relabeled from unrelated papers and reused in a later paper; institutional misconduct finding.",
+  "types": [
+   "duplicate-panels",
+   "altered"
+  ],
+  "other": [],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.18632/oncotarget.28763",
+  "year": 2016,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.18632/oncotarget.12208": {
+  "image": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "S1",
+   "S3"
+  ],
+  "kind": "Image forensics found extensive internal duplications across main and supplementary figures and duplications of images from other papers.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.18632/oncotarget.28835",
+  "year": 2016,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.18632/oncotarget.13747": {
+  "image": [
+   "2",
+   "6"
+  ],
+  "kind": "Figure panels resembled data published in other authors' articles, and colony formation and in vivo experiments could not be reproduced.",
+  "types": [
+   "unspecified"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication",
+   "data-or-results"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.18632/oncotarget.28248",
+  "year": 2017,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "low"
+ },
+ "10.18632/oncotarget.13808": {
+  "image": [
+   "1",
+   "2"
+  ],
+  "kind": "Loading control and cadherin blots were duplicated within the paper and with other papers; original uncropped data could not be recovered.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.18632/oncotarget.28910",
+  "year": 2017,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.18632/oncotarget.15255": {
+  "image": [
+   "1"
+  ],
+  "kind": "A GAPDH blot was copied from another group's paper with rescaling and brightness/contrast adjustment; experiments were also unrepeatable.",
+  "types": [
+   "duplicate-panels",
+   "altered"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.18632/oncotarget.28875",
+  "year": 2017,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.18632/oncotarget.15531": {
+  "image": [
+   "1",
+   "3",
+   "4",
+   "5"
+  ],
+  "kind": "Western blot and tumor images duplicated images in unrelated papers; the glioma cell line was also possibly cross-contaminated.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.18632/oncotarget.28840",
+  "year": 2017,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.18632/oncotarget.16551": {
+  "image": [
+   "4",
+   "7"
+  ],
+  "kind": "Western blots duplicated blots from other papers, and invasion assay images overlapped internally and with a later publication.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.18632/oncotarget.28896",
+  "year": 2017,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.18632/oncotarget.17012": {
+  "image": [
+   "1",
+   "4"
+  ],
+  "kind": "Staining images overlapped with earlier and later papers and a western blot duplicated one from another paper; documentation was inadequate.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.18632/oncotarget.28796",
+  "year": 2017,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.18632/oncotarget.17908": {
+  "image": [
+   "2"
+  ],
+  "kind": "Figure 2 contained incorrect flow cytometry images and other figures relied on data from flawed patient criteria.",
+  "types": [
+   "flow-cytometry"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "none",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.18632/oncotarget.28160",
+  "year": 2017,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.18632/oncotarget.17933": {
+  "image": [
+   "4"
+  ],
+  "kind": "Histology staining images were also found in several earlier, concurrent and later papers.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.18632/oncotarget.28689",
+  "year": 2017,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.18632/oncotarget.18195": {
+  "image": [
+   "3",
+   "7"
+  ],
+  "kind": "Immunohistochemistry and western blot images overlapped with images in unrelated papers and were reproduced in later publications.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.18632/oncotarget.28712",
+  "year": 2017,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.18632/oncotarget.19845": {
+  "image": [
+   "1",
+   "3",
+   "4",
+   "5"
+  ],
+  "kind": "Overlapping wound healing and invasion images and multiple duplicated western blots across figures; no original data provided.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.18632/oncotarget.28888",
+  "year": 2017,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.18632/oncotarget.19986": {
+  "image": [
+   "1",
+   "11",
+   "6",
+   "9"
+  ],
+  "kind": "Western blots, transwell images and tumor images were duplicated within the paper and across many other, mostly retracted, papers.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.18632/oncotarget.28798",
+  "year": 2017,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.18632/oncotarget.20000": {
+  "image": [
+   "2",
+   "3",
+   "6"
+  ],
+  "kind": "TRAP staining images overlapped across conditions, and immunohistochemistry images were reused from two earlier papers by the same lab.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.18632/oncotarget.28684",
+  "year": 2017,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.18632/oncotarget.20358": {
+  "image": [
+   "4",
+   "8"
+  ],
+  "kind": "Tumor images were duplicated from papers in other journals and internal image duplications occurred; original data could not be recovered.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.18632/oncotarget.28413",
+  "year": 2017,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.18632/oncotarget.20935": {
+  "image": [
+   "2",
+   "3",
+   "4"
+  ],
+  "kind": "Histology, western blot, flow cytometry and heart images overlapped with images in unrelated published papers.",
+  "types": [
+   "duplicate-panels",
+   "flow-cytometry"
+  ],
+  "other": [],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.18632/oncotarget.28819",
+  "year": 2017,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.18632/oncotarget.21345": {
+  "image": [
+   "1",
+   "4",
+   "5",
+   "6",
+   "7"
+  ],
+  "kind": "Wound healing, invasion and western blot images were duplicated internally and with other papers; results could not be reproduced.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.18632/oncotarget.28525",
+  "year": 2017,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.18632/oncotarget.21488": {
+  "image": [
+   "2",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8"
+  ],
+  "kind": "Wound healing, transwell and western blot images were duplicated from multiple earlier unrelated papers and reused between figures.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.18632/oncotarget.28702",
+  "year": 2017,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.18632/oncotarget.22239": {
+  "image": [
+   "4"
+  ],
+  "kind": "Figure 4A images duplicated those in an earlier paper, with further internal duplications and unreplicable experimental results.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.18632/oncotarget.28449",
+  "year": 2017,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.18632/oncotarget.22628": {
+  "image": [
+   "1",
+   "3",
+   "4"
+  ],
+  "kind": "Duplicated beta-actin western blots between panels and a blot reused across figures to represent a different experiment.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.18632/oncotarget.28792",
+  "year": 2017,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.18632/oncotarget.22826": {
+  "image": [
+   "7"
+  ],
+  "kind": "Figure 1 data came from an untraceable outsourcing company, and a Figure 7B beta-actin blot duplicated one in an earlier paper.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.18632/oncotarget.28849",
+  "year": 2017,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.18632/oncotarget.23282": {
+  "image": [
+   "3"
+  ],
+  "kind": "Colony formation images were duplicated from a previously published paper showing unrelated experiments in different cells.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.18632/oncotarget.28366",
+  "year": 2018,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.18632/oncotarget.26664": {
+  "image": [
+   "6"
+  ],
+  "kind": "An erroneous negative control image in one figure could not be corrected because the original image was unavailable.",
+  "types": [
+   "unspecified"
+  ],
+  "other": [],
+  "visible": "none",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.18632/oncotarget.27482",
+  "year": 2019,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.18632/oncotarget.2804": {
+  "image": [
+   "6"
+  ],
+  "kind": "An institutional investigation found pairs of panels were duplicated images from the same mice and judged the results falsified.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.18632/oncotarget.27233",
+  "year": 2015,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.18632/oncotarget.3713": {
+  "image": [
+   "1",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "S1",
+   "S4"
+  ],
+  "kind": "Extensive internal and external duplication of blots, migration, colony, microscopy and tumor images; raw data were not provided.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.18632/oncotarget.28847",
+  "year": 2015,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.18632/oncotarget.5923": {
+  "image": [
+   "2",
+   "3",
+   "5"
+  ],
+  "kind": "Wound healing, tube formation and colony images overlapped, blot bands were duplicated within a blot, and original data were not provided.",
+  "types": [
+   "duplicate-panels",
+   "within-image"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.18632/oncotarget.28882",
+  "year": 2015,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.18632/oncotarget.7215": {
+  "image": [
+   "3",
+   "5",
+   "6",
+   "7",
+   "8"
+  ],
+  "kind": "Multiple western blots were reused as different proteins, some flipped, and transwell and cell images overlapped between panels.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.18632/oncotarget.28889",
+  "year": 2016,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.18632/oncotarget.7908": {
+  "image": [
+   "3",
+   "4"
+  ],
+  "kind": "Morphology and transwell images were reused from the group's earlier paper and overlapped between figures; original data were not provided.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.18632/oncotarget.28890",
+  "year": 2016,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.18632/oncotarget.8987": {
+  "image": [
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "kind": "Internal image duplications plus invasion and western blot images reused from other groups' papers; undisclosed outsourcing to a company that reused images.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "other"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.18632/oncotarget.28748",
+  "year": 2016,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.18632/oncotarget.9240": {
+  "image": [
+   "2",
+   "6",
+   "7",
+   "8",
+   "9"
+  ],
+  "kind": "Overlapping tissue images, duplicated flow cytometry plots, and western blots shared with other papers, plus an unresolved authorship dispute.",
+  "types": [
+   "duplicate-panels",
+   "flow-cytometry"
+  ],
+  "other": [
+   "authorship-or-consent"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.18632/oncotarget.28704",
+  "year": 2016,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.18632/oncotarget.9377": {
+  "image": [
+   "3",
+   "5",
+   "7"
+  ],
+  "kind": "Images were duplicated within figures and reused in other papers from the same lab; a funder investigation also found plagiarism and image manipulation.",
+  "types": [
+   "duplicate-panels",
+   "altered"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.18632/oncotarget.28694",
+  "year": 2016,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.18632/oncotarget.9530": {
+  "image": [
+   "2",
+   "3",
+   "5",
+   "S1"
+  ],
+  "kind": "Migration, invasion and tumor images overlapped within and between figures and reappeared in unrelated papers representing different experiments.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.18632/oncotarget.28818",
+  "year": 2016,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.18632/oncotarget.9900": {
+  "image": [
+   "5"
+  ],
+  "kind": "The same western blot image was used for two different cell line groups, and corrections could not be made from original data.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.18632/oncotarget.28669",
+  "year": 2016,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.3389/fonc.2020.00903": {
+  "image": [
+   "3",
+   "4",
+   "5",
+   "7"
+  ],
+  "kind": "Image duplication was identified across several figures without satisfactory explanation from the authors.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3389/fonc.2026.1961022",
+  "year": 2020,
+  "journal": "Front Oncol",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3389/fonc.2021.616390": {
+  "image": [
+   "2",
+   "3",
+   "5"
+  ],
+  "kind": "Image duplication was found in Figures 2E, 3E and 5G, making the data and conclusions unreliable.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3389/fonc.2024.1519833",
+  "year": 2021,
+  "journal": "Front Oncol",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3389/fonc.2021.643039": {
+  "image": [
+   "3",
+   "5",
+   "6"
+  ],
+  "kind": "Integrity concerns about several figure panels were not satisfactorily explained by the authors.",
+  "types": [
+   "unspecified"
+  ],
+  "other": [],
+  "visible": "unclear",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3389/fonc.2023.1209909",
+  "year": 2021,
+  "journal": "Front Oncol",
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.3389/fonc.2021.743840": {
+  "image": [
+   "8",
+   "9"
+  ],
+  "kind": "Image duplication was identified in two figures without satisfactory explanation from the authors.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3389/fonc.2026.1863492",
+  "year": 2021,
+  "journal": "Front Oncol",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3389/fonc.2021.797968": {
+  "image": [
+   "2"
+  ],
+  "kind": "Image overlap was found in Figure 2A and the authors gave no satisfactory explanation.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3389/fonc.2026.1885227",
+  "year": 2021,
+  "journal": "Front Oncol",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3389/fonc.2022.996222": {
+  "image": [
+   "11"
+  ],
+  "kind": "Image integrity concerns in one figure were raised on PubPeer and not satisfactorily explained.",
+  "types": [
+   "unspecified"
+  ],
+  "other": [],
+  "visible": "unclear",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3389/fonc.2026.1931874",
+  "year": 2022,
+  "journal": "Front Oncol",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/etm.2014.1501": {
+  "image": [
+   "3"
+  ],
+  "kind": "Western blot data closely matched data published or under review by different authors elsewhere.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/etm.2023.12266",
+  "year": 2014,
+  "journal": "Exp Ther Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/etm.2014.2135": {
+  "image": [
+   "3"
+  ],
+  "kind": "Histology panels for different experiments showed matching cell patterns, suggesting images from the same source were reused.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/etm.2024.12396",
+  "year": 2015,
+  "journal": "Exp Ther Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/etm.2014.2149": {
+  "image": [
+   "4"
+  ],
+  "kind": "Western blot data closely matched data published or under review by different authors elsewhere.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/etm.2023.12333",
+  "year": 2015,
+  "journal": "Exp Ther Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/etm.2015.2215": {
+  "image": [
+   "1"
+  ],
+  "kind": "Alizarin red staining panels for different experiments contained overlapping areas of cells.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/etm.2025.12802",
+  "year": 2015,
+  "journal": "Exp Ther Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/etm.2016.3601": {
+  "image": [
+   "1",
+   "4"
+  ],
+  "kind": "Immunofluorescence panels overlapped across supposedly different experiments, and immunohistochemistry images contained identical sections.",
+  "types": [
+   "duplicate-panels",
+   "within-image"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/etm.2025.12809",
+  "year": 2016,
+  "journal": "Exp Ther Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/etm.2016.3843": {
+  "image": [
+   "1"
+  ],
+  "kind": "Mouse photos reused from the group's earlier paper for different experiments appeared edited, with resized animals and possible splice marks.",
+  "types": [
+   "duplicate-panels",
+   "altered",
+   "splice"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/etm.2024.12644",
+  "year": 2016,
+  "journal": "Exp Ther Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/etm.2016.3937": {
+  "image": [
+   "5"
+  ],
+  "kind": "Western blot data closely matched data previously published by different authors in another journal.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/etm.2024.12709",
+  "year": 2017,
+  "journal": "Exp Ther Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/etm.2017.4655": {
+  "image": [
+   "2",
+   "4"
+  ],
+  "kind": "Transwell migration assay images closely matched data previously published by different authors in other articles.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/etm.2021.10523",
+  "year": 2017,
+  "journal": "Exp Ther Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/etm.2017.4702": {
+  "image": [
+   "5",
+   "6"
+  ],
+  "kind": "Western blot data closely matched data published or under review by different authors elsewhere.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/etm.2021.10729",
+  "year": 2017,
+  "journal": "Exp Ther Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/etm.2018.6020": {
+  "image": [
+   "5"
+  ],
+  "kind": "Areas of flow cytometry plots closely matched data in other papers by different authors, including a retracted article.",
+  "types": [
+   "flow-cytometry",
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/etm.2025.13047",
+  "year": 2018,
+  "journal": "Exp Ther Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/etm.2018.6349": {
+  "image": [
+   "1"
+  ],
+  "kind": "Western blot protein bands closely matched data submitted earlier by different authors to another journal.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/etm.2024.12720",
+  "year": 2018,
+  "journal": "Exp Ther Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/etm.2018.6542": {
+  "image": [
+   "2",
+   "4"
+  ],
+  "kind": "Cell images for two groups shared duplicated patterns, and other panels and western blots were reused from the authors' earlier papers.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/etm.2023.12005",
+  "year": 2018,
+  "journal": "Exp Ther Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/etm.2018.6744": {
+  "image": [
+   "4",
+   "5"
+  ],
+  "kind": "Flow cytometry and invasion data matched other groups' papers, invasion panels overlapped, and cell cycle plots for different experiments looked alike.",
+  "types": [
+   "flow-cytometry",
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/etm.2025.13055",
+  "year": 2018,
+  "journal": "Exp Ther Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/etm.2018.6865": {
+  "image": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "kind": "EdU staining, flow cytometry and western blot data closely matched data published by different authors in other journals.",
+  "types": [
+   "duplicate-panels",
+   "flow-cytometry"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/etm.2026.13211",
+  "year": 2018,
+  "journal": "Exp Ther Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/etm.2018.6902": {
+  "image": [
+   "4",
+   "6",
+   "7"
+  ],
+  "kind": "Migration and invasion assay panels overlapped, and some data and tumor images had appeared in articles by other authors.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/etm.2025.13013",
+  "year": 2019,
+  "journal": "Exp Ther Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/etm.2019.7644": {
+  "image": [
+   "3",
+   "4",
+   "5"
+  ],
+  "kind": "Western blot and invasion images matched other groups' papers, and identical scratch-wound images represented different experiments.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/etm.2024.12533",
+  "year": 2019,
+  "journal": "Exp Ther Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/etm.2019.7984": {
+  "image": [
+   "3",
+   "5"
+  ],
+  "kind": "Histology and TUNEL assay images had already appeared in papers by different authors in other journals.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/etm.2025.12916",
+  "year": 2019,
+  "journal": "Exp Ther Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/etm.2020.8510": {
+  "image": [
+   "2"
+  ],
+  "kind": "A rat brain image closely matched an image, with different dimensions, published by different authors in another journal.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/etm.2024.12697",
+  "year": 2020,
+  "journal": "Exp Ther Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/etm.2020.8517": {
+  "image": [
+   "4"
+  ],
+  "kind": "Flow cytometry plots closely matched data published by different authors in several other journals.",
+  "types": [
+   "flow-cytometry",
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/etm.2026.13075",
+  "year": 2020,
+  "journal": "Exp Ther Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/etm.2020.8752": {
+  "image": [
+   "5"
+  ],
+  "kind": "Western blot data closely matched data previously published by different authors in another journal.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/etm.2025.12984",
+  "year": 2020,
+  "journal": "Exp Ther Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/etm.2020.9453": {
+  "image": [
+   "2",
+   "4",
+   "6"
+  ],
+  "kind": "EdU staining and immunofluorescence images matched data already published by different authors.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/etm.2024.12528",
+  "year": 2021,
+  "journal": "Exp Ther Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/etm.2020.9548": {
+  "image": [
+   "2"
+  ],
+  "kind": "Cell proliferation assay data closely matched a figure in another paper by different authors submitted earlier.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/etm.2024.12568",
+  "year": 2021,
+  "journal": "Exp Ther Med",
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.3892/etm.2021.10753": {
+  "image": [
+   "3",
+   "5"
+  ],
+  "kind": "Flow cytometry plots closely matched data published by different authors in several other journals.",
+  "types": [
+   "flow-cytometry",
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/etm.2026.13139",
+  "year": 2021,
+  "journal": "Exp Ther Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/etm.2021.9732": {
+  "image": [
+   "2",
+   "4"
+  ],
+  "kind": "Multiple pairs of Transwell migration and invasion panels overlapped, some with differing orientations.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/etm.2025.12872",
+  "year": 2021,
+  "journal": "Exp Ther Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/etm.2022.11430": {
+  "image": [
+   "5"
+  ],
+  "kind": "Tumor images closely matched images previously published in another journal by unrelated authors.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/etm.2024.12751",
+  "year": 2022,
+  "journal": "Exp Ther Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/mmr.2014.2379": {
+  "image": [
+   "2",
+   "5"
+  ],
+  "kind": "Two figures had been published, wholly or partly, in an earlier paper by overlapping authors.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/mmr.2018.8586",
+  "year": 2014,
+  "journal": "Mol Med Rep",
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.3892/mmr.2015.3881": {
+  "image": [
+   "1",
+   "4",
+   "5"
+  ],
+  "kind": "Microscopy and invasion images matched other authors' papers, and two flow cytometry panels for different experiments looked alike.",
+  "types": [
+   "duplicate-panels",
+   "flow-cytometry"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/mmr.2023.13088",
+  "year": 2015,
+  "journal": "Mol Med Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/mmr.2015.4511": {
+  "image": [
+   "1",
+   "3"
+  ],
+  "kind": "Beta-actin gel images matched another group's published article, after a prior correction of flow cytometry plots.",
+  "types": [
+   "duplicate-panels",
+   "flow-cytometry"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/mmr.2023.12974",
+  "year": 2016,
+  "journal": "Mol Med Rep",
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.3892/mmr.2015.4721": {
+  "image": [
+   "3"
+  ],
+  "kind": "Scratch-wound assay images closely matched data already published in another article by different authors.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/mmr.2023.12969",
+  "year": 2016,
+  "journal": "Mol Med Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/mmr.2016.5679": {
+  "image": [
+   "3",
+   "5",
+   "6"
+  ],
+  "kind": "Several figures were essentially the same as figures in papers by other authors published in other journals.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/mmr.2021.12129",
+  "year": 2016,
+  "journal": "Mol Med Rep",
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.3892/mmr.2016.5971": {
+  "image": [
+   "1",
+   "2",
+   "3"
+  ],
+  "kind": "Transwell assay panels meant to show different experiments contained overlapping sections or were unexpectedly similar.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/mmr.2023.12982",
+  "year": 2017,
+  "journal": "Mol Med Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/mmr.2017.6136": {
+  "image": [
+   "3",
+   "4"
+  ],
+  "kind": "Cell morphology and flow cytometry images matched data previously published by other authors at other institutes.",
+  "types": [
+   "duplicate-panels",
+   "flow-cytometry"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/mmr.2025.13766",
+  "year": 2017,
+  "journal": "Mol Med Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/mmr.2017.7345": {
+  "image": [
+   "2",
+   "5"
+  ],
+  "kind": "Cell migration and invasion assay images matched data in other articles by different authors.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/mmr.2022.12843",
+  "year": 2017,
+  "journal": "Mol Med Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/mmr.2017.7423": {
+  "image": [
+   "2",
+   "4",
+   "6"
+  ],
+  "kind": "Western blot bands repeated between figures and between lanes and protein panels within the same blot figure.",
+  "types": [
+   "duplicate-panels",
+   "within-image"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/mmr.2026.13968",
+  "year": 2017,
+  "journal": "Mol Med Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/mmr.2017.7605": {
+  "image": [
+   "4"
+  ],
+  "kind": "Two pairs of flow cytometry plots meant to show different conditions showed similar dot groupings, undermining confidence in the data.",
+  "types": [
+   "flow-cytometry",
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/mmr.2025.13601",
+  "year": 2017,
+  "journal": "Mol Med Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/mmr.2017.7680": {
+  "image": [
+   "1",
+   "4",
+   "5"
+  ],
+  "kind": "Data in several figures, including western blots, matched an article by different authors accepted earlier.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/mmr.2024.13260",
+  "year": 2017,
+  "journal": "Mol Med Rep",
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.3892/mmr.2017.7858": {
+  "image": [
+   "1",
+   "4"
+  ],
+  "kind": "A brain image and TUNEL assay data were shared with other papers depicting different experiments.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/mmr.2024.13419",
+  "year": 2018,
+  "journal": "Mol Med Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/mmr.2017.8024": {
+  "image": [
+   "4"
+  ],
+  "kind": "TUNEL assay images matched data in another article by different authors submitted earlier to another journal.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/mmr.2024.13423",
+  "year": 2018,
+  "journal": "Mol Med Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/mmr.2018.8444": {
+  "image": [
+   "1"
+  ],
+  "kind": "Transwell invasion and migration assay images closely matched data in other articles by different authors.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/mmr.2024.13184",
+  "year": 2018,
+  "journal": "Mol Med Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/mmr.2018.8606": {
+  "image": [
+   "2",
+   "3",
+   "4"
+  ],
+  "kind": "Western blot, cell adhesion and scratch-wound assay images closely matched data already published by different authors elsewhere.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/mmr.2025.13644",
+  "year": 2018,
+  "journal": "Mol Med Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/mmr.2018.8642": {
+  "image": [
+   "16"
+  ],
+  "kind": "Flow cytometry data had already appeared in an earlier article by different authors in another journal.",
+  "types": [
+   "flow-cytometry",
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/mmr.2025.13579",
+  "year": 2018,
+  "journal": "Mol Med Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/mmr.2018.9005": {
+  "image": [
+   "1",
+   "2"
+  ],
+  "kind": "Cell morphology, immunofluorescence and scratch-wound images matched data published by other authors.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/mmr.2024.13187",
+  "year": 2018,
+  "journal": "Mol Med Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/mmr.2018.9227": {
+  "image": [
+   "5",
+   "6"
+  ],
+  "kind": "Western blot, hippocampal and immunohistochemistry images closely matched data in other articles by different authors.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/mmr.2025.13428",
+  "year": 2018,
+  "journal": "Mol Med Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/mmr.2018.9403": {
+  "image": [
+   "1"
+  ],
+  "kind": "Cell apoptosis assay data closely matched data previously submitted for publication in another article by different authors.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/mmr.2024.13320",
+  "year": 2018,
+  "journal": "Mol Med Rep",
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.3892/mmr.2019.10186": {
+  "image": [
+   "5"
+  ],
+  "kind": "Flow cytometry data matched plots previously published by different authors at other institutes.",
+  "types": [
+   "duplicate-panels",
+   "flow-cytometry"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/mmr.2026.13831",
+  "year": 2019,
+  "journal": "Mol Med Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/mmr.2019.10363": {
+  "image": [
+   "2",
+   "7"
+  ],
+  "kind": "Flow cytometry data closely matched plots appearing in several other papers by different authors in other journals.",
+  "types": [
+   "flow-cytometry",
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/mmr.2025.13669",
+  "year": 2019,
+  "journal": "Mol Med Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/mmr.2019.10369": {
+  "image": [
+   "2",
+   "6"
+  ],
+  "kind": "Invasion, migration and proliferation images matched other papers, and cells repeated within the same proliferation panels.",
+  "types": [
+   "duplicate-panels",
+   "within-image"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/mmr.2024.13271",
+  "year": 2019,
+  "journal": "Mol Med Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/mmr.2019.10490": {
+  "image": [
+   "2",
+   "3"
+  ],
+  "kind": "Flow cytometry plots closely matched data previously submitted for publication by different authors at another institute.",
+  "types": [
+   "flow-cytometry",
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/mmr.2025.13493",
+  "year": 2019,
+  "journal": "Mol Med Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/mmr.2019.10622": {
+  "image": [
+   "1"
+  ],
+  "kind": "Scratch-wound assay panels contained overlapping sections, and survival analysis plots were inconsistent with the publication date.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/mmr.2022.12770",
+  "year": 2019,
+  "journal": "Mol Med Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/mmr.2019.10737": {
+  "image": [
+   "5"
+  ],
+  "kind": "Flow cytometry plots matched data published or submitted earlier by different authors.",
+  "types": [
+   "duplicate-panels",
+   "flow-cytometry"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/mmr.2026.13814",
+  "year": 2019,
+  "journal": "Mol Med Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/mmr.2019.10776": {
+  "image": [
+   "4",
+   "5"
+  ],
+  "kind": "After a corrigendum for duplicated panels, flow cytometry plots and migration assay images were found matching other authors' earlier papers.",
+  "types": [
+   "flow-cytometry",
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/mmr.2025.13490",
+  "year": 2019,
+  "journal": "Mol Med Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/mmr.2020.10944": {
+  "image": [
+   "4"
+  ],
+  "kind": "Transwell invasion assay images closely matched data already published in other articles by different authors.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/mmr.2024.13380",
+  "year": 2020,
+  "journal": "Mol Med Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/mmr.2020.11203": {
+  "image": [
+   "2",
+   "5"
+  ],
+  "kind": "Apoptosis data and neurite outgrowth images, matched by lens smudge patterns, overlapped with figures in an earlier paper by other authors.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/mmr.2025.13772",
+  "year": 2020,
+  "journal": "Mol Med Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/mmr.2020.11352": {
+  "image": [
+   "2"
+  ],
+  "kind": "Fluorescence microscopy images matched images previously published by different authors at other institutes.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/mmr.2025.13519",
+  "year": 2020,
+  "journal": "Mol Med Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/mmr.2020.11483": {
+  "image": [
+   "3",
+   "5"
+  ],
+  "kind": "Flow cytometry plots matched data already published by different authors at other institutes.",
+  "types": [
+   "duplicate-panels",
+   "flow-cytometry"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/mmr.2026.13845",
+  "year": 2020,
+  "journal": "Mol Med Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/mmr.2021.11858": {
+  "image": [
+   "2",
+   "4"
+  ],
+  "kind": "Histone H3 loading-control western blots matched data in other articles by different authors.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/mmr.2024.13159",
+  "year": 2021,
+  "journal": "Mol Med Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/mmr.2021.12362": {
+  "image": [
+   "5"
+  ],
+  "kind": "Colony formation assay images matched data in several other published articles by different authors; western blots also showed anomalies.",
+  "types": [
+   "duplicate-panels",
+   "unspecified"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/mmr.2024.13299",
+  "year": 2021,
+  "journal": "Mol Med Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/ol.2013.1123": {
+  "image": [
+   "2"
+  ],
+  "kind": "Migration and invasion assay panels overlapped within the figure, sometimes rotated, and some data also appeared in another article by overlapping authors.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/ol.2022.13509",
+  "year": 2013,
+  "journal": "Oncol Lett",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/ol.2014.2140": {
+  "image": [
+   "1",
+   "5"
+  ],
+  "kind": "Two western blot panels appeared identical and immunohistochemistry images showed repeated small areas within panels.",
+  "types": [
+   "duplicate-panels",
+   "within-image"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/ol.2026.15477",
+  "year": 2014,
+  "journal": "Oncol Lett",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/ol.2015.2904": {
+  "image": [
+   "2",
+   "6"
+  ],
+  "kind": "Transwell invasion panels overlapped between two figures, and scratch-wound images had already been published, modified, by different authors.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/ol.2023.14068",
+  "year": 2015,
+  "journal": "Oncol Lett",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/ol.2017.5666": {
+  "image": [
+   "6",
+   "7"
+  ],
+  "kind": "Two flow cytometry plots with different gated percentages looked alike, and western blot bands were reused across experiments in different orientations.",
+  "types": [
+   "flow-cytometry",
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/ol.2025.15303",
+  "year": 2017,
+  "journal": "Oncol Lett",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/ol.2017.5854": {
+  "image": [
+   "4"
+  ],
+  "kind": "Three flow cytometry plots from supposedly different experimental conditions showed similar dot groupings.",
+  "types": [
+   "flow-cytometry"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/ol.2025.15052",
+  "year": 2017,
+  "journal": "Oncol Lett",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/ol.2017.6210": {
+  "image": [
+   "5"
+  ],
+  "kind": "Transwell migration and invasion images closely matched data in other articles by different authors that were under consideration at the same time.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/ol.2024.14597",
+  "year": 2017,
+  "journal": "Oncol Lett",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/ol.2017.6433": {
+  "image": [
+   "4"
+  ],
+  "kind": "Transwell migration and invasion assay images closely matched data already published by different authors at another institute.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/ol.2024.14434",
+  "year": 2017,
+  "journal": "Oncol Lett",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/ol.2017.6492": {
+  "image": [
+   "2",
+   "3"
+  ],
+  "kind": "Flow cytometry, Hoechst staining, colony formation, invasion and proliferation data had appeared in other groups' articles.",
+  "types": [
+   "duplicate-panels",
+   "flow-cytometry"
+  ],
+  "other": [],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/ol.2024.14686",
+  "year": 2017,
+  "journal": "Oncol Lett",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/ol.2017.6728": {
+  "image": [
+   "4"
+  ],
+  "kind": "Transwell invasion assay images closely matched data published by different authors at other institutes.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/ol.2024.14510",
+  "year": 2017,
+  "journal": "Oncol Lett",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/ol.2017.6811": {
+  "image": [
+   "4"
+  ],
+  "kind": "Tumour images were copied and re-inserted within the figure and resembled tumour images published by other authors in other journals.",
+  "types": [
+   "within-image",
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/ol.2021.12505",
+  "year": 2017,
+  "journal": "Oncol Lett",
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.3892/ol.2017.7201": {
+  "image": [
+   "2",
+   "4"
+  ],
+  "kind": "Cell migration and invasion assay images closely matched data already published or submitted in other articles by different authors.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/ol.2022.13357",
+  "year": 2017,
+  "journal": "Oncol Lett",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/ol.2017.7389": {
+  "image": [
+   "2"
+  ],
+  "kind": "Migration and invasion panels overlapped within one figure, and one panel had been submitted earlier in another paper by different authors.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/ol.2026.15529",
+  "year": 2018,
+  "journal": "Oncol Lett",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/ol.2017.7552": {
+  "image": [
+   "2"
+  ],
+  "kind": "Scratch-wound assay images were strikingly similar to images in two earlier articles by different authors.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/ol.2024.14708",
+  "year": 2018,
+  "journal": "Oncol Lett",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/ol.2018.8049": {
+  "image": [
+   "2",
+   "4"
+  ],
+  "kind": "Cell migration and invasion assay images resembled data in other articles by different authors.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/ol.2022.13480",
+  "year": 2018,
+  "journal": "Oncol Lett",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/ol.2018.8618": {
+  "image": [
+   "6"
+  ],
+  "kind": "Western blot images closely matched data published earlier by different authors at another institution.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/ol.2023.13660",
+  "year": 2018,
+  "journal": "Oncol Lett",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/ol.2018.8636": {
+  "image": [
+   "3"
+  ],
+  "kind": "Western blot data resembled another group's published article, and the authors reported problems with antibodies used.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "data-or-results"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/ol.2021.12833",
+  "year": 2018,
+  "journal": "Oncol Lett",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/ol.2018.9335": {
+  "image": [
+   "1",
+   "3",
+   "5"
+  ],
+  "kind": "Western blot, invasion assay and flow cytometry data had previously appeared in articles by different authors.",
+  "types": [
+   "duplicate-panels",
+   "flow-cytometry"
+  ],
+  "other": [],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/ol.2024.14657",
+  "year": 2018,
+  "journal": "Oncol Lett",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/ol.2018.9366": {
+  "image": [
+   "4"
+  ],
+  "kind": "Wound-healing assay images closely matched data already published by different authors at another institute.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/ol.2024.14483",
+  "year": 2018,
+  "journal": "Oncol Lett",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/ol.2018.9648": {
+  "image": [
+   "3"
+  ],
+  "kind": "Control western blot images closely matched data already submitted in another article by different authors.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/ol.2025.15318",
+  "year": 2019,
+  "journal": "Oncol Lett",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/ol.2018.9745": {
+  "image": [
+   "2"
+  ],
+  "kind": "Flow cytometry data had already appeared in two earlier articles by different authors at other institutes.",
+  "types": [
+   "flow-cytometry"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/ol.2025.14951",
+  "year": 2019,
+  "journal": "Oncol Lett",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/ol.2018.9800": {
+  "image": [
+   "1",
+   "2",
+   "4",
+   "5"
+  ],
+  "kind": "Multiple western blots reused across figures for different conditions and overlapping invasion assay panels.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/ol.2026.15761",
+  "year": 2019,
+  "journal": "Oncol Lett",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/ol.2019.10040": {
+  "image": [
+   "5"
+  ],
+  "kind": "Western blot images also appeared in another group's paper, and other data reappeared in several later articles.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/ol.2023.13949",
+  "year": 2019,
+  "journal": "Oncol Lett",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/ol.2019.10110": {
+  "image": [
+   "1",
+   "4"
+  ],
+  "kind": "Western blots reused from an earlier paper and cell images showing repeated small areas within and across panels.",
+  "types": [
+   "duplicate-panels",
+   "within-image"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/ol.2025.15388",
+  "year": 2019,
+  "journal": "Oncol Lett",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/ol.2019.10144": {
+  "image": [
+   "2",
+   "4",
+   "5"
+  ],
+  "kind": "Transwell migration and invasion images across several figures had already appeared in articles by different authors.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/ol.2026.15822",
+  "year": 2019,
+  "journal": "Oncol Lett",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/ol.2019.10274": {
+  "image": [
+   "3"
+  ],
+  "kind": "Immunofluorescence and western blot images had previously appeared in an article by different authors.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/ol.2025.15403",
+  "year": 2019,
+  "journal": "Oncol Lett",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/ol.2019.10331": {
+  "image": [
+   "4"
+  ],
+  "kind": "Transwell assay images had appeared in earlier articles by different authors, and the corresponding author denied knowing of the submission.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication",
+   "authorship-or-consent"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/ol.2024.14347",
+  "year": 2019,
+  "journal": "Oncol Lett",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/ol.2019.10902": {
+  "image": [
+   "4"
+  ],
+  "kind": "Tumour images had appeared, slightly modified, in an earlier publication by different authors.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/ol.2021.12943",
+  "year": 2019,
+  "journal": "Oncol Lett",
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.3892/ol.2020.11507": {
+  "image": [
+   "2"
+  ],
+  "kind": "Colony formation assay images had already appeared in an earlier article by different authors at other institutes.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/ol.2025.15176",
+  "year": 2020,
+  "journal": "Oncol Lett",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/ol.2020.12030": {
+  "image": [
+   "1"
+  ],
+  "kind": "Immunohistochemical staining images closely matched data already submitted in another article by different authors.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/ol.2024.14568",
+  "year": 2020,
+  "journal": "Oncol Lett",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/ol.2020.12193": {
+  "image": [
+   "4"
+  ],
+  "kind": "Several groups of flow cytometry plots for different treatments showed similar dot groupings, suggesting duplicated or flawed outputs.",
+  "types": [
+   "flow-cytometry"
+  ],
+  "other": [],
+  "visible": "within",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/ol.2026.15793",
+  "year": 2020,
+  "journal": "Oncol Lett",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/ol.2020.12253": {
+  "image": [
+   "2"
+  ],
+  "kind": "Transwell migration assay images had previously appeared in articles by different authors at other institutions.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/ol.2024.14727",
+  "year": 2020,
+  "journal": "Oncol Lett",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/ol.2021.13063": {
+  "image": [
+   "2"
+  ],
+  "kind": "Transwell invasion assay images closely matched data in an article by different authors already accepted elsewhere.",
+  "types": [
+   "duplicate-panels"
+  ],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "visible": "cross",
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3892/ol.2023.14148",
+  "year": 2021,
+  "journal": "Oncol Lett",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-017-03978-1": {
+  "image": [],
+  "kind": "The parasite strain was accidentally swapped, so every experiment was done in the wrong organism.",
+  "types": [],
+  "other": [
+   "data-or-results"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1038/s41598-018-28052-2",
+  "year": 2017,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-017-10966-y": {
+  "image": [],
+  "kind": "Promoter accession codes were mixed up, so data and conclusions for two promoters were swapped.",
+  "types": [],
+  "other": [
+   "data-or-results"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1038/s41598-018-31224-9",
+  "year": 2017,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-018-22975-6": {
+  "image": [],
+  "kind": "A police officer may have been present at blood collection, which could have stopped participants from consenting freely.",
+  "types": [],
+  "other": [
+   "authorship-or-consent"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1038/s41598-024-64860-5",
+  "year": 2018,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-018-27372-7": {
+  "image": [],
+  "kind": "Authors could not provide documentation of ethics committee approval for the reported study.",
+  "types": [],
+  "other": [
+   "ethics-approval"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1038/s41598-025-88912-6",
+  "year": 2018,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-018-36453-6": {
+  "image": [],
+  "kind": "The metamaterial absorber was actually a cross-polarization converter; absorption calculation omitted cross-polarized reflection.",
+  "types": [],
+  "other": [
+   "data-or-results"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1038/s41598-021-81808-1",
+  "year": 2019,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-019-38519-5": {
+  "image": [],
+  "kind": "A mathematical derivation error made the later steps and conclusions incorrect.",
+  "types": [],
+  "other": [
+   "data-or-results"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1038/s41598-020-65240-5",
+  "year": 2019,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-020-79851-5": {
+  "image": [],
+  "kind": "Post-publication review found unclear mathematical terms and inadequately justified inferences undermining the conclusions.",
+  "types": [],
+  "other": [
+   "data-or-results"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1038/s41598-022-15749-8",
+  "year": 2021,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-022-08658-3": {
+  "image": [],
+  "kind": "Misclassified menstrual cycles with missing data left the key analysis without enough statistical power.",
+  "types": [],
+  "other": [
+   "data-or-results"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1038/s41598-024-79233-1",
+  "year": 2022,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-022-15684-8": {
+  "image": [],
+  "kind": "Post-publication review confirmed irreproducible methods and flawed data analysis, including miscounted anatomical foramina.",
+  "types": [],
+  "other": [
+   "data-or-results"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1038/s41598-025-88714-w",
+  "year": 2022,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-022-24294-3": {
+  "image": [],
+  "kind": "Unexplained nonstandard phrases, plus authorship and citation irregularities.",
+  "types": [],
+  "other": [
+   "paper-mill-or-peer-review",
+   "authorship-or-consent"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1038/s41598-025-85426-z",
+  "year": 2022,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-023-31439-5": {
+  "image": [],
+  "kind": "The article was redundant because the same authors had already published the work.",
+  "types": [],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1038/s41598-023-38495-x",
+  "year": 2023,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-024-52043-1": {
+  "image": [],
+  "kind": "Unusual patterns in the XRD data in Figure 2 undermined confidence in the results.",
+  "types": [],
+  "other": [
+   "data-or-results"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1038/s41598-024-79455-3",
+  "year": 2024,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.1038/s41598-024-53939-8": {
+  "image": [],
+  "kind": "Data were not generated by the authors, used without the generators' agreement, and authorship was manipulated during peer review.",
+  "types": [],
+  "other": [
+   "authorship-or-consent",
+   "paper-mill-or-peer-review"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1038/s41598-026-45406-3",
+  "year": 2024,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-024-62242-5": {
+  "image": [],
+  "kind": "Concerns about validity of results; authors could not provide the requested raw data.",
+  "types": [],
+  "other": [
+   "data-or-results"
+  ],
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1038/s41598-026-42379-1",
+  "year": 2024,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-024-70204-0": {
+  "image": [],
+  "kind": "A listed author denied involvement; raw data lacked verifiable metadata and methods did not match reported results.",
+  "types": [],
+  "other": [
+   "authorship-or-consent",
+   "data-or-results"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1038/s41598-026-46179-5",
+  "year": 2024,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-024-73278-y": {
+  "image": [],
+  "kind": "Melatonin values were unusual, came from unvalidated ELISA kits, and relied on single timepoint measurements.",
+  "types": [],
+  "other": [
+   "data-or-results"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1038/s41598-025-87562-y",
+  "year": 2024,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-024-75174-x": {
+  "image": [],
+  "kind": "Nonstandard vocabulary and unresolved inconsistencies in data description, analysis workflow and reported results.",
+  "types": [],
+  "other": [
+   "data-or-results"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1038/s41598-026-55815-z",
+  "year": 2024,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-024-76483-x": {
+  "image": [],
+  "kind": "A flawed data split for a time-dependent task inflated the model's accuracy, and correct validation does not support the conclusions.",
+  "types": [],
+  "other": [
+   "data-or-results"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1038/s41598-026-49689-4",
+  "year": 2024,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-024-84311-5": {
+  "image": [],
+  "kind": "XRD patterns for two different samples looked suspiciously alike, and the raw data did not resolve the concern.",
+  "types": [],
+  "other": [
+   "data-or-results"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1038/s41598-026-61321-z",
+  "year": 2025,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.1038/s41598-025-08640-9": {
+  "image": [],
+  "kind": "The authorship could not be verified after one author was reported as incorrectly included.",
+  "types": [],
+  "other": [
+   "authorship-or-consent"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1038/s41598-025-08640-9",
+  "year": 2025,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-025-13276-w": {
+  "image": [],
+  "kind": "Equations in the theoretical model were mathematically incorrect, incomplete or placeholders, making the model ill-defined and non-reproducible.",
+  "types": [],
+  "other": [
+   "data-or-results"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1038/s41598-026-66314-6",
+  "year": 2025,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-025-31831-3": {
+  "image": [],
+  "kind": "Authorship could not be verified, and the authors did not supply the raw research data.",
+  "types": [],
+  "other": [
+   "authorship-or-consent"
+  ],
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.1038/s41598-026-59174-7",
+  "year": 2025,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-025-97740-7": {
+  "image": [],
+  "kind": "The article largely overlapped an unpublished manuscript by different authors that was obtained from a third party.",
+  "types": [],
+  "other": [
+   "plagiarism-or-duplicate-publication",
+   "paper-mill-or-peer-review"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1038/s41598-025-16392-9",
+  "year": 2025,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-025-97826-2": {
+  "image": [],
+  "kind": "Data was used without authorization, and an author was added without their knowledge.",
+  "types": [],
+  "other": [
+   "other",
+   "authorship-or-consent"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1038/s41598-025-34580-5",
+  "year": 2025,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/s41598-026-39562-9": {
+  "image": [],
+  "kind": "Several cited references supporting claims about a drug's medical properties could not be verified as existing.",
+  "types": [],
+  "other": [
+   "other"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.1038/s41598-026-54594-x",
+  "year": 2026,
+  "journal": "Sci Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1111/jcmm.13532": {
+  "image": [],
+  "kind": "After third-party allegations, the raw experimental data were no longer accessible, so the results could not be confirmed.",
+  "types": [],
+  "other": [
+   "data-or-results"
+  ],
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.1111/jcmm.16031",
+  "year": 2018,
+  "journal": "J Cell Mol Med",
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.1111/jcmm.15475": {
+  "image": [],
+  "kind": "The authors requested retraction because subsequent experiments could not reproduce the main results.",
+  "types": [],
+  "other": [
+   "data-or-results"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.1111/jcmm.18222",
+  "year": 2020,
+  "journal": "J Cell Mol Med",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.18632/oncotarget.21167": {
+  "image": [],
+  "kind": "An institutional investigation found an academic integrity violation after the authors failed to provide original experimental records and data.",
+  "types": [],
+  "other": [
+   "other"
+  ],
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.18632/oncotarget.28269",
+  "year": 2017,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.18632/oncotarget.21177": {
+  "image": [],
+  "kind": "A funder investigation found purchased experimental data, fabricated research processes and improper authorship; a listed author denied involvement.",
+  "types": [],
+  "other": [
+   "paper-mill-or-peer-review",
+   "data-or-results",
+   "authorship-or-consent"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.18632/oncotarget.28814",
+  "year": 2017,
+  "journal": "Oncotarget",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3389/fonc.2020.01172": {
+  "image": [],
+  "kind": "Concerns about data validity were raised and authors did not provide raw data or a satisfactory explanation.",
+  "types": [],
+  "other": [
+   "data-or-results"
+  ],
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.3389/fonc.2021.840152",
+  "year": 2020,
+  "journal": "Front Oncol",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3389/fonc.2020.565384": {
+  "image": [],
+  "kind": "Significant concerns about the integrity of patient data and reporting left conclusions unsupported.",
+  "types": [],
+  "other": [
+   "data-or-results"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3389/fonc.2026.1798367",
+  "year": 2020,
+  "journal": "Front Oncol",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3389/fonc.2020.620550": {
+  "image": [],
+  "kind": "Concerns were raised about data validity, and the authors did not provide raw data or a satisfactory explanation.",
+  "types": [],
+  "other": [
+   "data-or-results"
+  ],
+  "raw_data_unavailable": true,
+  "split": "dev",
+  "notice": "10.3389/fonc.2021.841478",
+  "year": 2020,
+  "journal": "Front Oncol",
+  "agreement": "both",
+  "confidence": "medium"
+ },
+ "10.3389/fonc.2021.649655": {
+  "image": [],
+  "kind": "Authors provided false information for the peer-review process.",
+  "types": [],
+  "other": [
+   "paper-mill-or-peer-review"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3389/fonc.2023.1307324",
+  "year": 2021,
+  "journal": "Front Oncol",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3389/fonc.2022.982110": {
+  "image": [],
+  "kind": "The study used a misidentified cell line reclassified as Ewing sarcoma rather than Wilms' tumor.",
+  "types": [],
+  "other": [
+   "other"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3389/fonc.2023.1301668",
+  "year": 2022,
+  "journal": "Front Oncol",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3389/fonc.2023.1253873": {
+  "image": [],
+  "kind": "Article was a duplicate publication sharing data with a simultaneously submitted paper in another journal.",
+  "types": [],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3389/fonc.2024.1502292",
+  "year": 2023,
+  "journal": "Front Oncol",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3389/fonc.2024.1296576": {
+  "image": [],
+  "kind": "An institutional audit found the trial's laboratory data could not be independently verified, undermining the results.",
+  "types": [],
+  "other": [
+   "data-or-results"
+  ],
+  "raw_data_unavailable": false,
+  "split": "held-out",
+  "notice": "10.3389/fonc.2026.1993245",
+  "year": 2024,
+  "journal": "Front Oncol",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/mmr.2016.5786": {
+  "image": [],
+  "kind": "Authors could not reproduce key results in later studies and requested retraction for lack of confidence in the data.",
+  "types": [],
+  "other": [
+   "data-or-results"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/mmr.2020.11523",
+  "year": 2016,
+  "journal": "Mol Med Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/mmr.2018.9514": {
+  "image": [],
+  "kind": "Authors could not reproduce results, possibly due to an inappropriate cell line choice, and requested retraction.",
+  "types": [],
+  "other": [
+   "data-or-results"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/mmr.2019.10442",
+  "year": 2018,
+  "journal": "Mol Med Rep",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.3892/mmr.2019.10191": {
+  "image": [],
+  "kind": "Authors found errors in one figure, could not locate the original images, and repeat experiments gave opposite results.",
+  "types": [],
+  "other": [
+   "data-or-results"
+  ],
+  "raw_data_unavailable": true,
+  "split": "held-out",
+  "notice": "10.3892/mmr.2021.11875",
+  "year": 2019,
+  "journal": "Mol Med Rep",
+  "agreement": "both",
+  "confidence": "low"
+ },
+ "10.3892/ol.2016.5242": {
+  "image": [],
+  "kind": "Review text substantially copied the wording and structure of an earlier doctoral thesis.",
+  "types": [],
+  "other": [
+   "plagiarism-or-duplicate-publication"
+  ],
+  "raw_data_unavailable": false,
+  "split": "dev",
+  "notice": "10.3892/ol.2020.12083",
+  "year": 2016,
+  "journal": "Oncol Lett",
+  "agreement": "both",
+  "confidence": "high"
+ },
+ "10.1038/cddis.2012.35": {
+  "image": [],
+  "control_for": "10.1038/cddis.2012.32",
+  "split": "dev",
+  "year": 2012,
+  "journal": "Cell Death Dis"
+ },
+ "10.1038/cddis.2015.60": {
+  "image": [],
+  "control_for": "10.1038/cddis.2015.76",
+  "split": "held-out",
+  "year": 2015,
+  "journal": "Cell Death Dis"
+ },
+ "10.1038/cddis.2016.290": {
+  "image": [],
+  "control_for": "10.1038/cddis.2016.11",
+  "split": "held-out",
+  "year": 2016,
+  "journal": "Cell Death Dis"
+ },
+ "10.1038/cddis.2017.299": {
+  "image": [],
+  "control_for": "10.1038/cddis.2016.403",
+  "split": "held-out",
+  "year": 2017,
+  "journal": "Cell Death Dis"
+ },
+ "10.1038/cddis.2017.289": {
+  "image": [],
+  "control_for": "10.1038/cddis.2017.119",
+  "split": "held-out",
+  "year": 2017,
+  "journal": "Cell Death Dis"
+ },
+ "10.1038/cddis.2017.383": {
+  "image": [],
+  "control_for": "10.1038/cddis.2017.181",
+  "split": "held-out",
+  "year": 2017,
+  "journal": "Cell Death Dis"
+ },
+ "10.1038/cddis.2017.516": {
+  "image": [],
+  "control_for": "10.1038/cddis.2017.356",
+  "split": "dev",
+  "year": 2017,
+  "journal": "Cell Death Dis"
+ },
+ "10.1038/cddis.2017.304": {
+  "image": [],
+  "control_for": "10.1038/cddis.2017.407",
+  "split": "dev",
+  "year": 2017,
+  "journal": "Cell Death Dis"
+ },
+ "10.1038/cddis.2017.77": {
+  "image": [],
+  "control_for": "10.1038/cddis.2017.54",
+  "split": "held-out",
+  "year": 2017,
+  "journal": "Cell Death Dis"
+ },
+ "10.1038/s41419-018-0780-x": {
+  "image": [],
+  "control_for": "10.1038/s41419-017-0103-7",
+  "split": "dev",
+  "year": 2018,
+  "journal": "Cell Death Dis"
+ },
+ "10.1038/s41419-018-0964-4": {
+  "image": [],
+  "control_for": "10.1038/s41419-018-0454-8",
+  "split": "held-out",
+  "year": 2018,
+  "journal": "Cell Death Dis"
+ },
+ "10.1038/s41419-018-1144-2": {
+  "image": [],
+  "control_for": "10.1038/s41419-018-0683-x",
+  "split": "dev",
+  "year": 2018,
+  "journal": "Cell Death Dis"
+ },
+ "10.1038/s41419-018-1156-y": {
+  "image": [],
+  "control_for": "10.1038/s41419-018-0706-7",
+  "split": "held-out",
+  "year": 2018,
+  "journal": "Cell Death Dis"
+ },
+ "10.1038/s41419-018-0312-8": {
+  "image": [],
+  "control_for": "10.1038/s41419-018-1002-2",
+  "split": "dev",
+  "year": 2018,
+  "journal": "Cell Death Dis"
+ },
+ "10.1038/s41419-017-0231-0": {
+  "image": [],
+  "control_for": "10.1038/s41419-018-1090-z",
+  "split": "held-out",
+  "year": 2018,
+  "journal": "Cell Death Dis"
+ },
+ "10.1038/s41419-018-0729-0": {
+  "image": [],
+  "control_for": "10.1038/s41419-018-1116-6",
+  "split": "held-out",
+  "year": 2018,
+  "journal": "Cell Death Dis"
+ },
+ "10.1038/s41419-019-1878-5": {
+  "image": [],
+  "control_for": "10.1038/s41419-019-1475-7",
+  "split": "dev",
+  "year": 2019,
+  "journal": "Cell Death Dis"
+ },
+ "10.1038/s41419-019-1454-z": {
+  "image": [],
+  "control_for": "10.1038/s41419-019-1736-5",
+  "split": "held-out",
+  "year": 2019,
+  "journal": "Cell Death Dis"
+ },
+ "10.1038/s41419-020-2384-5": {
+  "image": [],
+  "control_for": "10.1038/s41419-019-2204-y",
+  "split": "held-out",
+  "year": 2020,
+  "journal": "Cell Death Dis"
+ },
+ "10.1038/s41419-021-03932-0": {
+  "image": [],
+  "control_for": "10.1038/s41419-021-04303-5",
+  "split": "held-out",
+  "year": 2021,
+  "journal": "Cell Death Dis"
+ },
+ "10.1038/s41419-022-04950-2": {
+  "image": [],
+  "control_for": "10.1038/s41419-022-04678-z",
+  "split": "held-out",
+  "year": 2022,
+  "journal": "Cell Death Dis"
+ },
+ "10.1038/s41598-017-15787-7": {
+  "image": [],
+  "control_for": "10.1038/s41598-017-06868-8",
+  "split": "dev",
+  "year": 2017,
+  "journal": "Sci Rep"
+ },
+ "10.1038/s41598-018-35011-4": {
+  "image": [],
+  "control_for": "10.1038/s41598-017-18509-1",
+  "split": "dev",
+  "year": 2018,
+  "journal": "Sci Rep"
+ },
+ "10.1038/s41598-018-22783-y": {
+  "image": [],
+  "control_for": "10.1038/s41598-018-21331-y",
+  "split": "dev",
+  "year": 2018,
+  "journal": "Sci Rep"
+ },
+ "10.1038/s41598-018-25363-2": {
+  "image": [],
+  "control_for": "10.1038/s41598-018-23105-y",
+  "split": "dev",
+  "year": 2018,
+  "journal": "Sci Rep"
+ },
+ "10.1038/s41598-019-52641-4": {
+  "image": [],
+  "control_for": "10.1038/s41598-019-44350-9",
+  "split": "held-out",
+  "year": 2019,
+  "journal": "Sci Rep"
+ },
+ "10.1038/s41598-019-53971-z": {
+  "image": [],
+  "control_for": "10.1038/s41598-019-44979-6",
+  "split": "held-out",
+  "year": 2019,
+  "journal": "Sci Rep"
+ },
+ "10.1038/s41598-019-49185-y": {
+  "image": [],
+  "control_for": "10.1038/s41598-019-45800-0",
+  "split": "held-out",
+  "year": 2019,
+  "journal": "Sci Rep"
+ },
+ "10.1038/s41598-018-37520-8": {
+  "image": [],
+  "control_for": "10.1038/s41598-019-50538-w",
+  "split": "dev",
+  "year": 2019,
+  "journal": "Sci Rep"
+ },
+ "10.1038/s41598-019-47955-2": {
+  "image": [],
+  "control_for": "10.1038/s41598-019-51770-0",
+  "split": "dev",
+  "year": 2019,
+  "journal": "Sci Rep"
+ },
+ "10.1038/s41598-020-59419-z": {
+  "image": [],
+  "control_for": "10.1038/s41598-020-69293-4",
+  "split": "held-out",
+  "year": 2020,
+  "journal": "Sci Rep"
+ },
+ "10.1038/s41598-020-68349-9": {
+  "image": [],
+  "control_for": "10.1038/s41598-020-70945-8",
+  "split": "dev",
+  "year": 2020,
+  "journal": "Sci Rep"
+ },
+ "10.1038/s41598-020-70272-y": {
+  "image": [],
+  "control_for": "10.1038/s41598-020-74374-5",
+  "split": "held-out",
+  "year": 2020,
+  "journal": "Sci Rep"
+ },
+ "10.1038/s41598-021-87854-z": {
+  "image": [],
+  "control_for": "10.1038/s41598-021-83738-4",
+  "split": "held-out",
+  "year": 2021,
+  "journal": "Sci Rep"
+ },
+ "10.1038/s41598-021-88206-7": {
+  "image": [],
+  "control_for": "10.1038/s41598-021-85097-6",
+  "split": "held-out",
+  "year": 2021,
+  "journal": "Sci Rep"
+ },
+ "10.1038/s41598-022-27168-w": {
+  "image": [],
+  "control_for": "10.1038/s41598-022-14847-x",
+  "split": "held-out",
+  "year": 2022,
+  "journal": "Sci Rep"
+ },
+ "10.1038/s41598-022-09416-1": {
+  "image": [],
+  "control_for": "10.1038/s41598-022-15980-3",
+  "split": "dev",
+  "year": 2022,
+  "journal": "Sci Rep"
+ },
+ "10.1038/s41598-023-44779-z": {
+  "image": [],
+  "control_for": "10.1038/s41598-023-28418-1",
+  "split": "held-out",
+  "year": 2023,
+  "journal": "Sci Rep"
+ },
+ "10.1038/s41598-023-42487-2": {
+  "image": [],
+  "control_for": "10.1038/s41598-023-28731-9",
+  "split": "dev",
+  "year": 2023,
+  "journal": "Sci Rep"
+ },
+ "10.1038/s41598-023-37591-2": {
+  "image": [],
+  "control_for": "10.1038/s41598-023-36929-0",
+  "split": "held-out",
+  "year": 2023,
+  "journal": "Sci Rep"
+ },
+ "10.1038/s41598-024-76689-z": {
+  "image": [],
+  "control_for": "10.1038/s41598-023-50635-x",
+  "split": "dev",
+  "year": 2024,
+  "journal": "Sci Rep"
+ },
+ "10.1038/s41598-024-60928-4": {
+  "image": [],
+  "control_for": "10.1038/s41598-024-81354-6",
+  "split": "dev",
+  "year": 2024,
+  "journal": "Sci Rep"
+ },
+ "10.1038/s41598-025-94437-9": {
+  "image": [],
+  "control_for": "10.1038/s41598-025-08382-8",
+  "split": "held-out",
+  "year": 2025,
+  "journal": "Sci Rep"
+ },
+ "10.1038/s41598-025-20502-y": {
+  "image": [],
+  "control_for": "10.1038/s41598-025-12160-x",
+  "split": "dev",
+  "year": 2025,
+  "journal": "Sci Rep"
+ },
+ "10.1038/s41598-025-94412-4": {
+  "image": [],
+  "control_for": "10.1038/s41598-025-88181-3",
+  "split": "held-out",
+  "year": 2025,
+  "journal": "Sci Rep"
+ },
+ "10.1038/srep03476": {
+  "image": [],
+  "control_for": "10.1038/srep03308",
+  "split": "dev",
+  "year": 2013,
+  "journal": "Sci Rep"
+ },
+ "10.1038/srep14547": {
+  "image": [],
+  "control_for": "10.1038/srep08209",
+  "split": "dev",
+  "year": 2015,
+  "journal": "Sci Rep"
+ },
+ "10.1038/srep11105": {
+  "image": [],
+  "control_for": "10.1038/srep11463",
+  "split": "dev",
+  "year": 2015,
+  "journal": "Sci Rep"
+ },
+ "10.1038/srep11412": {
+  "image": [],
+  "control_for": "10.1038/srep15151",
+  "split": "dev",
+  "year": 2015,
+  "journal": "Sci Rep"
+ },
+ "10.1038/srep07800": {
+  "image": [],
+  "control_for": "10.1038/srep15574",
+  "split": "held-out",
+  "year": 2015,
+  "journal": "Sci Rep"
+ },
+ "10.1038/srep24438": {
+  "image": [],
+  "control_for": "10.1038/srep21884",
+  "split": "dev",
+  "year": 2016,
+  "journal": "Sci Rep"
+ },
+ "10.1038/srep20802": {
+  "image": [],
+  "control_for": "10.1038/srep22034",
+  "split": "held-out",
+  "year": 2016,
+  "journal": "Sci Rep"
+ },
+ "10.1038/srep31385": {
+  "image": [],
+  "control_for": "10.1038/srep23100",
+  "split": "held-out",
+  "year": 2016,
+  "journal": "Sci Rep"
+ },
+ "10.1038/srep39414": {
+  "image": [],
+  "control_for": "10.1038/srep28066",
+  "split": "dev",
+  "year": 2016,
+  "journal": "Sci Rep"
+ },
+ "10.1038/s41598-017-07549-2": {
+  "image": [],
+  "control_for": "10.1038/srep40088",
+  "split": "dev",
+  "year": 2017,
+  "journal": "Sci Rep"
+ },
+ "10.1038/s41598-017-05702-5": {
+  "image": [],
+  "control_for": "10.1038/srep45608",
+  "split": "held-out",
+  "year": 2017,
+  "journal": "Sci Rep"
+ },
+ "10.1038/srep45037": {
+  "image": [],
+  "control_for": "10.1038/srep46603",
+  "split": "held-out",
+  "year": 2017,
+  "journal": "Sci Rep"
+ },
+ "10.1111/j.1582-4934.2009.00768.x": {
+  "image": [],
+  "control_for": "10.1111/j.1582-4934.2008.00601.x",
+  "split": "held-out",
+  "year": 2009,
+  "journal": "J Cell Mol Med"
+ },
+ "10.1111/jcmm.12956": {
+  "image": [],
+  "control_for": "10.1111/jcmm.12770",
+  "split": "held-out",
+  "year": 2016,
+  "journal": "J Cell Mol Med"
+ },
+ "10.1111/jcmm.12786": {
+  "image": [],
+  "control_for": "10.1111/jcmm.12856",
+  "split": "held-out",
+  "year": 2016,
+  "journal": "J Cell Mol Med"
+ },
+ "10.1111/jcmm.13202": {
+  "image": [],
+  "control_for": "10.1111/jcmm.12943",
+  "split": "held-out",
+  "year": 2017,
+  "journal": "J Cell Mol Med"
+ },
+ "10.1111/jcmm.13643": {
+  "image": [],
+  "control_for": "10.1111/jcmm.13510",
+  "split": "dev",
+  "year": 2018,
+  "journal": "J Cell Mol Med"
+ },
+ "10.1111/jcmm.13703": {
+  "image": [],
+  "control_for": "10.1111/jcmm.13529",
+  "split": "held-out",
+  "year": 2018,
+  "journal": "J Cell Mol Med"
+ },
+ "10.1111/jcmm.14218": {
+  "image": [],
+  "control_for": "10.1111/jcmm.14305",
+  "split": "dev",
+  "year": 2019,
+  "journal": "J Cell Mol Med"
+ },
+ "10.1111/jcmm.14720": {
+  "image": [],
+  "control_for": "10.1111/jcmm.14348",
+  "split": "held-out",
+  "year": 2019,
+  "journal": "J Cell Mol Med"
+ },
+ "10.1111/jcmm.15818": {
+  "image": [],
+  "control_for": "10.1111/jcmm.14992",
+  "split": "held-out",
+  "year": 2020,
+  "journal": "J Cell Mol Med"
+ },
+ "10.1111/jcmm.15042": {
+  "image": [],
+  "control_for": "10.1111/jcmm.15162",
+  "split": "dev",
+  "year": 2020,
+  "journal": "J Cell Mol Med"
+ },
+ "10.1111/jcmm.15830": {
+  "image": [],
+  "control_for": "10.1111/jcmm.15173",
+  "split": "held-out",
+  "year": 2020,
+  "journal": "J Cell Mol Med"
+ },
+ "10.1111/jcmm.15987": {
+  "image": [],
+  "control_for": "10.1111/jcmm.15287",
+  "split": "dev",
+  "year": 2020,
+  "journal": "J Cell Mol Med"
+ },
+ "10.1111/jcmm.16959": {
+  "image": [],
+  "control_for": "10.1111/jcmm.16847",
+  "split": "dev",
+  "year": 2021,
+  "journal": "J Cell Mol Med"
+ },
+ "10.1111/jcmm.17205": {
+  "image": [],
+  "control_for": "10.1111/jcmm.17286",
+  "split": "dev",
+  "year": 2022,
+  "journal": "J Cell Mol Med"
+ },
+ "10.1111/jcmm.70831": {
+  "image": [],
+  "control_for": "10.1111/jcmm.70569",
+  "split": "held-out",
+  "year": 2025,
+  "journal": "J Cell Mol Med"
+ },
+ "10.18632/oncotarget.11258": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.10386",
+  "split": "dev",
+  "year": 2016,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.12726": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.10730",
+  "split": "dev",
+  "year": 2016,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.7276": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.10782",
+  "split": "dev",
+  "year": 2016,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.9919": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.10795",
+  "split": "dev",
+  "year": 2016,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.17467": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.10905",
+  "split": "dev",
+  "year": 2016,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.8146": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.11087",
+  "split": "held-out",
+  "year": 2016,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.9929": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.11095",
+  "split": "held-out",
+  "year": 2016,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.8736": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.11122",
+  "split": "dev",
+  "year": 2016,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.7539": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.11351",
+  "split": "held-out",
+  "year": 2016,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.11049": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.11947",
+  "split": "dev",
+  "year": 2016,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.14194": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.12208",
+  "split": "dev",
+  "year": 2016,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.17353": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.13747",
+  "split": "dev",
+  "year": 2017,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.17044": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.13808",
+  "split": "dev",
+  "year": 2017,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.16907": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.15255",
+  "split": "held-out",
+  "year": 2017,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.19588": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.15531",
+  "split": "dev",
+  "year": 2017,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.20537": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.16551",
+  "split": "dev",
+  "year": 2017,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.21826": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.17012",
+  "split": "held-out",
+  "year": 2017,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.14550": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.17908",
+  "split": "dev",
+  "year": 2017,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.18506": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.17933",
+  "split": "held-out",
+  "year": 2017,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.14579": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.18195",
+  "split": "held-out",
+  "year": 2017,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.18598": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.19845",
+  "split": "dev",
+  "year": 2017,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.14381": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.19986",
+  "split": "dev",
+  "year": 2017,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.19160": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.20000",
+  "split": "dev",
+  "year": 2017,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.21521": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.20358",
+  "split": "held-out",
+  "year": 2017,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.19549": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.20935",
+  "split": "dev",
+  "year": 2017,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.18221": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.21345",
+  "split": "dev",
+  "year": 2017,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.17955": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.21488",
+  "split": "dev",
+  "year": 2017,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.22660": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.22239",
+  "split": "dev",
+  "year": 2017,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.18496": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.22628",
+  "split": "dev",
+  "year": 2017,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.15310": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.22826",
+  "split": "held-out",
+  "year": 2017,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.24551": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.23282",
+  "split": "dev",
+  "year": 2018,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.27283": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.26664",
+  "split": "held-out",
+  "year": 2019,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.5780": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.2804",
+  "split": "dev",
+  "year": 2015,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.4054": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.3713",
+  "split": "held-out",
+  "year": 2015,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.3750": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.5923",
+  "split": "held-out",
+  "year": 2015,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.13225": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.7215",
+  "split": "held-out",
+  "year": 2016,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.9456": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.7908",
+  "split": "held-out",
+  "year": 2016,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.7362": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.8987",
+  "split": "held-out",
+  "year": 2016,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.12156": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.9240",
+  "split": "held-out",
+  "year": 2016,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.9462": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.9377",
+  "split": "dev",
+  "year": 2016,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.10130": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.9530",
+  "split": "dev",
+  "year": 2016,
+  "journal": "Oncotarget"
+ },
+ "10.18632/oncotarget.6879": {
+  "image": [],
+  "control_for": "10.18632/oncotarget.9900",
+  "split": "held-out",
+  "year": 2016,
+  "journal": "Oncotarget"
+ },
+ "10.3389/fonc.2020.00464": {
+  "image": [],
+  "control_for": "10.3389/fonc.2020.00903",
+  "split": "held-out",
+  "year": 2020,
+  "journal": "Front Oncol"
+ },
+ "10.3389/fonc.2021.705948": {
+  "image": [],
+  "control_for": "10.3389/fonc.2021.616390",
+  "split": "dev",
+  "year": 2021,
+  "journal": "Front Oncol"
+ },
+ "10.3389/fonc.2021.616740": {
+  "image": [],
+  "control_for": "10.3389/fonc.2021.643039",
+  "split": "dev",
+  "year": 2021,
+  "journal": "Front Oncol"
+ },
+ "10.3389/fonc.2021.788056": {
+  "image": [],
+  "control_for": "10.3389/fonc.2021.743840",
+  "split": "held-out",
+  "year": 2021,
+  "journal": "Front Oncol"
+ },
+ "10.3389/fonc.2021.726008": {
+  "image": [],
+  "control_for": "10.3389/fonc.2021.797968",
+  "split": "held-out",
+  "year": 2021,
+  "journal": "Front Oncol"
+ },
+ "10.3389/fonc.2022.808557": {
+  "image": [],
+  "control_for": "10.3389/fonc.2022.996222",
+  "split": "held-out",
+  "year": 2022,
+  "journal": "Front Oncol"
+ },
+ "10.3892/etm.2014.2154": {
+  "image": [],
+  "control_for": "10.3892/etm.2014.1501",
+  "split": "held-out",
+  "year": 2014,
+  "journal": "Exp Ther Med"
+ },
+ "10.3892/etm.2015.2843": {
+  "image": [],
+  "control_for": "10.3892/etm.2014.2135",
+  "split": "held-out",
+  "year": 2015,
+  "journal": "Exp Ther Med"
+ },
+ "10.3892/etm.2015.2696": {
+  "image": [],
+  "control_for": "10.3892/etm.2014.2149",
+  "split": "held-out",
+  "year": 2015,
+  "journal": "Exp Ther Med"
+ },
+ "10.3892/etm.2015.2680": {
+  "image": [],
+  "control_for": "10.3892/etm.2015.2215",
+  "split": "held-out",
+  "year": 2015,
+  "journal": "Exp Ther Med"
+ },
+ "10.3892/etm.2016.3460": {
+  "image": [],
+  "control_for": "10.3892/etm.2016.3601",
+  "split": "dev",
+  "year": 2016,
+  "journal": "Exp Ther Med"
+ },
+ "10.3892/etm.2016.3010": {
+  "image": [],
+  "control_for": "10.3892/etm.2016.3843",
+  "split": "dev",
+  "year": 2016,
+  "journal": "Exp Ther Med"
+ },
+ "10.3892/etm.2017.5225": {
+  "image": [],
+  "control_for": "10.3892/etm.2016.3937",
+  "split": "dev",
+  "year": 2017,
+  "journal": "Exp Ther Med"
+ },
+ "10.3892/etm.2017.5125": {
+  "image": [],
+  "control_for": "10.3892/etm.2017.4655",
+  "split": "dev",
+  "year": 2017,
+  "journal": "Exp Ther Med"
+ },
+ "10.3892/etm.2017.5410": {
+  "image": [],
+  "control_for": "10.3892/etm.2017.4702",
+  "split": "dev",
+  "year": 2017,
+  "journal": "Exp Ther Med"
+ },
+ "10.3892/etm.2018.6708": {
+  "image": [],
+  "control_for": "10.3892/etm.2018.6020",
+  "split": "held-out",
+  "year": 2018,
+  "journal": "Exp Ther Med"
+ },
+ "10.3892/etm.2018.6114": {
+  "image": [],
+  "control_for": "10.3892/etm.2018.6349",
+  "split": "dev",
+  "year": 2018,
+  "journal": "Exp Ther Med"
+ },
+ "10.3892/etm.2018.6080": {
+  "image": [],
+  "control_for": "10.3892/etm.2018.6542",
+  "split": "held-out",
+  "year": 2018,
+  "journal": "Exp Ther Med"
+ },
+ "10.3892/etm.2018.6156": {
+  "image": [],
+  "control_for": "10.3892/etm.2018.6744",
+  "split": "dev",
+  "year": 2018,
+  "journal": "Exp Ther Med"
+ },
+ "10.3892/etm.2018.5876": {
+  "image": [],
+  "control_for": "10.3892/etm.2018.6865",
+  "split": "dev",
+  "year": 2018,
+  "journal": "Exp Ther Med"
+ },
+ "10.3892/etm.2019.7575": {
+  "image": [],
+  "control_for": "10.3892/etm.2018.6902",
+  "split": "dev",
+  "year": 2019,
+  "journal": "Exp Ther Med"
+ },
+ "10.3892/etm.2019.7845": {
+  "image": [],
+  "control_for": "10.3892/etm.2019.7644",
+  "split": "dev",
+  "year": 2019,
+  "journal": "Exp Ther Med"
+ },
+ "10.3892/etm.2019.7804": {
+  "image": [],
+  "control_for": "10.3892/etm.2019.7984",
+  "split": "held-out",
+  "year": 2019,
+  "journal": "Exp Ther Med"
+ },
+ "10.3892/etm.2020.9571": {
+  "image": [],
+  "control_for": "10.3892/etm.2020.8510",
+  "split": "dev",
+  "year": 2020,
+  "journal": "Exp Ther Med"
+ },
+ "10.3892/etm.2020.8593": {
+  "image": [],
+  "control_for": "10.3892/etm.2020.8517",
+  "split": "held-out",
+  "year": 2020,
+  "journal": "Exp Ther Med"
+ },
+ "10.3892/etm.2020.8534": {
+  "image": [],
+  "control_for": "10.3892/etm.2020.8752",
+  "split": "held-out",
+  "year": 2020,
+  "journal": "Exp Ther Med"
+ },
+ "10.3892/etm.2021.10747": {
+  "image": [],
+  "control_for": "10.3892/etm.2020.9453",
+  "split": "held-out",
+  "year": 2021,
+  "journal": "Exp Ther Med"
+ },
+ "10.3892/etm.2021.10313": {
+  "image": [],
+  "control_for": "10.3892/etm.2020.9548",
+  "split": "dev",
+  "year": 2021,
+  "journal": "Exp Ther Med"
+ },
+ "10.3892/etm.2021.11085": {
+  "image": [],
+  "control_for": "10.3892/etm.2021.10753",
+  "split": "dev",
+  "year": 2021,
+  "journal": "Exp Ther Med"
+ },
+ "10.3892/etm.2021.10488": {
+  "image": [],
+  "control_for": "10.3892/etm.2021.9732",
+  "split": "held-out",
+  "year": 2021,
+  "journal": "Exp Ther Med"
+ },
+ "10.3892/etm.2022.11704": {
+  "image": [],
+  "control_for": "10.3892/etm.2022.11430",
+  "split": "held-out",
+  "year": 2022,
+  "journal": "Exp Ther Med"
+ },
+ "10.3892/mmr.2014.2201": {
+  "image": [],
+  "control_for": "10.3892/mmr.2014.2379",
+  "split": "held-out",
+  "year": 2014,
+  "journal": "Mol Med Rep"
+ },
+ "10.3892/mmr.2015.4244": {
+  "image": [],
+  "control_for": "10.3892/mmr.2015.3881",
+  "split": "dev",
+  "year": 2015,
+  "journal": "Mol Med Rep"
+ },
+ "10.3892/mmr.2016.4872": {
+  "image": [],
+  "control_for": "10.3892/mmr.2015.4511",
+  "split": "dev",
+  "year": 2016,
+  "journal": "Mol Med Rep"
+ },
+ "10.3892/mmr.2016.5517": {
+  "image": [],
+  "control_for": "10.3892/mmr.2015.4721",
+  "split": "dev",
+  "year": 2016,
+  "journal": "Mol Med Rep"
+ },
+ "10.3892/mmr.2016.5799": {
+  "image": [],
+  "control_for": "10.3892/mmr.2016.5679",
+  "split": "held-out",
+  "year": 2016,
+  "journal": "Mol Med Rep"
+ },
+ "10.3892/mmr.2017.7232": {
+  "image": [],
+  "control_for": "10.3892/mmr.2016.5971",
+  "split": "held-out",
+  "year": 2017,
+  "journal": "Mol Med Rep"
+ },
+ "10.3892/mmr.2017.8360": {
+  "image": [],
+  "control_for": "10.3892/mmr.2017.6136",
+  "split": "held-out",
+  "year": 2017,
+  "journal": "Mol Med Rep"
+ },
+ "10.3892/mmr.2017.6342": {
+  "image": [],
+  "control_for": "10.3892/mmr.2017.7345",
+  "split": "held-out",
+  "year": 2017,
+  "journal": "Mol Med Rep"
+ },
+ "10.3892/mmr.2017.7593": {
+  "image": [],
+  "control_for": "10.3892/mmr.2017.7423",
+  "split": "held-out",
+  "year": 2017,
+  "journal": "Mol Med Rep"
+ },
+ "10.3892/mmr.2017.7590": {
+  "image": [],
+  "control_for": "10.3892/mmr.2017.7605",
+  "split": "held-out",
+  "year": 2017,
+  "journal": "Mol Med Rep"
+ },
+ "10.3892/mmr.2017.7691": {
+  "image": [],
+  "control_for": "10.3892/mmr.2017.7680",
+  "split": "held-out",
+  "year": 2017,
+  "journal": "Mol Med Rep"
+ },
+ "10.3892/mmr.2018.9644": {
+  "image": [],
+  "control_for": "10.3892/mmr.2017.7858",
+  "split": "dev",
+  "year": 2018,
+  "journal": "Mol Med Rep"
+ },
+ "10.3892/mmr.2018.9543": {
+  "image": [],
+  "control_for": "10.3892/mmr.2017.8024",
+  "split": "held-out",
+  "year": 2018,
+  "journal": "Mol Med Rep"
+ },
+ "10.3892/mmr.2018.8745": {
+  "image": [],
+  "control_for": "10.3892/mmr.2018.8444",
+  "split": "dev",
+  "year": 2018,
+  "journal": "Mol Med Rep"
+ },
+ "10.3892/mmr.2018.9305": {
+  "image": [],
+  "control_for": "10.3892/mmr.2018.8606",
+  "split": "dev",
+  "year": 2018,
+  "journal": "Mol Med Rep"
+ },
+ "10.3892/mmr.2018.9610": {
+  "image": [],
+  "control_for": "10.3892/mmr.2018.8642",
+  "split": "held-out",
+  "year": 2018,
+  "journal": "Mol Med Rep"
+ },
+ "10.3892/mmr.2018.9753": {
+  "image": [],
+  "control_for": "10.3892/mmr.2018.9005",
+  "split": "dev",
+  "year": 2018,
+  "journal": "Mol Med Rep"
+ },
+ "10.3892/mmr.2018.8610": {
+  "image": [],
+  "control_for": "10.3892/mmr.2018.9227",
+  "split": "held-out",
+  "year": 2018,
+  "journal": "Mol Med Rep"
+ },
+ "10.3892/mmr.2018.9663": {
+  "image": [],
+  "control_for": "10.3892/mmr.2018.9403",
+  "split": "held-out",
+  "year": 2018,
+  "journal": "Mol Med Rep"
+ },
+ "10.3892/mmr.2019.10485": {
+  "image": [],
+  "control_for": "10.3892/mmr.2019.10186",
+  "split": "dev",
+  "year": 2019,
+  "journal": "Mol Med Rep"
+ },
+ "10.3892/mmr.2019.9937": {
+  "image": [],
+  "control_for": "10.3892/mmr.2019.10363",
+  "split": "held-out",
+  "year": 2019,
+  "journal": "Mol Med Rep"
+ },
+ "10.3892/mmr.2019.9999": {
+  "image": [],
+  "control_for": "10.3892/mmr.2019.10369",
+  "split": "held-out",
+  "year": 2019,
+  "journal": "Mol Med Rep"
+ },
+ "10.3892/mmr.2019.10333": {
+  "image": [],
+  "control_for": "10.3892/mmr.2019.10490",
+  "split": "held-out",
+  "year": 2019,
+  "journal": "Mol Med Rep"
+ },
+ "10.3892/mmr.2019.10001": {
+  "image": [],
+  "control_for": "10.3892/mmr.2019.10622",
+  "split": "dev",
+  "year": 2019,
+  "journal": "Mol Med Rep"
+ },
+ "10.3892/mmr.2019.10671": {
+  "image": [],
+  "control_for": "10.3892/mmr.2019.10737",
+  "split": "held-out",
+  "year": 2019,
+  "journal": "Mol Med Rep"
+ },
+ "10.3892/mmr.2019.9912": {
+  "image": [],
+  "control_for": "10.3892/mmr.2019.10776",
+  "split": "held-out",
+  "year": 2019,
+  "journal": "Mol Med Rep"
+ },
+ "10.3892/mmr.2020.11109": {
+  "image": [],
+  "control_for": "10.3892/mmr.2020.10944",
+  "split": "held-out",
+  "year": 2020,
+  "journal": "Mol Med Rep"
+ },
+ "10.3892/mmr.2020.11626": {
+  "image": [],
+  "control_for": "10.3892/mmr.2020.11203",
+  "split": "dev",
+  "year": 2020,
+  "journal": "Mol Med Rep"
+ },
+ "10.3892/mmr.2020.10971": {
+  "image": [],
+  "control_for": "10.3892/mmr.2020.11352",
+  "split": "held-out",
+  "year": 2020,
+  "journal": "Mol Med Rep"
+ },
+ "10.3892/mmr.2020.11438": {
+  "image": [],
+  "control_for": "10.3892/mmr.2020.11483",
+  "split": "held-out",
+  "year": 2020,
+  "journal": "Mol Med Rep"
+ },
+ "10.3892/mmr.2021.12525": {
+  "image": [],
+  "control_for": "10.3892/mmr.2021.11858",
+  "split": "dev",
+  "year": 2021,
+  "journal": "Mol Med Rep"
+ },
+ "10.3892/mmr.2021.12401": {
+  "image": [],
+  "control_for": "10.3892/mmr.2021.12362",
+  "split": "dev",
+  "year": 2021,
+  "journal": "Mol Med Rep"
+ },
+ "10.3892/ol.2013.1327": {
+  "image": [],
+  "control_for": "10.3892/ol.2013.1123",
+  "split": "held-out",
+  "year": 2013,
+  "journal": "Oncol Lett"
+ },
+ "10.3892/ol.2014.1855": {
+  "image": [],
+  "control_for": "10.3892/ol.2014.2140",
+  "split": "held-out",
+  "year": 2014,
+  "journal": "Oncol Lett"
+ },
+ "10.3892/ol.2015.2944": {
+  "image": [],
+  "control_for": "10.3892/ol.2015.2904",
+  "split": "dev",
+  "year": 2015,
+  "journal": "Oncol Lett"
+ },
+ "10.3892/ol.2017.6486": {
+  "image": [],
+  "control_for": "10.3892/ol.2017.5666",
+  "split": "dev",
+  "year": 2017,
+  "journal": "Oncol Lett"
+ },
+ "10.3892/ol.2017.6736": {
+  "image": [],
+  "control_for": "10.3892/ol.2017.5854",
+  "split": "dev",
+  "year": 2017,
+  "journal": "Oncol Lett"
+ },
+ "10.3892/ol.2017.6038": {
+  "image": [],
+  "control_for": "10.3892/ol.2017.6210",
+  "split": "dev",
+  "year": 2017,
+  "journal": "Oncol Lett"
+ },
+ "10.3892/ol.2017.7310": {
+  "image": [],
+  "control_for": "10.3892/ol.2017.6433",
+  "split": "held-out",
+  "year": 2017,
+  "journal": "Oncol Lett"
+ },
+ "10.3892/ol.2017.7570": {
+  "image": [],
+  "control_for": "10.3892/ol.2017.6492",
+  "split": "dev",
+  "year": 2017,
+  "journal": "Oncol Lett"
+ },
+ "10.3892/ol.2017.6084": {
+  "image": [],
+  "control_for": "10.3892/ol.2017.6728",
+  "split": "dev",
+  "year": 2017,
+  "journal": "Oncol Lett"
+ },
+ "10.3892/ol.2017.5554": {
+  "image": [],
+  "control_for": "10.3892/ol.2017.6811",
+  "split": "held-out",
+  "year": 2017,
+  "journal": "Oncol Lett"
+ },
+ "10.3892/ol.2017.5939": {
+  "image": [],
+  "control_for": "10.3892/ol.2017.7201",
+  "split": "dev",
+  "year": 2017,
+  "journal": "Oncol Lett"
+ },
+ "10.3892/ol.2018.8373": {
+  "image": [],
+  "control_for": "10.3892/ol.2017.7389",
+  "split": "dev",
+  "year": 2018,
+  "journal": "Oncol Lett"
+ },
+ "10.3892/ol.2018.9410": {
+  "image": [],
+  "control_for": "10.3892/ol.2017.7552",
+  "split": "held-out",
+  "year": 2018,
+  "journal": "Oncol Lett"
+ },
+ "10.3892/ol.2018.8570": {
+  "image": [],
+  "control_for": "10.3892/ol.2018.8049",
+  "split": "dev",
+  "year": 2018,
+  "journal": "Oncol Lett"
+ },
+ "10.3892/ol.2018.8403": {
+  "image": [],
+  "control_for": "10.3892/ol.2018.8618",
+  "split": "held-out",
+  "year": 2018,
+  "journal": "Oncol Lett"
+ },
+ "10.3892/ol.2018.9480": {
+  "image": [],
+  "control_for": "10.3892/ol.2018.8636",
+  "split": "dev",
+  "year": 2018,
+  "journal": "Oncol Lett"
+ },
+ "10.3892/ol.2018.9701": {
+  "image": [],
+  "control_for": "10.3892/ol.2018.9335",
+  "split": "held-out",
+  "year": 2018,
+  "journal": "Oncol Lett"
+ },
+ "10.3892/ol.2018.8455": {
+  "image": [],
+  "control_for": "10.3892/ol.2018.9366",
+  "split": "dev",
+  "year": 2018,
+  "journal": "Oncol Lett"
+ },
+ "10.3892/ol.2019.10847": {
+  "image": [],
+  "control_for": "10.3892/ol.2018.9648",
+  "split": "dev",
+  "year": 2019,
+  "journal": "Oncol Lett"
+ },
+ "10.3892/ol.2019.10944": {
+  "image": [],
+  "control_for": "10.3892/ol.2018.9745",
+  "split": "held-out",
+  "year": 2019,
+  "journal": "Oncol Lett"
+ },
+ "10.3892/ol.2019.11103": {
+  "image": [],
+  "control_for": "10.3892/ol.2018.9800",
+  "split": "held-out",
+  "year": 2019,
+  "journal": "Oncol Lett"
+ },
+ "10.3892/ol.2019.11025": {
+  "image": [],
+  "control_for": "10.3892/ol.2019.10040",
+  "split": "held-out",
+  "year": 2019,
+  "journal": "Oncol Lett"
+ },
+ "10.3892/ol.2019.10022": {
+  "image": [],
+  "control_for": "10.3892/ol.2019.10110",
+  "split": "held-out",
+  "year": 2019,
+  "journal": "Oncol Lett"
+ },
+ "10.3892/ol.2019.10659": {
+  "image": [],
+  "control_for": "10.3892/ol.2019.10144",
+  "split": "held-out",
+  "year": 2019,
+  "journal": "Oncol Lett"
+ },
+ "10.3892/ol.2019.10971": {
+  "image": [],
+  "control_for": "10.3892/ol.2019.10274",
+  "split": "dev",
+  "year": 2019,
+  "journal": "Oncol Lett"
+ },
+ "10.3892/ol.2019.11184": {
+  "image": [],
+  "control_for": "10.3892/ol.2019.10331",
+  "split": "held-out",
+  "year": 2019,
+  "journal": "Oncol Lett"
+ },
+ "10.3892/ol.2019.10616": {
+  "image": [],
+  "control_for": "10.3892/ol.2019.10902",
+  "split": "held-out",
+  "year": 2019,
+  "journal": "Oncol Lett"
+ },
+ "10.3892/ol.2020.11372": {
+  "image": [],
+  "control_for": "10.3892/ol.2020.11507",
+  "split": "dev",
+  "year": 2020,
+  "journal": "Oncol Lett"
+ },
+ "10.3892/ol.2020.11561": {
+  "image": [],
+  "control_for": "10.3892/ol.2020.12030",
+  "split": "dev",
+  "year": 2020,
+  "journal": "Oncol Lett"
+ },
+ "10.3892/ol.2020.12356": {
+  "image": [],
+  "control_for": "10.3892/ol.2020.12193",
+  "split": "dev",
+  "year": 2020,
+  "journal": "Oncol Lett"
+ },
+ "10.3892/ol.2020.12156": {
+  "image": [],
+  "control_for": "10.3892/ol.2020.12253",
+  "split": "dev",
+  "year": 2020,
+  "journal": "Oncol Lett"
+ },
+ "10.3892/ol.2021.12495": {
+  "image": [],
+  "control_for": "10.3892/ol.2021.13063",
+  "split": "held-out",
+  "year": 2021,
+  "journal": "Oncol Lett"
+ }
+}

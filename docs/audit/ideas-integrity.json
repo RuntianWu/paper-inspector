@@ -272,7 +272,7 @@
    {
     "category": "data",
     "title": "Excel calcChain and sharedStrings order forensics",
-    "description": "Data Colada (Gino case) used xl/calcChain.xml to show rows that had been moved in a spreadsheet. Parse calcChain.xml and sharedStrings order in read_xlsx (tables.py:77) and flag rows whose formula order or string-entry order disagrees with their sorted position, especially when they decide a group difference.",
+    "description": "Data Colada used xl/calcChain.xml to show rows that had been moved in a spreadsheet. Parse calcChain.xml and sharedStrings order in read_xlsx (tables.py:77) and flag rows whose formula order or string-entry order disagrees with their sorted position, especially when they decide a group difference.",
     "value": 5,
     "effort": 3,
     "files": [

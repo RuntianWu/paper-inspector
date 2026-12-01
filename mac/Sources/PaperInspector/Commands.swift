@@ -84,10 +84,12 @@ struct AppCommands: Commands {
     private var run: RunActions? { actions?.run }
 
     var body: some Commands {
-        SidebarCommands()
-        InspectorCommands()
-        ToolbarCommands()
-        TextEditingCommands()
+        Group {     // a commands block takes at most ten items with newer Swift toolchains
+            SidebarCommands()
+            InspectorCommands()
+            ToolbarCommands()
+            TextEditingCommands()
+        }
 
         CommandGroup(replacing: .appInfo) {
             Button("About Paper Inspector") { about() }
