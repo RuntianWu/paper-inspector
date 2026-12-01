@@ -29,10 +29,13 @@ const STEPS: [string, RegExp][] = [
 ];
 
 function stepOf(stage: string, progress: number): number {
-  let best = -1;
-  STEPS.forEach(([, re], i) => { if (re.test(stage)) best = i; });
-  if (best < 0) best = Math.min(STEPS.length - 1, Math.floor(progress * STEPS.length));
-  return best;
+  // The engine reports each phase as a fixed share of the scan (pipeline.py): fetching up to 0.24, reading the pages
+  // to 0.28, finding panels and reading their features to 0.45, comparing images to 0.72, then data, statistics,
+  // text, references and the record to 0.94, then the report. Matching words in the status line is unreliable:
+  // "Asking Crossref about retractions…" and "Looking for flipped copies…" also match early steps.
+  const p = Math.max(0, Math.min(1, progress || 0));
+  if (/^done$/i.test(stage.trim())) return STEPS.length - 1;
+  return p < 0.24 ? 0 : p < 0.28 ? 1 : p < 0.45 ? 2 : p < 0.72 ? 3 : p < 0.94 ? 4 : 5;
 }
 
 export default function Home({ go, theme, onTheme, onSettings, version }: {
@@ -396,7 +399,13 @@ function ProgressCard({ track, onCancel }: { track: Tracked; onCancel: () => voi
     return () => window.clearInterval(t);
   }, []);
   const secs = Math.max(0, Math.round((now - track.started) / 1000));
-  const cur = stepOf(s.stage, s.progress);
+  // Never step backwards: one phase restarts its share of the bar (0.28 → 0.20), so keep the furthest point reached.
+  const furthest = useRef({ started: track.started, step: 0, p: 0 });
+  if (furthest.current.started !== track.started) furthest.current = { started: track.started, step: 0, p: 0 };
+  furthest.current.p = Math.max(furthest.current.p, Math.max(0, Math.min(1, s.progress || 0)));
+  furthest.current.step = Math.max(furthest.current.step, stepOf(s.stage, s.progress));
+  const cur = furthest.current.step;
+  const shown = furthest.current.p;
   const cancelling = /cancel/i.test(s.stage);
   return (
     <div className="progress-card" aria-live="polite" aria-busy="true">
@@ -404,8 +413,8 @@ function ProgressCard({ track, onCancel }: { track: Tracked; onCancel: () => voi
         <h2>Inspecting {track.label}</h2>
         <span className="elapsed">{Math.floor(secs / 60)}:{String(secs % 60).padStart(2, "0")}</span>
       </div>
-      <div className="bar" role="progressbar" aria-valuenow={Math.round(s.progress * 100)} aria-valuemin={0} aria-valuemax={100} aria-label="Scan progress">
-        <i style={{ width: `${Math.round(s.progress * 100)}%` }} />
+      <div className="bar" role="progressbar" aria-valuenow={Math.round(shown * 100)} aria-valuemin={0} aria-valuemax={100} aria-label="Scan progress">
+        <i style={{ width: `${Math.round(shown * 100)}%` }} />
       </div>
       <ol className="stepper">
         {STEPS.map(([label], i) => (
