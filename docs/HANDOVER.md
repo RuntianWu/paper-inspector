@@ -230,7 +230,7 @@ the system temp folder: macOS clears old files there overnight, and an offline r
 The public repository is https://github.com/RuntianWu/paper-inspector (branch `main`, tag `v0.1.0`). To publish
 a change:
 
-1. Re-run the checks above and fill in any numbers in `README.md` and `docs/SUBMISSION.md` that changed.
+1. Re-run the checks above and fill in any numbers in `README.md` that changed.
 2. Check that no file holds personal names, home paths, host names, institution names or e-mail addresses:
    `git grep -nIiE "/Users/|/home/|[a-z0-9._-]+@[a-z0-9-]+\.[a-z]{2,}"` should show only generic placeholders
    and package metadata.
@@ -239,18 +239,6 @@ a change:
 
 History rules: commits keep their real timestamps (never back-date or forward-date them), and the docs make no
 claim about when the project started.
-
-## Hackathon submission (Slay Hacks 2026)
-
-The project is being prepared for Slay Hacks 2026 (Devpost, AI theme required). The form asks for: title and
-description, the problem, AI implementation details, a demo or video, screenshots, a public repository and team
-information. `docs/SUBMISSION.md` has text for each field, written around the judging criteria: innovation,
-technical execution, impact, AI integration and responsible use, and UX and presentation. `docs/DEMO_SCRIPT.md` is a
-shot list for the video. The rules disqualify false or misleading submission information, so every number in the
-write-up must come from a benchmark run in this repository, and anything not built must not be described as
-built.
-
-Still to do for the submission: record the video and fill in team information.
 
 ## Known issues and next steps
 
