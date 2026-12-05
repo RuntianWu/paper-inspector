@@ -10,6 +10,10 @@ the flags the way an experienced sleuth would and drafts a careful comment askin
 
 It runs on your own computer: a local engine with a web app and a native Mac app.
 
+**Watch the demo (4 min):** a real retracted paper scanned in 45 seconds, the AI investigator at work, and the results.
+
+[![Paper Inspector demo video](docs/screenshots/demo-video.jpg)](https://youtu.be/KwEpVZGkGYo)
+
 ![The findings view: integrity signals on the left, the figure stage in the middle, the evidence on the right](docs/screenshots/findings.png)
 
 | Blink comparator | Data findings point to the exact cells |
